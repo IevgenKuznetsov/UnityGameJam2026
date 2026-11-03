@@ -13,6 +13,7 @@ namespace Core.EntryPoint
         [Inject]
         public void Construct(ISceneManagementService sceneController)
         {
+            DontDestroyOnLoad(this);
             _sceneController = sceneController;
             StartGame();
         }

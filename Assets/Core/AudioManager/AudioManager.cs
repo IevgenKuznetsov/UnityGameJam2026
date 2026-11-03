@@ -2,74 +2,82 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.Audio;
 using VContainer;
 
 namespace Core.AudioManager
 {
-    public class AudioManager
+    public class AudioManager : MonoBehaviour
     {
-        private AudioClipsHolder _audioClipsHolder;
+        [SerializeField] private AudioClipsHolder _audioClipsHolder;
+        [SerializeField] private AudioMixerGroup _audioMixerGroup;
+        
+        private Dictionary<string, AudioClipData> _audioSettings = new Dictionary<string, AudioClipData>();
         private Dictionary<AudioType, AudioPlayer> _audioPlayers = new Dictionary<AudioType, AudioPlayer>();
         private Dictionary<string, AudioClip> _audioClips = new Dictionary<string, AudioClip>();
-
+        private bool _isInitialized;
 
         [Inject]
-        public AudioManager(AudioClipsHolder audioClipsHolder)
+        public void Construct()
         {
-            _audioClipsHolder = audioClipsHolder;
+            InitializeAsync().Forget();
         }
 
-        private async UniTask InitializeAudioPlayers()
+        private async UniTask InitializeAsync()
         {
+            _isInitialized = false;
 
+            await UniTask.WhenAll(
+                CreateAudioPlayers(),
+                PreloadAudioFiles());
+            
+            _isInitialized = true;
         }
 
+        public void ChangeVolume(float volume, AudioType audioType)
+        {
+            _audioPlayers[audioType].SetVolume(volume);
+        }
+        
+        
+        
         public void PlaySound(string audioName)
         {
-            var audioSettings = _audioClipsHolder.AudioClips[audioName];
+            var audioSettings = _audioSettings[audioName];
             var audioClip = _audioClips[audioName];
             _audioPlayers[audioSettings.AudioType].PlaySound(audioClip, audioSettings);
         }
-    }
 
-    public class AudioPlayer : MonoBehaviour
-    { 
-        private List<AudioSource> _audioSources;
-        private int _currentAudioSourceIndex;
-
-
-        public void Initialize(int _audioSourcesCount)
+        public void PlayMusic(string audioName)
         {
-            _audioSources = new List<AudioSource>();
-            for (var i = 0; i < _audioSourcesCount; i++)
+            var audioClip = _audioClips[audioName];
+            _audioPlayers[AudioType.Music].PlaySound(audioClip, _audioSettings[audioName]);
+        }
+
+        private async UniTask PreloadAudioFiles()
+        {
+            foreach (var clipSettings in _audioClipsHolder.AudioClips)
             {
-                var audioSource = this.AddComponent<AudioSource>();
-                _audioSources.Add(audioSource);
+                var loadOperation = Addressables.LoadAssetAsync<AudioClip>(clipSettings.AudioClipReference);
+                await loadOperation;
+                _audioClips.Add(clipSettings.AudioClipName, loadOperation.Result);
+                _audioSettings.Add(clipSettings.AudioClipName, clipSettings);
             }
         }
 
-        public void PlaySound(AudioClip audioClip, AudioClipData settings)
+        private async UniTask CreateAudioPlayers()
         {
-            if (_audioSources.Count == 0)
+            _audioPlayers = new Dictionary<AudioType, AudioPlayer>();
+            foreach (var playerConfig in _audioClipsHolder.SourcesCount)
             {
-                Debug.LogError("Trying to play an audio clip but there are no audio sources.");
-                return;
-            }
+                if (playerConfig.Value <= 0)
+                    continue;
 
-            var activeAudioSource = _audioSources[_currentAudioSourceIndex];
-            activeAudioSource.loop = settings.Loop;
-            activeAudioSource.pitch = settings.RandomPitch ? settings.GetRandomPitch() : 1f;
-            
-            if (settings.Loop == false)
-                activeAudioSource.PlayOneShot(audioClip, settings.Volume);
-            else
-            {
-                activeAudioSource.clip = audioClip;
-                activeAudioSource.Play();
+                var player = this.AddComponent<AudioPlayer>();
+                player.Initialize(playerConfig.Value);
+                _audioPlayers.Add(playerConfig.Key, player);
             }
-
-            _currentAudioSourceIndex++;
         }
-        
     }
 }
