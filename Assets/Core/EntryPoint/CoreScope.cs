@@ -5,7 +5,7 @@ using VContainer.Unity;
 
 namespace Core.Installer
 {
-    public class GameInstaller : LifetimeScope
+    public class CoreScope : LifetimeScope
     {
         protected override void Configure(IContainerBuilder builder)
         {
