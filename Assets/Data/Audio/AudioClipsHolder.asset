@@ -24,8 +24,27 @@ MonoBehaviour:
     _loop: 0
     _randomPitch: 0
     _pitchVariance: 0
-  _sourcesCount:
-  - key: 0
-    value: 4
-  - key: 1
-    value: 1
+  - _audioClipName: Test
+    _audioClipReference:
+      m_AssetGUID: 4e1ff8faed12a475eba9be0e46072269
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    _audioType: 0
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+  _audioPlayerConfigs:
+  - _audioType: 0
+    defaultSources: 4
+    preloadAudio: 1
+    audioMixerGroup: {fileID: 7597294327999437995, guid: 0d9fb5f311a469945849b8c1ef506a40, type: 2}
+  - _audioType: 1
+    defaultSources: 1
+    preloadAudio: 1
+    audioMixerGroup: {fileID: -8972998828066722562, guid: 0d9fb5f311a469945849b8c1ef506a40, type: 2}
+  - _audioType: 2
+    defaultSources: 1
+    preloadAudio: 0
+    audioMixerGroup: {fileID: -5567706913093775559, guid: 0d9fb5f311a469945849b8c1ef506a40, type: 2}

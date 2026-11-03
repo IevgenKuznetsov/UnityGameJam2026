@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Core.AudioManager.AudioManager
   _audioClipsHolder: {fileID: 11400000, guid: f6ddf892a72eae047a80a8ca840b361a, type: 2}
-  _audioMixerGroup: {fileID: 0}
+  _audioMixer: {fileID: 24100000, guid: 0d9fb5f311a469945849b8c1ef506a40, type: 2}
 --- !u!1 &1037116884
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,6 @@
+using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Audio;
@@ -11,7 +11,7 @@ namespace Core.AudioManager
     public class AudioManager : MonoBehaviour
     {
         [SerializeField] private AudioClipsHolder _audioClipsHolder;
-        [SerializeField] private AudioMixerGroup _audioMixerGroup;
+        [SerializeField] private AudioMixer _audioMixer;
         
         private Dictionary<string, AudioClipData> _audioSettings = new Dictionary<string, AudioClipData>();
         private Dictionary<AudioType, AudioPlayer> _audioPlayers = new Dictionary<AudioType, AudioPlayer>();
@@ -21,6 +21,7 @@ namespace Core.AudioManager
         [Inject]
         public void Construct()
         {
+            DontDestroyOnLoad(this);
             InitializeAsync().Forget();
         }
 
@@ -40,10 +41,9 @@ namespace Core.AudioManager
             _audioPlayers[audioType].SetVolume(volume);
         }
         
-        
-        
         public void PlaySound(string audioName)
         {
+            Debug.Log($"Playing {audioName}");
             var audioSettings = _audioSettings[audioName];
             var audioClip = _audioClips[audioName];
             _audioPlayers[audioSettings.AudioType].PlaySound(audioClip, audioSettings);
@@ -69,15 +69,18 @@ namespace Core.AudioManager
         private async UniTask CreateAudioPlayers()
         {
             _audioPlayers = new Dictionary<AudioType, AudioPlayer>();
-            foreach (var playerConfig in _audioClipsHolder.SourcesCount)
+            foreach (var playerConfig in _audioClipsHolder.AudioPlayerConfigs)
             {
-                if (playerConfig.Value <= 0)
-                    continue;
-
-                var player = this.AddComponent<AudioPlayer>();
-                player.Initialize(playerConfig.Value);
-                _audioPlayers.Add(playerConfig.Key, player);
+                var audioPlayerObject = new GameObject($"AudioPlayer_{playerConfig.AudioType.ToString()}");
+                DontDestroyOnLoad(audioPlayerObject);
+                audioPlayerObject.transform.SetParent(audioPlayerObject.transform);
+                
+                var player = audioPlayerObject.AddComponent<AudioPlayer>();
+                player.Initialize(playerConfig.DefaultSources, playerConfig.AudioMixerGroup);
+                _audioPlayers.Add(playerConfig.AudioType, player);
             }
+
+            await UniTask.Yield();
         }
     }
 }

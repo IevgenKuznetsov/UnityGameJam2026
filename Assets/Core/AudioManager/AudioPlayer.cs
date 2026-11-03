@@ -1,23 +1,27 @@
 ﻿using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace Core.AudioManager
 {
     public class AudioPlayer : MonoBehaviour
-    { 
-        private float _volume;
+    {
+        private AudioMixerGroup _audioMixerGroup;
+        private float _volume = 1f;
         private List<AudioSource> _audioSources;
         private int _currentAudioSourceIndex;
         private List<string> _audioClipNames;
 
-        public void Initialize(int audioSourcesCount = 0)
+        public void Initialize(int audioSourcesCount = 0, AudioMixerGroup audioMixerGroup = null)
         {
             _audioSources = new List<AudioSource>();
             _audioClipNames = new List<string>();
+            _audioMixerGroup = audioMixerGroup;
             for (var i = 0; i < audioSourcesCount; i++)
             {
                 var audioSource = this.AddComponent<AudioSource>();
+                audioSource.outputAudioMixerGroup = _audioMixerGroup;
                 _audioSources.Add(audioSource);
                 _audioClipNames.Add(string.Empty);
             }
@@ -43,29 +47,24 @@ namespace Core.AudioManager
             var activeAudioSource = _audioSources[_currentAudioSourceIndex];
             activeAudioSource.loop = settings.Loop;
             activeAudioSource.pitch = settings.RandomPitch ? settings.GetRandomPitch() : 1f;
-            
-            if (settings.Loop == false)
-                activeAudioSource.PlayOneShot(audioClip, _volume);
-            else
-            {
-                activeAudioSource.clip = audioClip;
-                activeAudioSource.Play();
-            }
+            activeAudioSource.clip = audioClip;
+            activeAudioSource.Play();
 
             _audioClipNames[_currentAudioSourceIndex] = settings.AudioClipName;
             _currentAudioSourceIndex++;
+            if (_currentAudioSourceIndex >= _audioClipNames.Count)
+                _currentAudioSourceIndex = 0;
         }
 
         public void StopSound(string audioName)
         {
             for (int i = 0; i < _audioClipNames.Count; i++)
             {
-                if (_audioClipNames[i] == audioName)
-                {
-                    _audioSources[i].Stop();
-                    _audioClipNames[i] = string.Empty;
-                }
-                    
+                if (_audioClipNames[i] != audioName) 
+                    continue;
+                
+                _audioSources[i].Stop();
+                _audioClipNames[i] = string.Empty;
             }
         }
 
@@ -77,6 +76,5 @@ namespace Core.AudioManager
                 _audioClipNames[i] = string.Empty;
             }
         }
-        
     }
 }

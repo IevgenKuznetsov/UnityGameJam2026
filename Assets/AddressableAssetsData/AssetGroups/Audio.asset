@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Audio
   m_GUID: c9172927682ef734e9385c7b653152a5
   m_SerializeEntries:
+  - m_GUID: 4e1ff8faed12a475eba9be0e46072269
+    m_Address: DM-CGS-08
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ffb159a21c8a04135a5616979c828fab
     m_Address: DM-CGS-21
     m_ReadOnly: 0
