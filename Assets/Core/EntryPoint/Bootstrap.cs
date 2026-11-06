@@ -1,26 +1,26 @@
-using Core.SceneManagement;
+using Core.StateMachine;
+using Features.GameStateMachine.Scripts;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using VContainer;
 
 namespace Core.EntryPoint
 {
     public class Bootstrap : MonoBehaviour
     {
-        [SerializeField] private string _defaultScene = "MainMenu";
-        private ISceneManagementService _sceneController;
+        private IStateMachine _stateMachine;
 
         [Inject]
-        public void Construct(ISceneManagementService sceneController)
+        public void Construct(IStateMachine stateMachine)
         {
             DontDestroyOnLoad(this);
-            _sceneController = sceneController;
+            _stateMachine = stateMachine;
+            
             StartGame();
         }
 
         private void StartGame()
         {
-            _sceneController.LoadScene(_defaultScene, LoadSceneMode.Single);
+            _stateMachine.Enter<InitState>();
         }
     }
 }

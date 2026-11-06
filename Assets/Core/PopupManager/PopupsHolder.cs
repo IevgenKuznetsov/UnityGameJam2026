@@ -12,11 +12,22 @@ namespace Core.PopupManager
         
         public List<PopupConfig> Popups => _popups;
 
+        public PopupConfig GetPopupConfig(PopupType popupType)
+        {
+            for (int i = 0; i < _popups.Count; i++)
+                if (_popups[i].PopupType == popupType)
+                    return _popups[i];
+            return null;
+        }
+
         [Serializable]
         public class PopupConfig
         {
             [SerializeField] private PopupType _popupType;
-            [SerializeField] private AssetReferenceT<PopupsHolder> _popupPrefab;
+            [SerializeField] private AssetReference _popupPrefab;
+            
+            public PopupType PopupType => _popupType;
+            public AssetReference PopupPrefab => _popupPrefab;
         }
     }
 }

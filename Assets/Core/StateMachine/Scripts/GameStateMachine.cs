@@ -1,20 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using Cysharp.Threading.Tasks;
+﻿using Cysharp.Threading.Tasks;
+using VContainer;
 
 namespace Core.StateMachine.Scripts
 {
     public class GameStateMachine : IStateMachine
     {
         private IExitableState _activeState;
+        private IObjectResolver _resolver;
 
         private bool _isBusy;
 
-        private readonly Dictionary<Type, IExitableState> _availableStates; 
-
-        public GameStateMachine()
+        [Inject]
+        public GameStateMachine(IObjectResolver objectResolver)
         {
-            _availableStates = new Dictionary<Type, IExitableState>();   
+            _resolver = objectResolver;
         }
         
         public async UniTask Enter<TState>() 
@@ -47,6 +46,6 @@ namespace Core.StateMachine.Scripts
         }
         
         private IExitableState GetState<TState>() where TState : IExitableState 
-            => _availableStates[typeof(TState)];
+            => _resolver.Resolve<TState>();
     }
 }

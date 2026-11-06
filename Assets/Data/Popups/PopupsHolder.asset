@@ -15,8 +15,8 @@ MonoBehaviour:
   _popups:
   - _popupType: 0
     _popupPrefab:
-      m_AssetGUID: 
+      m_AssetGUID: 42f2ae5d1a8741d41855c10cb173685d
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
+      m_EditorAssetChanged: 1
