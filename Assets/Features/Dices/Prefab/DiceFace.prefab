@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Features.Dices.DiceFace
   _diceFaceArt: {fileID: 3300748544647170043}
   _face: 0
-  _rigidbody: {fileID: 0}
+  _faceWeight: 0
 --- !u!212 &3300748544647170043
 SpriteRenderer:
   serializedVersion: 3
@@ -74,7 +74,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 37f9874bf4b63924e9b81010bfee9723, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

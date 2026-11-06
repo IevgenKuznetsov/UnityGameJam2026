@@ -24,13 +24,13 @@ MonoBehaviour:
     _faceWeight: 1
     _luckChangeOfWeight: -0.10000002
   - _diceFaceType: 4
-    _faceWeight: 1
+    _faceWeight: 3
     _luckChangeOfWeight: -0.000000014901161
   - _diceFaceType: 5
-    _faceWeight: 1
+    _faceWeight: 5
     _luckChangeOfWeight: 0.09999999
   - _diceFaceType: 9
-    _faceWeight: 1
+    _faceWeight: 3
     _luckChangeOfWeight: 0.19999999
   _weightRange: {x: 0.5, y: 2}
   _startWeight: -0.3

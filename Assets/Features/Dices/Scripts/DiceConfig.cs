@@ -11,13 +11,14 @@ namespace Features.Dices
         [SerializeField] private string _diceName;
         [LabelText("Faces go Top, Left, Bach, Right, Front, Bottom")]
         [SerializeField] private List<DiceFaceConfig> _faceConfigs;
-        [SerializeField] private Vector2 _weightRange = new Vector2(0.5f, 2f);
+        [SerializeField] private Vector2 _weightRange = new Vector2(1f, 5f);
         
         public string DiceName => _diceName;
         public List<DiceFaceConfig> FaceConfigs => _faceConfigs;
+        public Vector2 WeightRange => _weightRange;
 
         #if UNITY_EDITOR
-        [SerializeField] private float _startWeight = -0.3f;
+        [SerializeField] private float _startWeight = -0.25f;
         [SerializeField] private float _stepWeightChange = 0.1f;
         
         [Button]

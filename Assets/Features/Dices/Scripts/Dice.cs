@@ -79,6 +79,16 @@ namespace Features.Dices
 
             return topFace;
         }
+
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = Color.red;
+            foreach (var face in _faces)
+            {
+                Gizmos.DrawLine(face.transform.position, face.transform.position + face.transform.forward * face.FaceWeight);
+            }
+            Gizmos.DrawWireSphere(transform.position + _rigidbody.centerOfMass, 0.2f);
+        }
     }
     
 }
