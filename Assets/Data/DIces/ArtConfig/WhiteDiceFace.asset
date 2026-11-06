@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbcc139e7a4f49d5b93246bec36b64b0, type: 3}
+  m_Name: WhiteDiceFace
+  m_EditorClassIdentifier: Assembly-CSharp::Features.Dices.DiceFaceArtHolder
+  Faces:
+  - key: 1
+    value: {fileID: -6936600649672069449, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+  - key: 2
+    value: {fileID: 1381619649, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+  - key: 3
+    value: {fileID: 981377885, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+  - key: 4
+    value: {fileID: 1887648874, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+  - key: 5
+    value: {fileID: -494471604, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+  - key: 6
+    value: {fileID: 1188245251, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+  - key: 7
+    value: {fileID: 567498132, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+  - key: 8
+    value: {fileID: -198259594, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+  - key: 9
+    value: {fileID: 425868303, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
