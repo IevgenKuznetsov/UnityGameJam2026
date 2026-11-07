@@ -1,4 +1,5 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using System;
+using Cysharp.Threading.Tasks;
 
 namespace Core.PopupManager
 {
@@ -6,5 +7,7 @@ namespace Core.PopupManager
     {
         UniTask ShowPopup<T>(PopupType popupType) where T : BasePopupView;
         void HidePopup(PopupType popupType);
+        event Action<PopupType> OnShow;
+        event Action<PopupType> OnHide;
     }
 }

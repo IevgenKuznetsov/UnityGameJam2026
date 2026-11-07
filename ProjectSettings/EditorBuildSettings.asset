@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 430e5abfeef439d419b9613767096cb6
+  - enabled: 1
+    path: Assets/Scenes/GameScene.unity
+    guid: 68382c0b7f470d340b81794fe6cc3bd0
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: df729325ce29cdf41b80e532b5ae105a, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
