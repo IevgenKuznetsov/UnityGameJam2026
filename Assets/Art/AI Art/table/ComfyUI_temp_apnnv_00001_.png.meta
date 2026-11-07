@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 54f4c24fb17ba8043b0d0e89368c2f97
+guid: cb7ae9410fb7f9549b253f4affee8b33
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2520542215077614128
-    second: Back_placeholder2_0
+      213: -8817672964319493516
+    second: ComfyUI_temp_apnnv_00001__0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -141,13 +141,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Back_placeholder2_0
+      name: ComfyUI_temp_apnnv_00001__0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1024
-        height: 1024
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,8 +156,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0dd2ce4b53c350dd0800000000000000
-      internalID: -2520542215077614128
+      spriteID: 472cb20382551a580800000000000000
+      internalID: -8817672964319493516
       vertices: []
       indices: 
       edges: []
@@ -166,7 +166,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -176,7 +176,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Back_placeholder2_0: -2520542215077614128
+      ComfyUI_temp_apnnv_00001__0: -8817672964319493516
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,18 +1,30 @@
 ﻿using Core.StateMachine;
 using Cysharp.Threading.Tasks;
+using Features.GameLogic;
+using VContainer;
 
 namespace Features.GameStateMachine.Scripts
 {
     public class MatchMakingState : IState
     {
-        public UniTask ExitState()
+        private readonly IStateMachine _stateMachine;
+        private readonly MatchController _matchController;
+
+        [Inject]
+        public MatchMakingState(IStateMachine stateMachine, MatchController controller)
         {
-            throw new System.NotImplementedException();
+            _stateMachine = stateMachine;
+            _matchController = controller;
         }
 
-        public UniTask EnterState()
+        public async UniTask EnterState()
         {
-            throw new System.NotImplementedException();
+            await _stateMachine.Enter<PlayerTurnState>();
+        }
+
+        public UniTask ExitState()
+        {
+            return UniTask.CompletedTask;
         }
     }
 }
