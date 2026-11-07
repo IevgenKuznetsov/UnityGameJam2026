@@ -119,11 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!4 &642490177 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2850225583048088846, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
-  m_PrefabInstance: {fileID: 8057450139040055767}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &642490178 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4541419238921492989, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
@@ -160,12 +155,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 752033375}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1037116885}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &752033377
 MonoBehaviour:
@@ -211,9 +206,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 752033376}
-  - {fileID: 642490177}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1037116886
@@ -333,8 +326,16 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1037116885}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 656566759936379087, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 960
+      objectReference: {fileID: 0}
+    - target: {fileID: 656566759936379087, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 600
+      objectReference: {fileID: 0}
     - target: {fileID: 2850225583048088846, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -353,15 +354,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2850225583048088846, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2850225583048088846, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2850225583048088846, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2850225583048088846, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -387,6 +388,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UICanvases
       objectReference: {fileID: 0}
+    - target: {fileID: 4541419238921492989, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
+      propertyPath: _eventSystem
+      value: 
+      objectReference: {fileID: 2032616724}
     - target: {fileID: 5367578498173897354, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
       propertyPath: m_RenderMode
       value: 1
@@ -394,6 +399,22 @@ PrefabInstance:
     - target: {fileID: 5367578498173897354, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
       propertyPath: m_SortingOrder
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6386551576344577665, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 960
+      objectReference: {fileID: 0}
+    - target: {fileID: 6386551576344577665, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 7122350515395609473, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 960
+      objectReference: {fileID: 0}
+    - target: {fileID: 7122350515395609473, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 600
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -404,5 +425,7 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 752033376}
+  - {fileID: 8057450139040055767}
   - {fileID: 1037116885}
   - {fileID: 2032616725}

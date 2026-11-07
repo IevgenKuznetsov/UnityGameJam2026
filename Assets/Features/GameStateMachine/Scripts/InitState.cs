@@ -23,7 +23,6 @@ namespace Features.GameStateMachine.Scripts
             await LoadPlayerProgress();
             await _sceneManagementService.LoadSceneAsync(MainMenuScene);
             _stateMachine.Enter<MainMenuState>().Forget();
-
         }
 
         public UniTask ExitState()

@@ -42,33 +42,44 @@ namespace Features.Popups.MainMenuPopup
             _exitButton.onClick.AddListener(HandleExitClicked);
         }
 
+        private void OnDisable()
+        {
+            _newGameButton.onClick.RemoveListener(HandleNewGameClicked);
+            _continueButton.onClick.RemoveListener(HandleContinueClicked);
+            _settingsButton.onClick.RemoveListener(HandleSettingsClicked);
+            _creditsButton.onClick.RemoveListener(HandleCreditsClicked);
+            _exitButton.onClick.RemoveListener(HandleExitClicked);
+        }
+
+        private void PlayClickSound() => _audioManager?.PlaySound(_clickSound);
+
         private void HandleCreditsClicked()
         {
-            _audioManager.PlaySound(_clickSound);
+            PlayClickSound();
             OnCredits?.Invoke();
         }
 
         private void HandleSettingsClicked()
         {
-            _audioManager.PlaySound(_clickSound);
+            PlayClickSound();
             OnSettings?.Invoke();
         }
 
         private void HandleContinueClicked()
         {
-            _audioManager.PlaySound(_clickSound);
+            PlayClickSound();
             OnContinue?.Invoke();
         }
 
         private void HandleExitClicked()
         {
-            _audioManager.PlaySound(_clickSound);
+            PlayClickSound();
             OnExit?.Invoke();
         }
 
         private void HandleNewGameClicked()
         {
-            _audioManager.PlaySound(_clickSound);
+            PlayClickSound();
             OnNewGame?.Invoke();
         }
     }

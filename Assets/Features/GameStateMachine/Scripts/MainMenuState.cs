@@ -11,16 +11,14 @@ namespace Features.GameStateMachine.Scripts
         private readonly IStateMachine _stateMachine;
 
         [Inject]
-        public MainMenuState(IStateMachine stateMachine, MainMenuController mainMenuController)
+        public MainMenuState(MainMenuController mainMenuController)
         {
             _mainMenuController = mainMenuController;
-            _stateMachine = stateMachine;
         }
 
         public async UniTask EnterState()
         {
             await _mainMenuController.Show();
-            _stateMachine.Enter<EnemyRollState>();
         }
 
         public UniTask ExitState()
