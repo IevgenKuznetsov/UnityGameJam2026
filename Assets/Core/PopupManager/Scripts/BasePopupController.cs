@@ -1,21 +1,13 @@
-﻿using VContainer;
+﻿using Cysharp.Threading.Tasks;
 
 namespace Core.PopupManager
 {
-    public abstract class BasePopupController<T> : BasePopupView where T : BasePopupView
+    public abstract class BasePopupController<T> where T : BasePopupView
     {
         protected T View;
 
-        public virtual void Show()
-        {
-            
-        }
+        public virtual UniTask Show() => UniTask.CompletedTask;
 
-        public virtual void Hide()
-        {
-            
-        }
-        
-        
+        public virtual void Hide() { }
     }
 }

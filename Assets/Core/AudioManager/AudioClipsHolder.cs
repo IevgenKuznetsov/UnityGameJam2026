@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 namespace Core.AudioManager
 {
@@ -13,6 +16,23 @@ namespace Core.AudioManager
         public List<AudioPlayerConfig> AudioPlayerConfigs => _audioPlayerConfigs;
         public List<AudioClipData> AudioClips => _audioClips;
 
+
+#if UNITY_EDITOR
+        public static List<string> GetAllClipNames()
+        {
+            var clipNames = new List<string>();
+            var guids = AssetDatabase.FindAssets("t:AudioClipsHolder");
+            foreach (var guid in guids)
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var holder = AssetDatabase.LoadAssetAtPath<AudioClipsHolder>(path);
+                if (holder == null) continue;
+                foreach (var clip in holder._audioClips)
+                    clipNames.Add(clip.AudioClipName);
+            }
+            return clipNames;
+        }
+#endif
 
         [Serializable]
         public class AudioPlayerConfig

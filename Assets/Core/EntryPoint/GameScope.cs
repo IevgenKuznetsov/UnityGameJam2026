@@ -11,7 +11,7 @@ namespace Core.Installer
 {
     public class GameScope : LifetimeScope
     {
-        [SerializeField] private AudioManager.AudioManager _audioManager;
+        [SerializeField] private Core.AudioManager.AudioManager _audioManager;
         [SerializeField] private PopupsHolder _popupsHolder;
         [SerializeField] private UIContainer _uiContainer;
         
@@ -26,14 +26,17 @@ namespace Core.Installer
 
         private void BindAudio(IContainerBuilder builder)
         {
-            builder.RegisterInstance(_audioManager).AsImplementedInterfaces();
+            builder.RegisterInstance(_audioManager).AsSelf().AsImplementedInterfaces();
         }
 
         private static void BindStateMachine(IContainerBuilder builder)
         {
+            builder.Register<GameStateMachine>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<InitState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<MainMenuState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
-            builder.Register<GameStateMachine>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
+            builder.Register<MatchMakingState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
+            builder.Register<PlayerRollState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
+            builder.Register<EnemyRollState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
         }
 
         private void BindPopups(IContainerBuilder builder)

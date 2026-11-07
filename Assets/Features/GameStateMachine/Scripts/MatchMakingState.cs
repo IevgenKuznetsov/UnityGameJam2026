@@ -19,7 +19,7 @@ namespace Features.GameStateMachine.Scripts
 
         public async UniTask EnterState()
         {
-            await _stateMachine.Enter<PlayerTurnState>();
+            await _stateMachine.Enter<PlayerRollState>();
         }
 
         public UniTask ExitState()

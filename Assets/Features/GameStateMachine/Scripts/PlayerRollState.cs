@@ -3,7 +3,7 @@ using Cysharp.Threading.Tasks;
 
 namespace Features.GameStateMachine.Scripts
 {
-    public class PlayerTurnState : IState
+    public class PlayerRollState : IState
     {
         public async UniTask EnterState()
         {

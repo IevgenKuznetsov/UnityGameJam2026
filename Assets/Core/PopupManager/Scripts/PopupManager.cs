@@ -26,7 +26,7 @@ namespace Core.PopupManager
             _uiContainer = uiContainer;
         }
 
-        public async UniTask ShowPopup<T>(PopupType popupType) where T : BasePopupView
+        public async UniTask<T> ShowPopup<T>(PopupType popupType) where T : BasePopupView
         {
             if (!_handleCache.TryGetValue(popupType, out var handle))
             {
@@ -39,6 +39,7 @@ namespace Core.PopupManager
             var instance = GameObject.Instantiate(handle.Result, _uiContainer.PopupCanvas.transform);
             _activeInstances[popupType] = instance;
             OnShow?.Invoke(popupType);
+            return instance.GetComponent<T>();
         }
 
         public void HidePopup(PopupType popupType)
