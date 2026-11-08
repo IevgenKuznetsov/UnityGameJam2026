@@ -1,6 +1,7 @@
 using Core.PopupManager;
 using Core.SceneManagement;
 using Core.StateMachine.Scripts;
+using Core.Utils;
 using Features.GameStateMachine.Scripts;
 using Features.Popups.MainMenuPopup;
 using UnityEngine;
@@ -14,14 +15,14 @@ namespace Core.Installer
         [SerializeField] private Core.AudioManager.AudioManager _audioManager;
         [SerializeField] private PopupsHolder _popupsHolder;
         [SerializeField] private UIContainer _uiContainer;
-        
+
         protected override void Configure(IContainerBuilder builder)
         {
             builder.Register<SceneManagementService>(Lifetime.Singleton).AsImplementedInterfaces();
+            builder.Register<AddressableService>(Lifetime.Singleton).AsImplementedInterfaces();
             BindAudio(builder);
             BindPopups(builder);
             BindStateMachine(builder);
-            
         }
 
         private void BindAudio(IContainerBuilder builder)

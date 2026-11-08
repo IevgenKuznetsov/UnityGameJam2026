@@ -1,42 +1,39 @@
 ﻿using System;
 using System.Collections.Generic;
+using Core.Utils;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
-using UnityEngine.ResourceManagement.AsyncOperations;
 using VContainer;
 
 namespace Core.PopupManager
 {
     public class PopupManager : IPopupManager
     {
+        private const string AddressableScope = "PopupManager";
+
         private readonly UIContainer _uiContainer;
         private readonly PopupsHolder _popupsHolder;
+        private readonly IAddressableService _addressableService;
 
-        private readonly Dictionary<PopupType, AsyncOperationHandle<GameObject>> _handleCache = new();
         private readonly Dictionary<PopupType, GameObject> _activeInstances = new();
-        
+
         public event Action<PopupType> OnShow;
         public event Action<PopupType> OnHide;
 
         [Inject]
-        public PopupManager(PopupsHolder popupsHolder, UIContainer uiContainer)
+        public PopupManager(IAddressableService addressableService, PopupsHolder popupsHolder, UIContainer uiContainer)
         {
+            _addressableService = addressableService;
             _popupsHolder = popupsHolder;
             _uiContainer = uiContainer;
         }
 
         public async UniTask<T> ShowPopup<T>(PopupType popupType) where T : BasePopupView
         {
-            if (!_handleCache.TryGetValue(popupType, out var handle))
-            {
-                var config = _popupsHolder.GetPopupConfig(popupType);
-                handle = Addressables.LoadAssetAsync<GameObject>(config.PopupPrefab);
-                await handle;
-                _handleCache[popupType] = handle;
-            }
+            var config = _popupsHolder.GetPopupConfig(popupType);
+            var prefab = await _addressableService.LoadAsync<GameObject>(config.PopupPrefab, AddressableScope);
 
-            var instance = GameObject.Instantiate(handle.Result, _uiContainer.PopupCanvas.transform);
+            var instance = GameObject.Instantiate(prefab, _uiContainer.PopupCanvas.transform);
             _activeInstances[popupType] = instance;
             OnShow?.Invoke(popupType);
             return instance.GetComponent<T>();
@@ -50,11 +47,9 @@ namespace Core.PopupManager
                 _activeInstances.Remove(popupType);
             }
 
-            if (_handleCache.TryGetValue(popupType, out var handle))
-            {
-                Addressables.Release(handle);
-                _handleCache.Remove(popupType);
-            }
+            var config = _popupsHolder.GetPopupConfig(popupType);
+            _addressableService.Release(config.PopupPrefab);
+
             OnHide?.Invoke(popupType);
         }
     }

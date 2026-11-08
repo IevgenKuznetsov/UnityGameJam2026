@@ -1,4 +1,7 @@
+using System;
 using System.Collections.Generic;
+using System.Net.NetworkInformation;
+using Core.Utils;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -9,6 +12,7 @@ namespace Core.AudioManager
 {
     public class AudioManager : MonoBehaviour
     {
+        private const string AddressableScope = "AudioManager";
         [SerializeField] private AudioClipsHolder _audioClipsHolder;
         [SerializeField] private AudioMixer _audioMixer;
         
@@ -16,10 +20,12 @@ namespace Core.AudioManager
         private Dictionary<AudioType, AudioPlayer> _audioPlayers = new Dictionary<AudioType, AudioPlayer>();
         private Dictionary<string, AudioClip> _audioClips = new Dictionary<string, AudioClip>();
         private bool _isInitialized;
+        private IAddressableService _addressableService;
 
         [Inject]
-        public void Construct()
+        public void Construct(IAddressableService addressableService)
         {
+            _addressableService = addressableService;
             DontDestroyOnLoad(this);
             InitializeAsync().Forget();
         }
@@ -33,6 +39,11 @@ namespace Core.AudioManager
                 PreloadAudioFiles());
             
             _isInitialized = true;
+        }
+
+        private void OnDestroy()
+        {
+            _addressableService.ReleaseScope(AddressableScope);
         }
 
         public void ChangeVolume(float volume, AudioType audioType)
@@ -58,9 +69,8 @@ namespace Core.AudioManager
         {
             foreach (var clipSettings in _audioClipsHolder.AudioClips)
             {
-                var loadOperation = Addressables.LoadAssetAsync<AudioClip>(clipSettings.AudioClipReference);
-                await loadOperation;
-                _audioClips.Add(clipSettings.AudioClipName, loadOperation.Result);
+                var clip =  await _addressableService.LoadAsync<AudioClip>(clipSettings.AudioClipReference, AddressableScope);
+                _audioClips.Add(clipSettings.AudioClipName, clip);
                 _audioSettings.Add(clipSettings.AudioClipName, clipSettings);
             }
         }
