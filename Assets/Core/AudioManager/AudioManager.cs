@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Net.NetworkInformation;
 using Core.Utils;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
 using UnityEngine.Audio;
 using VContainer;
 
@@ -16,9 +14,13 @@ namespace Core.AudioManager
         [SerializeField] private AudioClipsHolder _audioClipsHolder;
         [SerializeField] private AudioMixer _audioMixer;
         
+        private const string MasterVolumeParam = "MasterVolume";
+
         private Dictionary<string, AudioClipData> _audioSettings = new Dictionary<string, AudioClipData>();
         private Dictionary<AudioType, AudioPlayer> _audioPlayers = new Dictionary<AudioType, AudioPlayer>();
         private Dictionary<string, AudioClip> _audioClips = new Dictionary<string, AudioClip>();
+        private Dictionary<AudioType, float> _volumes = new Dictionary<AudioType, float>();
+        private float _masterVolume = 1f;
         private bool _isInitialized;
         private IAddressableService _addressableService;
 
@@ -26,7 +28,6 @@ namespace Core.AudioManager
         public void Construct(IAddressableService addressableService)
         {
             _addressableService = addressableService;
-            DontDestroyOnLoad(this);
             InitializeAsync().Forget();
         }
 
@@ -40,20 +41,31 @@ namespace Core.AudioManager
             
             _isInitialized = true;
         }
+        private void Awake() =>
+            DontDestroyOnLoad(this);
 
-        private void OnDestroy()
-        {
+        private void OnDestroy() =>
             _addressableService.ReleaseScope(AddressableScope);
+
+        public void ChangeMasterVolume(float volume)
+        {
+            _masterVolume = volume;
+            _audioMixer.SetFloat(MasterVolumeParam, Mathf.Log10(Mathf.Clamp(volume, 0.0001f, 1f)) * 20f);
         }
+
+        public float GetMasterVolume() => _masterVolume;
+
+        public float GetVolume(AudioType audioType) =>
+            _volumes.TryGetValue(audioType, out var v) ? v : 1f;
 
         public void ChangeVolume(float volume, AudioType audioType)
         {
+            _volumes[audioType] = volume;
             _audioPlayers[audioType].SetVolume(volume);
         }
         
         public void PlaySound(string audioName)
         {
-            Debug.Log($"Playing {audioName}");
             var audioSettings = _audioSettings[audioName];
             var audioClip = _audioClips[audioName];
             _audioPlayers[audioSettings.AudioType].PlaySound(audioClip, audioSettings);
@@ -91,5 +103,8 @@ namespace Core.AudioManager
 
             await UniTask.Yield();
         }
+
+        public void PlayClick() =>
+            PlaySound("Click");
     }
 }

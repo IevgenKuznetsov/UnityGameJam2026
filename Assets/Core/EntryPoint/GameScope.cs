@@ -4,6 +4,7 @@ using Core.StateMachine.Scripts;
 using Core.Utils;
 using Features.GameStateMachine.Scripts;
 using Features.Popups.MainMenuPopup;
+using Features.Popups.SettingsMenuPopup;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -46,7 +47,7 @@ namespace Core.Installer
             builder.RegisterInstance(_popupsHolder).AsSelf();
             builder.Register<PopupManager.PopupManager>(Lifetime.Singleton).AsImplementedInterfaces();
             builder.Register<MainMenuController>(Lifetime.Singleton).AsSelf();
-            
+            builder.Register<SettingsMenuController>(Lifetime.Singleton).AsSelf();
         }
     }
 }

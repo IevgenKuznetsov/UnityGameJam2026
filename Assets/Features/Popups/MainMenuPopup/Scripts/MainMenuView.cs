@@ -51,7 +51,7 @@ namespace Features.Popups.MainMenuPopup
             _exitButton.onClick.RemoveListener(HandleExitClicked);
         }
 
-        private void PlayClickSound() => _audioManager?.PlaySound(_clickSound);
+        private void PlayClickSound() => _audioManager?.PlayClick();
 
         private void HandleCreditsClicked()
         {

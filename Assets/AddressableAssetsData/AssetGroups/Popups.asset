@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Popups
   m_GUID: 15a852773256beb4c83592e830a3993e
   m_SerializeEntries:
+  - m_GUID: 2605edb0bb8fd8448bc758108d9b4527
+    m_Address: SettingsMenu
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 42f2ae5d1a8741d41855c10cb173685d
     m_Address: MainMenu
     m_ReadOnly: 0

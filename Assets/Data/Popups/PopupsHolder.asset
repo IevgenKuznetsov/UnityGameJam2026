@@ -20,3 +20,10 @@ MonoBehaviour:
       m_SubObjectType: 
       m_SubObjectGUID: 
       m_EditorAssetChanged: 1
+  - _popupType: 1
+    _popupPrefab:
+      m_AssetGUID: 2605edb0bb8fd8448bc758108d9b4527
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1

@@ -12,7 +12,7 @@ namespace Core.PopupManager
         
         public Canvas OverlayCanvas => _overlayCanvas;
         public Canvas PopupCanvas => _popupCanvas;
-        public Canvas ModularCanvas => _modularCanvas;
+        public Canvas ModalCanvas => _modularCanvas;
 
         public void Awake()
         {

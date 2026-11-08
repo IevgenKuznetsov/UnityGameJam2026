@@ -124,7 +124,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4541419238921492989, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
   m_PrefabInstance: {fileID: 8057450139040055767}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1288995065}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f09fd15fb7d43a9a848b4cbdd6e5db9, type: 3}
@@ -226,6 +226,8 @@ MonoBehaviour:
   autoRun: 1
   autoInjectGameObjects:
   - {fileID: 1037116884}
+  - {fileID: 752033375}
+  - {fileID: 1288995065}
   _audioManager: {fileID: 752033377}
   _popupsHolder: {fileID: 11400000, guid: 088b9ffdb0216f1479fcba0c5d1470a0, type: 2}
   _uiContainer: {fileID: 642490178}
@@ -241,6 +243,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28f2b5e213324710beafc08c77c09106, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Core.EntryPoint.Bootstrap
+--- !u!1 &1288995065 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3724592489911230848, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
+  m_PrefabInstance: {fileID: 8057450139040055767}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2032616722
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,6 +342,10 @@ PrefabInstance:
     - target: {fileID: 656566759936379087, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
       propertyPath: m_ReferenceResolution.y
       value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 2793657920638834052, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
+      propertyPath: m_Name
+      value: ModalLayer
       objectReference: {fileID: 0}
     - target: {fileID: 2850225583048088846, guid: 277f4985d84ce124694777eb55b40e2e, type: 3}
       propertyPath: m_LocalPosition.x
