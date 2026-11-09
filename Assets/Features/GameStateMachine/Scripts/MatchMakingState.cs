@@ -15,18 +15,21 @@ namespace Features.GameStateMachine.Scripts
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
         private readonly ISceneManagementService _sceneManagementService;
+        private readonly MatchSettings _matchSettings;
 
         [Inject]
         public MatchMakingState(
             IStateMachine stateMachine,
             ISceneManagementService sceneManagementService,
             MatchController matchController,
-            GameUIController gameUIController)
+            GameUIController gameUIController,
+            MatchSettings testSettings)
         {
             _stateMachine = stateMachine;
             _sceneManagementService = sceneManagementService;
             _matchController = matchController;
             _gameUIController = gameUIController;
+            _matchSettings = testSettings;
         }
 
         public async UniTask EnterState()
@@ -38,6 +41,7 @@ namespace Features.GameStateMachine.Scripts
             // - Binding GameUIView to GameUIController
             // - Swapping the state machine resolver to the child scope
 
+            _matchController.SetMatchSettings(_matchSettings);
             _matchController.StartNewMatch();
 
             _gameUIController.UpdateStats(

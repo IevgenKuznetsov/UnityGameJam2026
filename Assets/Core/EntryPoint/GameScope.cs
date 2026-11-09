@@ -18,7 +18,7 @@ namespace Core.Installer
         [SerializeField] private Core.AudioManager.AudioManager _audioManager;
         [SerializeField] private PopupsHolder _popupsHolder;
         [SerializeField] private UIContainer _uiContainer;
-        [SerializeField] private MatchSettings _matchSettings;
+        [SerializeField] private MatchSettings _testSettings;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -26,6 +26,7 @@ namespace Core.Installer
             builder.Register<AddressableService>(Lifetime.Singleton).AsImplementedInterfaces();
             BindAudio(builder);
             BindPopups(builder);
+            builder.RegisterInstance(_testSettings);
             BindGameplay(builder);
             BindStateMachine(builder);
         }
@@ -37,7 +38,6 @@ namespace Core.Installer
 
         private void BindGameplay(IContainerBuilder builder)
         {
-            builder.RegisterInstance(_matchSettings).AsSelf();
             builder.Register<MatchController>(Lifetime.Singleton).AsSelf();
             builder.Register<GameUIController>(Lifetime.Singleton).AsSelf();
         }

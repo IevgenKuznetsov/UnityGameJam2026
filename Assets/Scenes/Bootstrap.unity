@@ -188,7 +188,7 @@ GameObject:
   - component: {fileID: 1037116886}
   - component: {fileID: 1037116887}
   m_Layer: 0
-  m_Name: Bootstrap
+  m_Name: GameScope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -231,7 +231,7 @@ MonoBehaviour:
   _audioManager: {fileID: 752033377}
   _popupsHolder: {fileID: 11400000, guid: 088b9ffdb0216f1479fcba0c5d1470a0, type: 2}
   _uiContainer: {fileID: 642490178}
-  _matchSettings: {fileID: 0}
+  _testSettings: {fileID: 11400000, guid: dbac30728e3458c40bc1363736b6ae22, type: 2}
 --- !u!114 &1037116887
 MonoBehaviour:
   m_ObjectHideFlags: 0

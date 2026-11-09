@@ -1,7 +1,5 @@
-using System;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
-using UnityEngine.UI;
 
 namespace Features.GameUI
 {

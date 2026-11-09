@@ -21,7 +21,7 @@ namespace Features.GameLogic
         {
             builder.RegisterInstance(_gameSceneReferences);
             builder.RegisterInstance(_gameUIView);
-
+            
             builder.Register<EnemyRollState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<PlayerRollState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<EnemySkillsState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();

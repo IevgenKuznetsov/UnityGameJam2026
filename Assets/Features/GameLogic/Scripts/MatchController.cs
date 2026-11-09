@@ -2,13 +2,12 @@ using System;
 using Cysharp.Threading.Tasks;
 using Features.Dices;
 using UnityEngine;
-using VContainer;
 
 namespace Features.GameLogic
 {
     public class MatchController
     {
-        private readonly MatchSettings _matchSettings;
+        private MatchSettings _matchSettings;
 
         private MatchModel _matchModel;
         private GameSceneReferences _refs;
@@ -28,12 +27,11 @@ namespace Features.GameLogic
         public event Action<int> OnEnemyLuckChanged;
         public event Action<bool> OnMatchEnd;
 
-        [Inject]
-        public MatchController(MatchSettings matchSettings)
+        public void SetMatchSettings(MatchSettings matchSettings)
         {
             _matchSettings = matchSettings;
         }
-
+        
         public void Bind(GameSceneReferences refs)
         {
             _refs = refs;
