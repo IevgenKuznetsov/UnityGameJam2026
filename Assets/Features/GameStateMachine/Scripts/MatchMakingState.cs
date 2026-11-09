@@ -3,7 +3,6 @@ using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
 using Features.GameUI;
-using UnityEngine;
 using VContainer;
 
 namespace Features.GameStateMachine.Scripts
@@ -34,11 +33,11 @@ namespace Features.GameStateMachine.Scripts
         {
             await _sceneManagementService.LoadSceneAsync(GameScene);
 
-            var refs = Object.FindFirstObjectByType<GameSceneReferences>();
-            Debug.Assert(refs != null, "GameSceneReferences not found in GameScene");
+            // GameplayScope in the loaded scene handles:
+            // - Binding GameSceneReferences to MatchController
+            // - Binding GameUIView to GameUIController
+            // - Swapping the state machine resolver to the child scope
 
-            _matchController.Bind(refs);
-            _gameUIController.Bind(refs.GameUIView);
             _matchController.StartNewMatch();
 
             _gameUIController.UpdateStats(

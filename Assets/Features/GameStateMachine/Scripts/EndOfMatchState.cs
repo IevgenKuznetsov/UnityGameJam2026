@@ -43,8 +43,7 @@ namespace Features.GameStateMachine.Scripts
 
         public UniTask ExitState()
         {
-            _gameUIController.Unbind();
-            _matchController.Unbind();
+            // Unbind is handled by GameplayScope.OnDestroy when the scene unloads
             return UniTask.CompletedTask;
         }
     }

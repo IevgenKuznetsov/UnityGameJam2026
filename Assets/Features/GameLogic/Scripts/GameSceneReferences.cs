@@ -1,5 +1,4 @@
 using Features.Dices;
-using Features.GameUI;
 using Features.LuckyNumber;
 using Features.RollZone;
 using UnityEngine;
@@ -14,7 +13,6 @@ namespace Features.GameLogic
         [SerializeField] private Transform _enemyHandTransform;
         [SerializeField] private Transform _throwTarget;
         [SerializeField] private LuckyNumberDisplay _luckyNumberDisplay;
-        [SerializeField] private GameUIView _gameUIView;
         [SerializeField] private RollZoneManager _rollZoneManager;
 
         public Dice[] PlayerDice => _playerDice;
@@ -23,7 +21,6 @@ namespace Features.GameLogic
         public Transform EnemyHandTransform => _enemyHandTransform;
         public Transform ThrowTarget => _throwTarget;
         public LuckyNumberDisplay LuckyNumberDisplay => _luckyNumberDisplay;
-        public GameUIView GameUIView => _gameUIView;
         public RollZoneManager RollZoneManager => _rollZoneManager;
     }
 }

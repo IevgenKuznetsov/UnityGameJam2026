@@ -15,6 +15,11 @@ namespace Core.StateMachine.Scripts
         {
             _resolver = objectResolver;
         }
+
+        public void SetResolver(IObjectResolver resolver)
+        {
+            _resolver = resolver;
+        }
         
         public async UniTask Enter<TState>() 
             where TState : class, IState

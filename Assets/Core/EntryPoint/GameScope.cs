@@ -42,18 +42,14 @@ namespace Core.Installer
             builder.Register<GameUIController>(Lifetime.Singleton).AsSelf();
         }
 
-        private void BindStateMachine(IContainerBuilder builder)
+        private static void BindStateMachine(IContainerBuilder builder)
         {
             builder.Register<GameStateMachine>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<InitState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<MainMenuState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<MatchMakingState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
-            builder.Register<PlayerRollState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
-            builder.Register<EnemyRollState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
-            builder.Register<EnemySkillsState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
-            builder.Register<PlayerSkillsState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
-            builder.Register<RoundFinishState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
-            builder.Register<EndOfMatchState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
+            // Gameplay states (EnemyRollState, PlayerRollState, etc.) are registered
+            // in GameplayScope — the child scope living in GameScene.
         }
 
         private void BindPopups(IContainerBuilder builder)
