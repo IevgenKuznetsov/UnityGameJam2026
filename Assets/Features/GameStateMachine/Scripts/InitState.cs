@@ -30,9 +30,10 @@ namespace Features.GameStateMachine.Scripts
             return UniTask.CompletedTask;
         }
         
-        private async UniTask LoadPlayerProgress()
+        private UniTask LoadPlayerProgress()
         {
             
+            return UniTask.CompletedTask;
         }
 
         

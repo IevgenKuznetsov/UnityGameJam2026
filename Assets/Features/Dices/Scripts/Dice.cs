@@ -9,16 +9,17 @@ namespace Features.Dices
     public class Dice : MonoBehaviour
     {
         public event Action<DiceFaceType> OnDiceRollFinished;
-        
+
         [SerializeField] private List<DiceFace> _faces;
         [SerializeField] private Rigidbody _rigidbody;
-        
+
         [SerializeField] private DiceFaceArtHolder _art;
         [SerializeField] private DiceConfig _defaultConfig;
-        
+
         private DiceFaceType _currentFace;
-        
+
         public DiceFaceType CurrentFace => _currentFace;
+        public Rigidbody Rigidbody => _rigidbody;
 
         public void Awake()
         {
@@ -50,11 +51,28 @@ namespace Features.Dices
             }
             _rigidbody.centerOfMass = totalWeight > 0f ? centerOfMass / totalWeight : Vector3.zero;
         }
-        
+
         public async UniTask ThrowDice(Transform origin, float force)
         {
             transform.position = origin.position;
             _rigidbody.AddForce(origin.forward*force, ForceMode.Impulse);
+            await WaitForSettleAndDetectFace();
+        }
+
+        public async UniTask ThrowDiceToward(Vector3 targetPosition, float force)
+        {
+            var direction = (targetPosition - transform.position).normalized;
+            _rigidbody.isKinematic = false;
+            _rigidbody.AddForce(direction * force, ForceMode.Impulse);
+            _rigidbody.AddTorque(
+                Random.insideUnitSphere * (force * 0.5f),
+                ForceMode.Impulse
+            );
+            await WaitForSettleAndDetectFace();
+        }
+
+        private async UniTask WaitForSettleAndDetectFace()
+        {
             await UniTask.Yield();
             while (!_rigidbody.IsSleeping())
             {
@@ -63,9 +81,8 @@ namespace Features.Dices
 
             _currentFace = GetTopDiceFace();
             OnDiceRollFinished?.Invoke(_currentFace);
-            Debug.Log(_currentFace);
         }
-        
+
         private DiceFaceType GetTopDiceFace()
         {
             var topFace = DiceFaceType.Unset;
@@ -90,5 +107,5 @@ namespace Features.Dices
             Gizmos.DrawWireSphere(transform.position + _rigidbody.centerOfMass, 0.2f);
         }
     }
-    
+
 }
