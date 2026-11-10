@@ -40,8 +40,8 @@ namespace Features.GameLogic
             _gameUIController = Container.Resolve<GameUIController>();
 
             _stateMachine.SetResolver(Container);
-            _matchController.Bind(_gameSceneReferences);
             _gameUIController.Bind(_gameUIView);
+            _matchController.Bind(_gameSceneReferences, _gameUIController);
         }
 
         private void OnDestroy()

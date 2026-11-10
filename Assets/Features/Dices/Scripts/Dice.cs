@@ -12,30 +12,66 @@ namespace Features.Dices
 
         [SerializeField] private List<DiceFace> _faces;
         [SerializeField] private Rigidbody _rigidbody;
-
         [SerializeField] private DiceFaceArtHolder _art;
-        [SerializeField] private DiceConfig _defaultConfig;
 
         private DiceFaceType _currentFace;
+        private DiceConfig _config;
 
         public DiceFaceType CurrentFace => _currentFace;
         public Rigidbody Rigidbody => _rigidbody;
+        public DiceConfig Config => _config;
 
-        public void Awake()
+        public void InitializeDice(DiceConfig config)
         {
-            InitializeDice(_art, _defaultConfig);
-            transform.Rotate(Vector3.up, Random.Range(0f, 360f), Space.Self);
-            transform.Rotate(Vector3.right, Random.Range(0f, 360f), Space.Self);
-            ThrowDice(transform, Random.Range(10,30)).Forget();//Test
-        }
-
-        public void InitializeDice(DiceFaceArtHolder holder, DiceConfig config)
-        {
+            _config = config;
             for (int i = 0; i < _faces.Count; i++)
             {
                 var faceType = config.FaceConfigs[i].DiceFaceType;
-                _faces[i].SetDiceFace(faceType, holder.GetFace(faceType));
+                _faces[i].SetDiceFace(faceType, _art.GetFace(faceType));
                 _faces[i].SetWeight(config.FaceConfigs[i].FaceWeight);
+            }
+            RandomizeRotation();
+            CalculateCenterOfMass();
+        }
+
+        /// <summary>
+        /// Adds LuckChangeOfWeight to each face's weight, clamped to the config's weight range.
+        /// </summary>
+        public void ApplyBless()
+        {
+            ApplyWeightShift(1f);
+        }
+
+        /// <summary>
+        /// Subtracts LuckChangeOfWeight from each face's weight, clamped to the config's weight range.
+        /// </summary>
+        public void ApplyCurse()
+        {
+            ApplyWeightShift(-1f);
+        }
+
+        /// <summary>
+        /// Applies a vertical force + random torque to re-roll this dice in place.
+        /// </summary>
+        public async UniTask KickDice(Vector3 direction, float force, float torque)
+        {
+            _rigidbody.isKinematic = false;
+            _rigidbody.AddForce(direction * force, ForceMode.Impulse);
+            _rigidbody.AddTorque(Random.insideUnitSphere * torque, ForceMode.Impulse);
+            await WaitForSettleAndDetectFace();
+        }
+
+        private void ApplyWeightShift(float sign)
+        {
+            if (_config == null) return;
+            var range = _config.WeightRange;
+
+            for (int i = 0; i < _faces.Count; i++)
+            {
+                var cfg = _config.FaceConfigs[i];
+                float newWeight = _faces[i].FaceWeight + cfg.LuckChangeOfWeight * sign;
+                newWeight = Mathf.Clamp(newWeight, range.x, range.y);
+                _faces[i].SetWeight(newWeight);
             }
             CalculateCenterOfMass();
         }
@@ -52,23 +88,26 @@ namespace Features.Dices
             _rigidbody.centerOfMass = totalWeight > 0f ? centerOfMass / totalWeight : Vector3.zero;
         }
 
-        public async UniTask ThrowDice(Transform origin, float force)
-        {
-            transform.position = origin.position;
-            _rigidbody.AddForce(origin.forward*force, ForceMode.Impulse);
-            await WaitForSettleAndDetectFace();
-        }
-
-        public async UniTask ThrowDiceToward(Vector3 targetPosition, float force)
+        public async UniTask ThrowDiceToward(Vector3 targetPosition, float force, float torque)
         {
             var direction = (targetPosition - transform.position).normalized;
             _rigidbody.isKinematic = false;
             _rigidbody.AddForce(direction * force, ForceMode.Impulse);
-            _rigidbody.AddTorque(
-                Random.insideUnitSphere * (force * 0.5f),
-                ForceMode.Impulse
-            );
+            _rigidbody.AddTorque(Random.insideUnitSphere * torque, ForceMode.Impulse);
             await WaitForSettleAndDetectFace();
+        }
+
+        /// <summary>
+        /// Returns the current top face without waiting for settle. Used for live UI updates.
+        /// </summary>
+        public DiceFaceType GetTopFaceLive()
+        {
+            return GetTopDiceFace();
+        }
+
+        public void RandomizeRotation()
+        {
+            transform.rotation = Random.rotation;
         }
 
         private async UniTask WaitForSettleAndDetectFace()

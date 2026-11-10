@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3652de60cea4b5948b717c6580b95943
+guid: ff6d6b611d52470448b65e5e13f2c931
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5546122825879321214
-    second: dice_chance_0
+      213: -3446441072009380990
+    second: Health and luck indicators_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -125,6 +125,19 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
     buildTarget: WindowsStoreApps
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -141,23 +154,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: dice_chance_0
+      name: Health and luck indicators_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1024
-        height: 1024
+        x: 19
+        y: 536
+        width: 485
+        height: 477
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 28507caaca63803b0800000000000000
-      internalID: -5546122825879321214
+      spriteID: 28b7093ea18cb20d0800000000000000
+      internalID: -3446441072009380990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health and luck indicators_1
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 535
+        width: 483
+        height: 478
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 161fb542f027ff94cbacc98d92cae808
+      internalID: 495292071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health and luck indicators_2
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 36
+        width: 483
+        height: 475
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8508d940432e87488a6c10e8f27dfaa
+      internalID: 1850734401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Health and luck indicators_3
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 35
+        width: 483
+        height: 476
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55d8915c71259674cad103c6c3cbc478
+      internalID: -1169288442
       vertices: []
       indices: 
       edges: []
@@ -166,7 +245,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ba2a276a57894014da603b0b6b8a80fd
     internalID: 0
     vertices: []
     indices: 
@@ -174,9 +253,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      dice_chance_0: -5546122825879321214
+      Health and luck indicators_0: -3446441072009380990
+      Health and luck indicators_1: 495292071
+      Health and luck indicators_2: 1850734401
+      Health and luck indicators_3: -1169288442
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

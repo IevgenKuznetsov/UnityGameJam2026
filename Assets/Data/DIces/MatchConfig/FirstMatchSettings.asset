@@ -17,3 +17,13 @@ MonoBehaviour:
   _defaultHealth: 7
   _defaultLuck: 4
   _diceConfig: {fileID: 11400000, guid: 4c566f375a6bea941b7e87c28303187a, type: 2}
+  _blessCost: 1
+  _curseCost: 1
+  _rerollCost: 2
+  _kickTableCost: 3
+  _throwForceMin: 20
+  _throwForceMax: 35
+  _throwTorque: 12
+  _diceSeparation: 0.6
+  _kickVerticalForce: 8
+  _kickTorque: 4

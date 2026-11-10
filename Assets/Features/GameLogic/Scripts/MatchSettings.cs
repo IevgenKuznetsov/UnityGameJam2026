@@ -1,4 +1,5 @@
 ﻿using Features.Dices;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Features.GameLogic
@@ -11,12 +12,40 @@ namespace Features.GameLogic
         [SerializeField] private int _defaultHealth;
         [SerializeField] private int _defaultLuck;
         [SerializeField] private DiceConfig _diceConfig;
-        
+
+        [Title("Skill Costs (Luck)")]
+        [SerializeField] private int _blessCost = 1;
+        [SerializeField] private int _curseCost = 1;
+        [SerializeField] private int _rerollCost = 2;
+        [SerializeField] private int _kickTableCost = 3;
+
+        [Title("Throw Settings")]
+        [SerializeField] private float _throwForceMin = 20f;
+        [SerializeField] private float _throwForceMax = 35f;
+        [SerializeField] private float _throwTorque = 12f;
+        [SerializeField] private float _diceSeparation = 0.6f;
+
+        [Title("Kick Table Physics")]
+        [SerializeField] private float _kickVerticalForce = 8f;
+        [SerializeField] private float _kickTorque = 4f;
+
         public int MaxHealth => _maxHealth;
         public int MaxLuck => _maxLuck;
         public int DefaultHealth => _defaultHealth;
         public int DefaultLuck => _defaultLuck;
         public DiceConfig DiceConfig => _diceConfig;
-        
+
+        public int BlessCost => _blessCost;
+        public int CurseCost => _curseCost;
+        public int RerollCost => _rerollCost;
+        public int KickTableCost => _kickTableCost;
+
+        public float ThrowForceMin => _throwForceMin;
+        public float ThrowForceMax => _throwForceMax;
+        public float ThrowTorque => _throwTorque;
+        public float DiceSeparation => _diceSeparation;
+
+        public float KickVerticalForce => _kickVerticalForce;
+        public float KickTorque => _kickTorque;
     }
 }

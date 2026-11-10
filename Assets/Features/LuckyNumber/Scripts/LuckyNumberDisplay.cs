@@ -1,5 +1,5 @@
-using System.Threading;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -11,83 +11,180 @@ namespace Features.LuckyNumber
         [SerializeField] private Light _light;
         [SerializeField] private ParticleSystem _particles;
 
-        [Header("Animation Settings")]
-        [SerializeField] private float _overshootScale = 1.2f;
-        [SerializeField] private float _overshootDuration = 0.3f;
-        [SerializeField] private float _settleDuration = 0.1f;
+        [Header("Appear / Disappear")]
+        [SerializeField] private float _appearDuration = 0.5f;
+        [SerializeField] private float _totalRotation = 360f;
+        [SerializeField] private float _overshootScale = 1.15f;
+        [SerializeField] private float _overshootDuration = 0.12f;
+        [SerializeField] private float _settleDuration = 0.08f;
         [SerializeField] private float _targetLightIntensity = 2f;
-        [SerializeField] private float _pulseAmplitude = 0.3f;
-        [SerializeField] private float _pulsePeriod = 1.5f;
 
-        private CancellationTokenSource _pulseCts;
+        [Header("Idle Jelly")]
+        [SerializeField] private float _jellyScaleAmplitude = 0.06f;
+        [SerializeField] private float _jellyScaleSpeed = 2.5f;
+        [SerializeField] private float _jellyPositionAmplitude = 0.04f;
+        [SerializeField] private float _jellyPositionSpeed = 1.8f;
+        [SerializeField] private float _jellySquashStretch = 0.04f;
+        [SerializeField] private float _jellySquashSpeed = 3.2f;
+        [SerializeField] private float _lightPulseAmplitude = 0.3f;
+
+        private Sequence _appearSequence;
+        private Sequence _idleSequence;
+        private Sequence _disappearSequence;
+        private Vector3 _restPosition;
+        private Quaternion _restRotation;
 
         private void OnDisable()
         {
-            StopPulsing();
+            KillAllTweens();
         }
 
-        public async UniTask Show(int number)
+        private void OnDestroy()
         {
+            KillAllTweens();
+        }
+
+        /// <summary>
+        /// Mode 1: Number spins in from zero scale with rotation, then enters idle.
+        /// </summary>
+        public async UniTask Appear(int number)
+        {
+            KillAllTweens();
+
             _text.text = number.ToString();
             gameObject.SetActive(true);
+
+            _restPosition = transform.localPosition;
+            _restRotation = transform.localRotation;
+
             transform.localScale = Vector3.zero;
+            transform.localRotation = _restRotation;
             _light.intensity = 0f;
 
-            // Scale up with overshoot
-            await LerpScale(Vector3.zero, Vector3.one * _overshootScale, _overshootDuration);
-            await LerpScale(Vector3.one * _overshootScale, Vector3.one, _settleDuration);
+            var endRotation = _restRotation * Quaternion.Euler(0f, 0f, _totalRotation);
 
-            // Fire particle burst
-            _particles.Play();
+            _appearSequence = DOTween.Sequence()
+                // Spin + scale + light up together
+                .Append(transform.DOScale(Vector3.one, _appearDuration).SetEase(Ease.OutCubic))
+                .Join(transform.DOLocalRotateQuaternion(endRotation, _appearDuration).SetEase(Ease.OutCubic))
+                .Join(_light.DOIntensity(_targetLightIntensity, _appearDuration).SetEase(Ease.OutCubic))
+                // Overshoot pop
+                .Append(transform.DOScale(Vector3.one * _overshootScale, _overshootDuration).SetEase(Ease.OutQuad))
+                .Append(transform.DOScale(Vector3.one, _settleDuration).SetEase(Ease.InQuad))
+                // Snap rotation back to rest (full 360 = visually same)
+                .AppendCallback(() => transform.localRotation = _restRotation)
+                .AppendCallback(() => _particles.Play())
+                .SetTarget(gameObject)
+                .SetLink(gameObject);
 
-            // Start continuous pulse
-            StartPulsing();
+            await _appearSequence.AsyncWaitForCompletion();
+
+            _appearSequence = null;
+            StartIdle();
         }
 
-        public async UniTask Hide()
+        /// <summary>
+        /// Mode 3: Reverse of appear — spins out to zero scale, then deactivates.
+        /// </summary>
+        public async UniTask Disappear()
         {
-            StopPulsing();
-            await LerpScale(transform.localScale, Vector3.zero, _settleDuration);
-            _light.intensity = 0f;
-            gameObject.SetActive(false);
+            KillAllTweens();
+
+            transform.localPosition = _restPosition;
+            transform.localRotation = _restRotation;
+            transform.localScale = Vector3.one;
+
+            var endRotation = _restRotation * Quaternion.Euler(0f, 0f, -_totalRotation);
+
+            _disappearSequence = DOTween.Sequence()
+                // Slight pop before spinning out
+                .Append(transform.DOScale(Vector3.one * _overshootScale, _settleDuration).SetEase(Ease.OutQuad))
+                // Reverse spin + shrink + light down
+                .Append(transform.DOScale(Vector3.zero, _appearDuration).SetEase(Ease.InCubic))
+                .Join(transform.DOLocalRotateQuaternion(endRotation, _appearDuration).SetEase(Ease.InCubic))
+                .Join(_light.DOIntensity(0f, _appearDuration).SetEase(Ease.InCubic))
+                .AppendCallback(() => gameObject.SetActive(false))
+                .SetTarget(gameObject)
+                .SetLink(gameObject);
+
+            await _disappearSequence.AsyncWaitForCompletion();
+
+            _disappearSequence = null;
         }
 
-        private async UniTask LerpScale(Vector3 from, Vector3 to, float duration)
+        /// <summary>
+        /// Mode 2: Jelly idle — squash/stretch loops, position shake, light pulse.
+        /// </summary>
+        private void StartIdle()
         {
-            var elapsed = 0f;
-            while (elapsed < duration)
+            KillIdle();
+
+            float scaleDuration = 1f / _jellyScaleSpeed;
+            float squashDuration = 1f / _jellySquashSpeed;
+            float positionDuration = 1f / _jellyPositionSpeed;
+
+            _idleSequence = DOTween.Sequence();
+
+            // Squash/stretch: scale X+Z up while Y down, then reverse
+            var squashOut = new Vector3(
+                1f + _jellySquashStretch + _jellyScaleAmplitude,
+                1f - _jellySquashStretch + _jellyScaleAmplitude,
+                1f + _jellySquashStretch + _jellyScaleAmplitude
+            );
+            var squashIn = new Vector3(
+                1f - _jellySquashStretch - _jellyScaleAmplitude,
+                1f + _jellySquashStretch - _jellyScaleAmplitude,
+                1f - _jellySquashStretch - _jellyScaleAmplitude
+            );
+
+            _idleSequence
+                // Jelly scale loop
+                .Append(transform.DOScale(squashOut, squashDuration).SetEase(Ease.InOutSine))
+                .Append(transform.DOScale(squashIn, squashDuration).SetEase(Ease.InOutSine))
+                .Append(transform.DOScale(Vector3.one, scaleDuration * 0.5f).SetEase(Ease.InOutSine))
+                // Position wobble
+                .Join(transform.DOLocalMove(
+                    _restPosition + new Vector3(_jellyPositionAmplitude, _jellyPositionAmplitude, 0f),
+                    positionDuration).SetEase(Ease.InOutSine))
+                .Append(transform.DOLocalMove(
+                    _restPosition + new Vector3(-_jellyPositionAmplitude, -_jellyPositionAmplitude, 0f),
+                    positionDuration).SetEase(Ease.InOutSine))
+                .Append(transform.DOLocalMove(_restPosition, positionDuration * 0.5f).SetEase(Ease.InOutSine))
+                // Light pulse
+                .Join(_light.DOIntensity(_targetLightIntensity + _lightPulseAmplitude, positionDuration)
+                    .SetEase(Ease.InOutSine))
+                .Append(_light.DOIntensity(_targetLightIntensity - _lightPulseAmplitude, positionDuration)
+                    .SetEase(Ease.InOutSine))
+                .Append(_light.DOIntensity(_targetLightIntensity, positionDuration * 0.5f)
+                    .SetEase(Ease.InOutSine))
+                .SetLoops(-1, LoopType.Restart)
+                .SetTarget(gameObject)
+                .SetLink(gameObject);
+        }
+
+        private void KillIdle()
+        {
+            if (_idleSequence != null && _idleSequence.IsActive())
             {
-                elapsed += Time.deltaTime;
-                var t = Mathf.Clamp01(elapsed / duration);
-                transform.localScale = Vector3.Lerp(from, to, t);
-                _light.intensity = Mathf.Lerp(0f, _targetLightIntensity, t);
-                await UniTask.Yield(destroyCancellationToken);
+                _idleSequence.Kill();
             }
-            transform.localScale = to;
+            _idleSequence = null;
+
+            transform.localScale = Vector3.one;
+            transform.localPosition = _restPosition;
         }
 
-        private void StartPulsing()
+        private void KillAllTweens()
         {
-            StopPulsing();
-            _pulseCts = new CancellationTokenSource();
-            PulseLoop(_pulseCts.Token).Forget();
-        }
+            if (_appearSequence != null && _appearSequence.IsActive())
+                _appearSequence.Kill();
+            _appearSequence = null;
 
-        private void StopPulsing()
-        {
-            _pulseCts?.Cancel();
-            _pulseCts?.Dispose();
-            _pulseCts = null;
-        }
+            if (_disappearSequence != null && _disappearSequence.IsActive())
+                _disappearSequence.Kill();
+            _disappearSequence = null;
 
-        private async UniTaskVoid PulseLoop(CancellationToken ct)
-        {
-            while (!ct.IsCancellationRequested)
-            {
-                var t = Time.time * (2f * Mathf.PI / _pulsePeriod);
-                _light.intensity = _targetLightIntensity + Mathf.Sin(t) * _pulseAmplitude;
-                await UniTask.Yield(ct);
-            }
+            KillIdle();
         }
     }
 }

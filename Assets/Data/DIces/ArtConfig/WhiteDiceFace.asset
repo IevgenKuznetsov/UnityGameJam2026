@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Features.Dices.DiceFaceArtHolder
   Faces:
   - key: 1
-    value: {fileID: -6936600649672069449, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    value: {fileID: -1159407692994506868, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - key: 2
-    value: {fileID: 1381619649, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    value: {fileID: 1297700936, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - key: 3
-    value: {fileID: 981377885, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    value: {fileID: -67845590, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - key: 4
-    value: {fileID: 1887648874, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    value: {fileID: 2123097533, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - key: 5
-    value: {fileID: -494471604, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    value: {fileID: -121367010, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - key: 6
-    value: {fileID: 1188245251, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    value: {fileID: -238414657, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - key: 7
-    value: {fileID: 567498132, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    value: {fileID: -348537416, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - key: 8
-    value: {fileID: -198259594, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    value: {fileID: 417511751, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - key: 9
-    value: {fileID: 425868303, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    value: {fileID: 1723259932, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}

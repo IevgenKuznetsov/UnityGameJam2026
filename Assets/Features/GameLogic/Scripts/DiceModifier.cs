@@ -4,6 +4,9 @@ namespace Features.GameLogic
     {
         None,
         Bless,
-        Curse
+        Curse,
+        RerollLeft,
+        RerollRight,
+        KickTable
     }
 }
