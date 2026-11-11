@@ -44,7 +44,7 @@ namespace Features.GameStateMachine.Scripts
             _matchController.SetMatchSettings(_matchSettings);
             _matchController.StartNewMatch();
 
-            _gameUIController.UpdateStats(
+            _gameUIController.InitializeStats(
                 _matchController.PlayerHealth,
                 _matchController.PlayerLuck,
                 _matchController.EnemyHealth,

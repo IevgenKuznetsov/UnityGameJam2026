@@ -48,7 +48,9 @@ namespace Features.GameStateMachine.Scripts
             );
 
             _matchController.ResetRoundState();
-            await _matchController.HideLuckyNumber();
+            await UniTask.WhenAll(
+                _matchController.HideLuckyNumber(),
+                _matchController.ResetAllDiceAura());
 
             if (_matchController.IsMatchOver)
                 await _stateMachine.Enter<EndOfMatchState>();

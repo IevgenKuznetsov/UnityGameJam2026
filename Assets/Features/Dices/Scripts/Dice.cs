@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Core.AudioManager;
 using Cysharp.Threading.Tasks;
+using Features.Gestures;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -11,15 +12,22 @@ namespace Features.Dices
     {
         public event Action<DiceFaceType> OnDiceRollFinished;
 
+        private static readonly int AuraColorId = Shader.PropertyToID("_AuraColor");
+        private static readonly int AuraIntensityId = Shader.PropertyToID("_AuraIntensity");
+
         [SerializeField] private List<DiceFace> _faces;
         [SerializeField] private Rigidbody _rigidbody;
         [SerializeField] private DiceFaceArtHolder _art;
+        [SerializeField] private Renderer _diceRenderer;
+        [SerializeField] private AuraSettings _auraSettings;
         [SerializeField] private string _rollSoundName = "Dice_Roll";
+        [SerializeField] private float _auraTransitionDuration = 0.4f;
 
         private DiceFaceType _currentFace;
         private DiceConfig _config;
         private AudioManager _audioManager;
         private bool _hasPlayedCollisionSound;
+        private MaterialPropertyBlock _propBlock;
 
         public DiceFaceType CurrentFace => _currentFace;
         public Rigidbody Rigidbody => _rigidbody;
@@ -34,6 +42,7 @@ namespace Features.Dices
         public void InitializeDice(DiceConfig config)
         {
             _config = config;
+            _propBlock = new MaterialPropertyBlock();
             for (int i = 0; i < _faces.Count; i++)
             {
                 var faceType = config.FaceConfigs[i].DiceFaceType;
@@ -42,6 +51,7 @@ namespace Features.Dices
             }
             RandomizeRotation();
             CalculateCenterOfMass();
+            SetAuraImmediate(AuraPreset.Default);
         }
 
         /// <summary>
@@ -146,6 +156,51 @@ namespace Features.Dices
                 }
 
             return topFace;
+        }
+
+        // --- Aura ---
+
+        public async UniTask SetAura(AuraPreset preset)
+        {
+            if (_diceRenderer == null || _auraSettings == null) return;
+
+            var config = _auraSettings.Get(preset);
+            var targetColor = config.Color;
+            var targetIntensity = config.Intensity;
+
+            _diceRenderer.GetPropertyBlock(_propBlock);
+            var startColor = _propBlock.GetColor(AuraColorId);
+            var startIntensity = _propBlock.GetFloat(AuraIntensityId);
+
+            var elapsed = 0f;
+            while (elapsed < _auraTransitionDuration)
+            {
+                elapsed += Time.deltaTime;
+                var t = Mathf.Clamp01(elapsed / _auraTransitionDuration);
+                ApplyAuraValues(Color.Lerp(startColor, targetColor, t), Mathf.Lerp(startIntensity, targetIntensity, t));
+                await UniTask.Yield();
+            }
+
+            ApplyAuraValues(targetColor, targetIntensity);
+        }
+
+        public void SetAuraImmediate(AuraPreset preset)
+        {
+            if (_diceRenderer == null || _auraSettings == null) return;
+            var config = _auraSettings.Get(preset);
+            ApplyAuraValues(config.Color, config.Intensity);
+        }
+
+        public async UniTask ResetAura()
+        {
+            await SetAura(AuraPreset.Default);
+        }
+
+        private void ApplyAuraValues(Color color, float intensity)
+        {
+            _propBlock.SetColor(AuraColorId, color);
+            _propBlock.SetFloat(AuraIntensityId, intensity);
+            _diceRenderer.SetPropertyBlock(_propBlock);
         }
 
         private void OnCollisionEnter(Collision collision)

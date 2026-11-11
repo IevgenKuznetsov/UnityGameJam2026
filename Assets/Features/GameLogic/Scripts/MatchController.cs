@@ -95,6 +95,9 @@ namespace Features.GameLogic
         public int GetPlayerRollSum() => _matchModel.GetPlayerRollSum();
         public int GetEnemyRollSum() => _matchModel.GetEnemyRollSum();
 
+        public DiceFaceType[] GetPlayerRollResults() => _matchModel.PlayerRollResult;
+        public DiceFaceType[] GetEnemyRollResults() => _matchModel.EnemyRollResult;
+
         public void ApplySpecialFaces()
         {
             _matchModel.ApplySpecialFaceEffects(true, _matchModel.PlayerRollResult);
@@ -173,6 +176,43 @@ namespace Features.GameLogic
             var dice = isPlayer ? _refs.EnemyDice : _refs.PlayerDice;
             foreach (var d in dice)
                 d.ApplyCurse();
+        }
+
+        // --- Dice Aura ---
+
+        public async UniTask SetDiceAura(Dice[] dice, AuraPreset preset)
+        {
+            var tasks = new UniTask[dice.Length];
+            for (int i = 0; i < dice.Length; i++)
+                tasks[i] = dice[i].SetAura(preset);
+            await UniTask.WhenAll(tasks);
+        }
+
+        public async UniTask ResetDiceAura(Dice[] dice)
+        {
+            await SetDiceAura(dice, AuraPreset.Default);
+        }
+
+        public async UniTask SetPlayerDiceAura(AuraPreset preset)
+        {
+            await SetDiceAura(_refs.PlayerDice, preset);
+        }
+
+        public async UniTask SetEnemyDiceAura(AuraPreset preset)
+        {
+            await SetDiceAura(_refs.EnemyDice, preset);
+        }
+
+        public async UniTask SetAllDiceAura(AuraPreset preset)
+        {
+            await UniTask.WhenAll(
+                SetDiceAura(_refs.PlayerDice, preset),
+                SetDiceAura(_refs.EnemyDice, preset));
+        }
+
+        public async UniTask ResetAllDiceAura()
+        {
+            await SetAllDiceAura(AuraPreset.Default);
         }
 
         public async UniTask<DiceFaceType> RerollDice(bool isPlayer, int diceIndex)
@@ -266,19 +306,31 @@ namespace Features.GameLogic
             switch (skill)
             {
                 case DiceModifier.Bless:
-                    await gestures.SetAura(AuraPreset.Bless);
+                    await UniTask.WhenAll(
+                        gestures.SetAura(AuraPreset.Bless),
+                        SetEnemyDiceAura(AuraPreset.Bless));
                     break;
                 case DiceModifier.Curse:
-                    await gestures.SetAura(AuraPreset.Curse);
+                    await UniTask.WhenAll(
+                        gestures.SetAura(AuraPreset.Curse),
+                        SetPlayerDiceAura(AuraPreset.Curse));
                     break;
                 case DiceModifier.RerollLeft:
+                    await UniTask.WhenAll(
+                        gestures.SetGesture(GestureType.FingerUp),
+                        gestures.SetAura(AuraPreset.Reroll),
+                        _refs.EnemyDice[0].SetAura(AuraPreset.Reroll));
+                    break;
                 case DiceModifier.RerollRight:
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.FingerUp),
-                        gestures.SetAura(AuraPreset.Reroll));
+                        gestures.SetAura(AuraPreset.Reroll),
+                        _refs.EnemyDice[1].SetAura(AuraPreset.Reroll));
                     break;
                 case DiceModifier.KickTable:
-                    await gestures.SetAura(AuraPreset.Kick);
+                    await UniTask.WhenAll(
+                        gestures.SetAura(AuraPreset.Kick),
+                        SetAllDiceAura(AuraPreset.Kick));
                     break;
             }
         }
@@ -300,6 +352,70 @@ namespace Features.GameLogic
                     break;
                 // Bless/Curse aura persists until throw completes
             }
+        }
+
+        // --- Player Gestures ---
+
+        public async UniTask SetPlayerGesture(GestureType gesture)
+        {
+            await _refs.PlayerGestures.SetGesture(gesture);
+        }
+
+        public async UniTask SetPlayerAura(AuraPreset preset)
+        {
+            await _refs.PlayerGestures.SetAura(preset);
+        }
+
+        public async UniTask ResetPlayerAura()
+        {
+            await _refs.PlayerGestures.ResetAura();
+        }
+
+        public async UniTask PlayPlayerSkillGesture(DiceModifier skill)
+        {
+            var gestures = _refs.PlayerGestures;
+
+            switch (skill)
+            {
+                case DiceModifier.Bless:
+                    await UniTask.WhenAll(
+                        gestures.SetGesture(GestureType.Fist),
+                        gestures.SetAura(AuraPreset.Bless),
+                        SetPlayerDiceAura(AuraPreset.Bless));
+                    break;
+                case DiceModifier.Curse:
+                    await UniTask.WhenAll(
+                        gestures.SetGesture(GestureType.Fist),
+                        gestures.SetAura(AuraPreset.Curse),
+                        SetEnemyDiceAura(AuraPreset.Curse));
+                    break;
+                case DiceModifier.RerollLeft:
+                    await UniTask.WhenAll(
+                        gestures.SetGesture(GestureType.Wave),
+                        gestures.SetAura(AuraPreset.Reroll),
+                        _refs.PlayerDice[0].SetAura(AuraPreset.Reroll));
+                    break;
+                case DiceModifier.RerollRight:
+                    await UniTask.WhenAll(
+                        gestures.SetGesture(GestureType.Wave),
+                        gestures.SetAura(AuraPreset.Reroll),
+                        _refs.PlayerDice[1].SetAura(AuraPreset.Reroll));
+                    break;
+                case DiceModifier.KickTable:
+                    await UniTask.WhenAll(
+                        gestures.SetGesture(GestureType.Fist),
+                        gestures.SetAura(AuraPreset.Kick),
+                        SetAllDiceAura(AuraPreset.Kick));
+                    break;
+            }
+        }
+
+        public async UniTask EndPlayerSkillGesture(DiceModifier skill)
+        {
+            var gestures = _refs.PlayerGestures;
+            await UniTask.WhenAll(
+                gestures.SetGesture(GestureType.Idle),
+                gestures.ResetAura());
         }
 
         private async UniTask MoveDiceToHand(Dice[] dice, Transform handTransform)

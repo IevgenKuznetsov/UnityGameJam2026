@@ -110,7 +110,7 @@ Material:
     - _AuraPulseSpeed: 2
     - _AuraSoftness: 0.5
     - _AuraSpeed: 1
-    - _AuraWidth: 0
+    - _AuraWidth: 1
     - _BacklightEdgeWidth: 4
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
@@ -151,7 +151,7 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 0
     m_Colors:
-    - _AuraColor: {r: 0.5, g: 0.2, b: 1, a: 1}
+    - _AuraColor: {r: 0.5119225, g: 0.06648271, b: 1.5660378, a: 0.627451}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0.21982862, g: 0.15927342, b: 0.047653742, a: 1}

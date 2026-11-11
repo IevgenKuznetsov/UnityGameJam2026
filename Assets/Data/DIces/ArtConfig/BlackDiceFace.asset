@@ -12,22 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbcc139e7a4f49d5b93246bec36b64b0, type: 3}
   m_Name: BlackDiceFace
   m_EditorClassIdentifier: Assembly-CSharp::Features.Dices.DiceFaceArtHolder
-  Faces:
-  - key: 1
-    value: {fileID: 6524480955434649391, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
-  - key: 2
-    value: {fileID: 1760737961, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
-  - key: 3
-    value: {fileID: -1494410999, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
-  - key: 4
-    value: {fileID: -226881449, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
-  - key: 5
-    value: {fileID: -152208410, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
-  - key: 6
-    value: {fileID: -1023351368, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
-  - key: 7
-    value: {fileID: 2064895827, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
-  - key: 8
-    value: {fileID: -1622998138, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
-  - key: 9
-    value: {fileID: 2086384543, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
+  _faces:
+  - _faceType: 1
+    _sprite: {fileID: 6524480955434649391, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
+  - _faceType: 2
+    _sprite: {fileID: 1760737961, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
+  - _faceType: 3
+    _sprite: {fileID: -1494410999, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
+  - _faceType: 4
+    _sprite: {fileID: -226881449, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
+  - _faceType: 5
+    _sprite: {fileID: -152208410, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
+  - _faceType: 6
+    _sprite: {fileID: -1023351368, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
+  - _faceType: 7
+    _sprite: {fileID: 2064895827, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
+  - _faceType: 8
+    _sprite: {fileID: -1622998138, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}
+  - _faceType: 9
+    _sprite: {fileID: 2086384543, guid: edcd2eb6171edb84bb81f9811ecaa614, type: 3}

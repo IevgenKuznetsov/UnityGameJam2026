@@ -172,6 +172,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: c4ae460cc98e2394386b8fe4f8c00d00, type: 2}
     - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+      propertyPath: _auraSettings
+      value: 
+      objectReference: {fileID: 11400000, guid: de19d9047959aca468b7c70df40c98a4, type: 2}
+    - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+      propertyPath: _diceMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 14f1f9d0364652c41ac5747136946123, type: 2}
+    - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
       propertyPath: _defaultConfig
       value: 
       objectReference: {fileID: 11400000, guid: 4c566f375a6bea941b7e87c28303187a, type: 2}
@@ -398,6 +406,14 @@ PrefabInstance:
       propertyPath: _art
       value: 
       objectReference: {fileID: 11400000, guid: c4ae460cc98e2394386b8fe4f8c00d00, type: 2}
+    - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+      propertyPath: _auraSettings
+      value: 
+      objectReference: {fileID: 11400000, guid: de19d9047959aca468b7c70df40c98a4, type: 2}
+    - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+      propertyPath: _diceMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 14f1f9d0364652c41ac5747136946123, type: 2}
     - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
       propertyPath: _defaultConfig
       value: 

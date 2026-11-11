@@ -21,6 +21,9 @@ namespace Features.GameStateMachine.Scripts
 
         public async UniTask EnterState()
         {
+            // Player hand rests during enemy turn
+            await _matchController.SetPlayerGesture(GestureType.Idle);
+
             // Wave greeting
             await _matchController.SetEnemyGesture(GestureType.Wave);
             await UniTask.Delay(MatchConstants.EnemyConsiderDelayMs);

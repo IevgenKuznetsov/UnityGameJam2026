@@ -1,4 +1,5 @@
 using Features.Dices;
+using Features.EnemyFace;
 using Features.Gestures;
 using Features.LuckyNumber;
 using Features.RollZone;
@@ -17,6 +18,7 @@ namespace Features.GameLogic
         [SerializeField] private RollZoneManager _rollZoneManager;
         [SerializeField] private EnemyGestures _enemyGestures;
         [SerializeField] private PlayerGestures _playerGestures;
+        [SerializeField] private EnemyFaceController _enemyFaceController;
 
         public Dice[] PlayerDice => _playerDice;
         public Dice[] EnemyDice => _enemyDice;
@@ -27,5 +29,6 @@ namespace Features.GameLogic
         public RollZoneManager RollZoneManager => _rollZoneManager;
         public EnemyGestures EnemyGestures => _enemyGestures;
         public PlayerGestures PlayerGestures => _playerGestures;
+        public EnemyFaceController EnemyFaceController => _enemyFaceController;
     }
 }
