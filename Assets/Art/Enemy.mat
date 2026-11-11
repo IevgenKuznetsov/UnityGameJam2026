@@ -8,14 +8,15 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Enemy
-  m_Shader: {fileID: 4800000, guid: e260cfa7296ee7642b167f1eb5be5023, type: 3}
+  m_Shader: {fileID: 4800000, guid: 135ab426450fcda41a4d85d276842999, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords:
+  m_ValidKeywords:
   - _ALPHAPREMULTIPLY_ON
   - _ALPHATEST_ON
+  - _NORMALMAP
   - _SURFACE_TYPE_TRANSPARENT
+  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 1
@@ -38,7 +39,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: d977aed9f555f5e4ab3e1d37c26c90eb, type: 3}
+        m_Texture: {fileID: 2800000, guid: 22e4ef15659929e439254f170a3e2efb, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
@@ -78,10 +79,19 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 1
     - _AlphaToMask: 0
-    - _BacklightEdgeWidth: 4
+    - _AuraIntensity: 5
+    - _AuraNoiseContrast: 1.2
+    - _AuraNoiseScale: 4
+    - _AuraPulseMax: 1
+    - _AuraPulseMin: 0.3
+    - _AuraPulseSpeed: 2
+    - _AuraSoftness: 0.5
+    - _AuraSpeed: 1
+    - _AuraWidth: 12
+    - _BacklightEdgeWidth: 2.5
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
-    - _BumpScale: 0.2
+    - _BumpScale: 0.1
     - _Cull: 0
     - _Cutoff: 0.1
     - _DstBlend: 10
@@ -93,7 +103,7 @@ Material:
     - _ReceiveShadows: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Shininess: 0
-    - _Smoothness: 0.587
+    - _Smoothness: 0.1
     - _SmoothnessSource: 0
     - _SpecSource: 0
     - _SpecularHighlights: 1
@@ -101,13 +111,14 @@ Material:
     - _SrcBlendAlpha: 1
     - _Surface: 1
     - _UseEmission: 0
-    - _UseNormalMap: 0
+    - _UseNormalMap: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 0
     m_Colors:
+    - _AuraColor: {r: 0.0625, g: 0.025, b: 0.125, a: 0.41960785}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _EmissionColor: {r: 0.9622642, g: 0.18609825, b: 0.18609825, a: 1}
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}

@@ -18,6 +18,7 @@ namespace Core.AudioManager
 
         private Dictionary<string, AudioClipData> _audioSettings = new Dictionary<string, AudioClipData>();
         private Dictionary<AudioType, AudioPlayer> _audioPlayers = new Dictionary<AudioType, AudioPlayer>();
+        private MusicPlayer _musicPlayer;
         private Dictionary<string, AudioClip> _audioClips = new Dictionary<string, AudioClip>();
         private Dictionary<AudioType, float> _volumes = new Dictionary<AudioType, float>();
         private float _masterVolume = 1f;
@@ -61,7 +62,10 @@ namespace Core.AudioManager
         public void ChangeVolume(float volume, AudioType audioType)
         {
             _volumes[audioType] = volume;
-            _audioPlayers[audioType].SetVolume(volume);
+            if (audioType == AudioType.Music)
+                _musicPlayer.SetVolume(volume);
+            else
+                _audioPlayers[audioType].SetVolume(volume);
         }
         
         public void PlaySound(string audioName)
@@ -74,7 +78,7 @@ namespace Core.AudioManager
         public void PlayMusic(string audioName)
         {
             var audioClip = _audioClips[audioName];
-            _audioPlayers[AudioType.Music].PlaySound(audioClip, _audioSettings[audioName]);
+            _musicPlayer.Play(audioClip, _audioSettings[audioName]);
         }
 
         private async UniTask PreloadAudioFiles()
@@ -95,10 +99,18 @@ namespace Core.AudioManager
                 var audioPlayerObject = new GameObject($"AudioPlayer_{playerConfig.AudioType.ToString()}");
                 DontDestroyOnLoad(audioPlayerObject);
                 audioPlayerObject.transform.SetParent(audioPlayerObject.transform);
-                
-                var player = audioPlayerObject.AddComponent<AudioPlayer>();
-                player.Initialize(playerConfig.DefaultSources, playerConfig.AudioMixerGroup);
-                _audioPlayers.Add(playerConfig.AudioType, player);
+
+                if (playerConfig.AudioType == AudioType.Music)
+                {
+                    _musicPlayer = audioPlayerObject.AddComponent<MusicPlayer>();
+                    _musicPlayer.Initialize(playerConfig.AudioMixerGroup);
+                }
+                else
+                {
+                    var player = audioPlayerObject.AddComponent<AudioPlayer>();
+                    player.Initialize(playerConfig.DefaultSources, playerConfig.AudioMixerGroup);
+                    _audioPlayers.Add(playerConfig.AudioType, player);
+                }
             }
 
             await UniTask.Yield();

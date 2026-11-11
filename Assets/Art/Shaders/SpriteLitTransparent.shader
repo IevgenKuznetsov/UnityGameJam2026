@@ -187,6 +187,15 @@ Shader "Custom/SpriteLitTransparent"
                 normalWS = normalize(i.normalWS);
                 #endif
 
+                // ── Two-sided normal flip ────────────────────────────────
+                // SpriteRenderer mesh normals are fixed at (0,0,-1) local.
+                // When the sprite's world rotation faces normals away from
+                // the camera, NdotL becomes ≤0 and direct lighting is lost.
+                // Flip the normal toward the viewer so sprites are always
+                // lit from the camera-facing side regardless of orientation.
+                float3 viewDir = normalize(i.viewDirWS);
+                normalWS = normalWS * (dot(normalWS, viewDir) >= 0.0 ? 1.0 : -1.0);
+
                 // ── URP InputData ────────────────────────────────────────
                 InputData lightData = (InputData)0;
                 lightData.positionWS              = i.positionWS;

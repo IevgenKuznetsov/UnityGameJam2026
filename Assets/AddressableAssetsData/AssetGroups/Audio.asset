@@ -15,13 +15,48 @@ MonoBehaviour:
   m_GroupName: Audio
   m_GUID: c9172927682ef734e9385c7b653152a5
   m_SerializeEntries:
-  - m_GUID: 4e1ff8faed12a475eba9be0e46072269
-    m_Address: DM-CGS-08
+  - m_GUID: 0b462d85662352e45a5e9947ec4a190c
+    m_Address: Assets/Audio/AudioEffects/DiceEffects/dice_roll_4.wav
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ffb159a21c8a04135a5616979c828fab
-    m_Address: DM-CGS-21
+  - m_GUID: 163897af72645544fb56a36c0fb9c20e
+    m_Address: Assets/Audio/AudioEffects/DiceEffects/dice_shake_2.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2cfc6f2e00d777c43919d942e3a9034b
+    m_Address: Assets/Audio/AudioEffects/DiceEffects/dice_shake_4.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 32d4b1811dda14a6cb9e059ee8ad17d2
+    m_Address: Assets/Audio/AudioEffects/DiceEffects/DM-CGS-01.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c0824ded8a2ccc47a424e5e05585722
+    m_Address: Assets/Audio/AudioEffects/DiceEffects/dice_roll_1.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87f5e9004b6ae284e9f194b8389944c7
+    m_Address: Assets/Audio/AudioEffects/DiceEffects/dice_shake_3.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 93a485394088a6444b171f114742ea4d
+    m_Address: Assets/Audio/AudioEffects/DiceEffects/dice_roll_3.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5e3a5ade5d5c5e4ba0af5010cc7df96
+    m_Address: Assets/Audio/AudioEffects/DiceEffects/dice_roll_2.wav
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb1e5cc41fe96b4418ad24d0eec937c2
+    m_Address: Assets/Audio/AudioEffects/DiceEffects/dice_grab.wav
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
