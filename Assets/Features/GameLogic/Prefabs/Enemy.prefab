@@ -379,74 +379,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6464068103728447260, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4611684906959623507}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
 --- !u!4 &777200087917706045 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8933264187010149304, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
-  m_PrefabInstance: {fileID: 8156158761263288453}
-  m_PrefabAsset: {fileID: 0}
---- !u!212 &2048951929730006736 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 7881063789303541333, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
-  m_PrefabInstance: {fileID: 8156158761263288453}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2919604277253205913 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6464068103728447260, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
-  m_PrefabInstance: {fileID: 8156158761263288453}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4611684906959623507
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2919604277253205913}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00212afc3a83b224eb0384c38cc83ab5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  _waveGesture: {fileID: 4528241648675798199}
-  _fingerUpGesture: {fileID: 8374203260474340398}
-  _openHandGesture: {fileID: 2048951929730006736}
-  _fistGesture: {fileID: 5788824134641872126}
-  _throwGesture: {fileID: 6238494748141996328}
-  _auraSettings: {fileID: 11400000, guid: de19d9047959aca468b7c70df40c98a4, type: 2}
-  _handMaterial: {fileID: 2100000, guid: e1498bfe2adc52d4aaa63f22f1a69d2e, type: 2}
-  _enemyBodyMaterial: {fileID: 2100000, guid: e9a4808b968719d408a098ece7e84a8c, type: 2}
-  _waveAmplitude: 0.15
-  _waveSpeed: 3
-  _fingerUpDistance: 0.2
-  _fingerUpDuration: 0.3
-  _shakeAmplitude: 0.05
-  _shakeSpeed: 25
-  _throwUpDistance: 0.25
-  _throwUpDuration: 0.2
-  _auraTransitionDuration: 0.4
-  _diceShuffleSoundName: Dice_Shuffle
---- !u!212 &4528241648675798199 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 5757839923985706034, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
-  m_PrefabInstance: {fileID: 8156158761263288453}
-  m_PrefabAsset: {fileID: 0}
---- !u!212 &5788824134641872126 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 2406742783500008571, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
-  m_PrefabInstance: {fileID: 8156158761263288453}
-  m_PrefabAsset: {fileID: 0}
---- !u!212 &6238494748141996328 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 2856384722742614445, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
-  m_PrefabInstance: {fileID: 8156158761263288453}
-  m_PrefabAsset: {fileID: 0}
---- !u!212 &8374203260474340398 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 362357599396717739, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
   m_PrefabInstance: {fileID: 8156158761263288453}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8771276108862222188

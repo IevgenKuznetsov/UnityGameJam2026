@@ -238,12 +238,13 @@ namespace Features.GameLogic
             await UniTask.Delay(MatchConstants.EnemySkillDelayMs);
         }
 
-        public void InitializeEnemyGestures(Core.AudioManager.AudioManager audioManager)
+        public void InitializeGestures(AudioManager audioManager)
         {
             _refs.EnemyGestures.Initialize(audioManager);
+            _refs.PlayerGestures.Initialize(audioManager);
         }
 
-        public async UniTask SetEnemyGesture(EnemyGestureType gesture)
+        public async UniTask SetEnemyGesture(GestureType gesture)
         {
             await _refs.EnemyGestures.SetGesture(gesture);
         }
@@ -273,7 +274,7 @@ namespace Features.GameLogic
                 case DiceModifier.RerollLeft:
                 case DiceModifier.RerollRight:
                     await UniTask.WhenAll(
-                        gestures.SetGesture(EnemyGestureType.FingerUp),
+                        gestures.SetGesture(GestureType.FingerUp),
                         gestures.SetAura(AuraPreset.Reroll));
                     break;
                 case DiceModifier.KickTable:
@@ -291,7 +292,7 @@ namespace Features.GameLogic
                 case DiceModifier.RerollLeft:
                 case DiceModifier.RerollRight:
                     await UniTask.WhenAll(
-                        gestures.SetGesture(EnemyGestureType.Idle),
+                        gestures.SetGesture(GestureType.Idle),
                         gestures.ResetAura());
                     break;
                 case DiceModifier.KickTable:

@@ -47,11 +47,12 @@ namespace Features.GameLogic
             _matchController.Bind(_gameSceneReferences, _gameUIController,_audioManager);
         }
 
-        private void OnDestroy()
+        protected override void OnDestroy()
         {
             _gameUIController?.Unbind();
             _matchController?.Unbind();
             _stateMachine?.SetResolver(_parentResolver);
+            base.OnDestroy();
         }
     }
 }

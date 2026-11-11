@@ -16,6 +16,7 @@ namespace Features.GameLogic
         [SerializeField] private LuckyNumberDisplay _luckyNumberDisplay;
         [SerializeField] private RollZoneManager _rollZoneManager;
         [SerializeField] private EnemyGestures _enemyGestures;
+        [SerializeField] private PlayerGestures _playerGestures;
 
         public Dice[] PlayerDice => _playerDice;
         public Dice[] EnemyDice => _enemyDice;
@@ -25,5 +26,6 @@ namespace Features.GameLogic
         public LuckyNumberDisplay LuckyNumberDisplay => _luckyNumberDisplay;
         public RollZoneManager RollZoneManager => _rollZoneManager;
         public EnemyGestures EnemyGestures => _enemyGestures;
+        public PlayerGestures PlayerGestures => _playerGestures;
     }
 }

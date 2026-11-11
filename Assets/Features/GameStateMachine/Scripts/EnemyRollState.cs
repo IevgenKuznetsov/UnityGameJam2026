@@ -22,7 +22,7 @@ namespace Features.GameStateMachine.Scripts
         public async UniTask EnterState()
         {
             // Wave greeting
-            await _matchController.SetEnemyGesture(EnemyGestureType.Wave);
+            await _matchController.SetEnemyGesture(GestureType.Wave);
             await UniTask.Delay(MatchConstants.EnemyConsiderDelayMs);
 
             // Lucky number
@@ -34,20 +34,20 @@ namespace Features.GameStateMachine.Scripts
             await _matchController.RevealLuckyNumber(luckyNumber);
 
             // Open hand — attract dice
-            await _matchController.SetEnemyGesture(EnemyGestureType.OpenHand);
+            await _matchController.SetEnemyGesture(GestureType.OpenHand);
             await _matchController.MoveEnemyDiceToHand();
 
             // Fist — shake dice (plays shuffle sound)
-            await _matchController.SetEnemyGesture(EnemyGestureType.Fist);
+            await _matchController.SetEnemyGesture(GestureType.Fist);
             await UniTask.Delay(MatchConstants.EnemyConsiderDelayMs);
 
             // Throw gesture
-            await _matchController.SetEnemyGesture(EnemyGestureType.Throw);
+            await _matchController.SetEnemyGesture(GestureType.Throw);
             var results = await _matchController.ThrowEnemyDice();
             _matchController.SetEnemyRollResult(results);
 
             // Reset hand and aura after throw
-            await _matchController.SetEnemyGesture(EnemyGestureType.Idle);
+            await _matchController.SetEnemyGesture(GestureType.Idle);
             await _matchController.ResetEnemyAura();
 
             await _stateMachine.Enter<PlayerRollState>();

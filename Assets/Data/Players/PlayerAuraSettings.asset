@@ -10,21 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 0}
-  m_Name: AuraSettings
+  m_Name: PlayerAuraSettings
   m_EditorClassIdentifier: Assembly-CSharp:Features.Gestures:AuraSettings
   _presets:
-  - _preset: 1
-    _color: {r: 0, g: 2.1185474, b: 1.0162526, a: 0.5019608}
-    _intensity: 3
-  - _preset: 2
-    _color: {r: 1.4980391, g: 0, b: 0.02790994, a: 0.5019608}
-    _intensity: 3
-  - _preset: 3
-    _color: {r: 2, g: 0.5092925, b: 0, a: 0.5019608}
-    _intensity: 3
-  - _preset: 4
-    _color: {r: 0.6943712, g: 0, b: 2.1185472, a: 0.5019608}
-    _intensity: 3
   - _preset: 0
-    _color: {r: 0.49411765, g: 0, b: 1.4980392, a: 0.5019608}
+    _color: {r: 1.4980391, g: 1.4980391, b: 0.49934635, a: 0.627451}
     _intensity: 1
+  - _preset: 1
+    _color: {r: 0, g: 1.4980392, b: 1.3024749, a: 0.627451}
+    _intensity: 2
+  - _preset: 2
+    _color: {r: 1.4980391, g: 0, b: 0, a: 0.627451}
+    _intensity: 2
+  - _preset: 3
+    _color: {r: 2, g: 0.78431374, b: 0, a: 0.627451}
+    _intensity: 2
+  - _preset: 4
+    _color: {r: 2.9960785, g: 2.9960785, b: 0.9411765, a: 0.627451}
+    _intensity: 3

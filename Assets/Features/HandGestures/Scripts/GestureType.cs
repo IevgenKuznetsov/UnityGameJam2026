@@ -1,6 +1,6 @@
 namespace Features.Gestures
 {
-    public enum EnemyGestureType
+    public enum GestureType
     {
         Idle = 0,
         Wave,

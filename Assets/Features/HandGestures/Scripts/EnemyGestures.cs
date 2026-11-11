@@ -37,7 +37,7 @@ namespace Features.Gestures
         [Header("Audio")]
         [SerializeField] private string _diceShuffleSoundName = "DiceShuffle";
 
-        private EnemyGestureType _activeGesture = EnemyGestureType.Idle;
+        private GestureType _activeGesture = GestureType.Idle;
         private CancellationTokenSource _gestureCts;
         private CancellationTokenSource _auraCts;
         private AudioManager _audioManager;
@@ -58,7 +58,7 @@ namespace Features.Gestures
             _audioManager = audioManager;
         }
 
-        public async UniTask SetGesture(EnemyGestureType gesture)
+        public async UniTask SetGesture(GestureType gesture)
         {
             if (_activeGesture == gesture) return;
 
@@ -71,32 +71,32 @@ namespace Features.Gestures
 
             switch (gesture)
             {
-                case EnemyGestureType.Wave:
+                case GestureType.Wave:
                     _waveGesture.gameObject.SetActive(true);
                     RunWaveLoop(ct).Forget();
                     break;
 
-                case EnemyGestureType.FingerUp:
+                case GestureType.FingerUp:
                     _fingerUpGesture.gameObject.SetActive(true);
                     await AnimateUp(_fingerUpGesture.transform, _fingerUpDistance, _fingerUpDuration, ct);
                     break;
 
-                case EnemyGestureType.OpenHand:
+                case GestureType.OpenHand:
                     _openHandGesture.gameObject.SetActive(true);
                     break;
 
-                case EnemyGestureType.Fist:
+                case GestureType.Fist:
                     _fistGesture.gameObject.SetActive(true);
                     RunShakeLoop(ct).Forget();
                     PlayShuffleSound();
                     break;
 
-                case EnemyGestureType.Throw:
+                case GestureType.Throw:
                     _throwGesture.gameObject.SetActive(true);
                     await AnimateUp(_throwGesture.transform, _throwUpDistance, _throwUpDuration, ct);
                     break;
 
-                case EnemyGestureType.Idle:
+                case GestureType.Idle:
                 default:
                     break;
             }
