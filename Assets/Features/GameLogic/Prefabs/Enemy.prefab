@@ -180,6 +180,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 14f1f9d0364652c41ac5747136946123, type: 2}
     - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+      propertyPath: _diceRenderer
+      value: 
+      objectReference: {fileID: 212379071220507925}
+    - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
       propertyPath: _defaultConfig
       value: 
       objectReference: {fileID: 11400000, guid: 4c566f375a6bea941b7e87c28303187a, type: 2}
@@ -283,6 +287,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3b3a64bd77349c495bd892aee8f32f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Features.Dices.DiceFace
+--- !u!23 &212379071220507925 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6505370371587405682, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+  m_PrefabInstance: {fileID: 6392070501061235303}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2998310515408626255 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8154068143073783848, guid: 33a170c8559adb84082a05815c50852f, type: 3}
@@ -415,6 +424,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 14f1f9d0364652c41ac5747136946123, type: 2}
     - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+      propertyPath: _diceRenderer
+      value: 
+      objectReference: {fileID: 2593619032675129374}
+    - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
       propertyPath: _defaultConfig
       value: 
       objectReference: {fileID: 11400000, guid: 4c566f375a6bea941b7e87c28303187a, type: 2}
@@ -523,6 +536,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3b3a64bd77349c495bd892aee8f32f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Features.Dices.DiceFace
+--- !u!23 &2593619032675129374 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6505370371587405682, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+  m_PrefabInstance: {fileID: 8771276108862222188}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &6287808025857591487 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3385331653043677139, guid: 33a170c8559adb84082a05815c50852f, type: 3}

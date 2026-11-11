@@ -611,6 +611,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 37f9874bf4b63924e9b81010bfee9723, type: 2}
     - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+      propertyPath: _diceRenderer
+      value: 
+      objectReference: {fileID: 8331557340689744278}
+    - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
       propertyPath: _defaultConfig
       value: 
       objectReference: {fileID: 11400000, guid: 4c566f375a6bea941b7e87c28303187a, type: 2}
@@ -763,6 +767,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3b3a64bd77349c495bd892aee8f32f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Features.Dices.DiceFace
+--- !u!23 &8331557340689744278 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6505370371587405682, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+  m_PrefabInstance: {fileID: 3015182630490289892}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6250615413205913802
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -783,6 +792,10 @@ PrefabInstance:
       propertyPath: _diceMaterial
       value: 
       objectReference: {fileID: 2100000, guid: 37f9874bf4b63924e9b81010bfee9723, type: 2}
+    - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+      propertyPath: _diceRenderer
+      value: 
+      objectReference: {fileID: 934798717975340984}
     - target: {fileID: 339577447264726429, guid: 33a170c8559adb84082a05815c50852f, type: 3}
       propertyPath: _defaultConfig
       value: 
@@ -876,6 +889,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+--- !u!23 &934798717975340984 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6505370371587405682, guid: 33a170c8559adb84082a05815c50852f, type: 3}
+  m_PrefabInstance: {fileID: 6250615413205913802}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1037904958414025012 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6402364495541969406, guid: 33a170c8559adb84082a05815c50852f, type: 3}

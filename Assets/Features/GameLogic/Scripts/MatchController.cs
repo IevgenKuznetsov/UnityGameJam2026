@@ -220,7 +220,8 @@ namespace Features.GameLogic
             var dice = isPlayer ? _refs.PlayerDice : _refs.EnemyDice;
             if (diceIndex < 0 || diceIndex >= dice.Length) return DiceFaceType.Unset;
 
-            _refs.RollZoneManager.PrepareForThrow(1);
+            // Dice are already in the zone — enable walls immediately
+            _refs.RollZoneManager.EnableZone();
             _gameUIController?.StartLiveTracking(_refs.PlayerDice, _refs.EnemyDice);
 
             var target = _refs.ThrowTarget.position;
@@ -238,7 +239,8 @@ namespace Features.GameLogic
             _refs.PlayerDice.CopyTo(allDice, 0);
             _refs.EnemyDice.CopyTo(allDice, _refs.PlayerDice.Length);
 
-            _refs.RollZoneManager.PrepareForThrow(allDice.Length);
+            // Dice are already in the zone — enable walls immediately
+            _refs.RollZoneManager.EnableZone();
             _gameUIController?.StartLiveTracking(_refs.PlayerDice, _refs.EnemyDice);
 
             // Random horizontal direction + vertical boost

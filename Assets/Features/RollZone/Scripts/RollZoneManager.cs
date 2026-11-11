@@ -25,6 +25,16 @@ namespace Features.RollZone
         }
 
         /// <summary>
+        /// Enables wall colliders immediately — use when dice are already inside the zone
+        /// (e.g. Reroll, KickTable) and OnTriggerEnter won't fire again.
+        /// </summary>
+        public void EnableZone()
+        {
+            _active = true;
+            SetCollidersEnabled(true);
+        }
+
+        /// <summary>
         /// Call after dice have settled: disables wall colliders so dice can be
         /// moved out freely (e.g. back to hand for next round).
         /// </summary>
