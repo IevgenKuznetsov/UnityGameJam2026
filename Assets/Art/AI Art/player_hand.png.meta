@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 05f7a836610aca449a042a316bea073c
+guid: c1f5eaa1ce2b6ed428a90fb9697aaf11
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6089516979530114564
-    second: render-problem_0
+      213: -2270898695139984224
+    second: player_hand_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -154,13 +154,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: render-problem_0
+      name: player_hand_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 447
-        height: 316
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -169,8 +169,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cf9d56d1290bd7ba0800000000000000
-      internalID: -6089516979530114564
+      spriteID: 0ac78432ba52c70e0800000000000000
+      internalID: -2270898695139984224
       vertices: []
       indices: 
       edges: []
@@ -189,7 +189,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      render-problem_0: -6089516979530114564
+      player_hand_0: -2270898695139984224
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

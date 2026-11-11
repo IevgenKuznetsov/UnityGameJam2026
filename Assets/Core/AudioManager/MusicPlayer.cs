@@ -36,7 +36,7 @@ namespace Core.AudioManager
                 _activeSource.volume = _volume;
         }
 
-        public void Play(AudioClip clip, AudioClipData settings)
+        public void Play(AudioClip clip)
         {
             _crossfadeCts?.Cancel();
             _crossfadeCts = new CancellationTokenSource();
@@ -46,8 +46,8 @@ namespace Core.AudioManager
             _activeSource = incoming;
 
             incoming.clip = clip;
-            incoming.loop = settings.Loop;
-            incoming.pitch = settings.RandomPitch ? settings.GetRandomPitch() : 1f;
+            incoming.loop = true;
+            incoming.pitch = 1f;
             incoming.volume = 0f;
             incoming.Play();
 

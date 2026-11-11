@@ -78,9 +78,12 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 1
     - _AlphaToMask: 0
-    - _AuraIntensity: 5
+    - _AuraIntensity: 1
     - _AuraNoiseContrast: 1.2
     - _AuraNoiseScale: 4
+    - _AuraPulseMax: 1
+    - _AuraPulseMin: 0.3
+    - _AuraPulseSpeed: 2
     - _AuraSoftness: 0.5
     - _AuraSpeed: 1
     - _AuraWidth: 12
@@ -111,7 +114,7 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 0
     m_Colors:
-    - _AuraColor: {r: 0.03125, g: 0.0125, b: 0.0625, a: 0.41960785}
+    - _AuraColor: {r: 0.49411765, g: 0, b: 1.4980392, a: 0.5019608}
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0.9622642, g: 0.18609825, b: 0.18609825, a: 1}

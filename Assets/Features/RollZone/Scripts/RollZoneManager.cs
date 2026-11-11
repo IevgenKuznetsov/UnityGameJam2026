@@ -6,57 +6,58 @@ namespace Features.RollZone
     public class RollZoneManager : MonoBehaviour
     {
         [SerializeField] private List<Collider> _colliders = new List<Collider>();
+        [SerializeField] private string _diceTag = "Dice";
 
-        private bool _enabled;
-        private int _itemsInsideTrigger;
+        private bool _active;
+        private int _diceInsideTrigger;
         private int _expectedDiceCount;
 
         /// <summary>
-        /// Call before a throw: disables wall colliders so dice can enter freely.
+        /// Call before a throw: disables wall colliders so dice can fly in freely.
+        /// Once all expected dice enter the trigger zone, walls re-enable to contain them.
         /// </summary>
         public void PrepareForThrow(int diceCount)
         {
             _expectedDiceCount = diceCount;
-            _itemsInsideTrigger = 0;
-            _enabled = true;
-            EnableColliders(false);
+            _diceInsideTrigger = 0;
+            _active = true;
+            SetCollidersEnabled(false);
         }
 
         /// <summary>
-        /// Call to fully disable the zone (e.g. between rounds).
+        /// Call after dice have settled: disables wall colliders so dice can be
+        /// moved out freely (e.g. back to hand for next round).
         /// </summary>
         public void DisableZone()
         {
-            _enabled = false;
-            _itemsInsideTrigger = 0;
-            EnableColliders(false);
+            _active = false;
+            _diceInsideTrigger = 0;
+            SetCollidersEnabled(false);
         }
 
-        private void EnableColliders(bool enable)
+        private void SetCollidersEnabled(bool enable)
         {
-            foreach (var collider in _colliders)
-            {
-                collider.enabled = enable;
-            }
+            foreach (var col in _colliders)
+                col.enabled = enable;
         }
 
         private void OnTriggerEnter(Collider other)
         {
-            if (!_enabled) return;
+            if (!_active) return;
+            if (!other.CompareTag(_diceTag)) return;
 
-            _itemsInsideTrigger++;
+            _diceInsideTrigger++;
 
-            if (_itemsInsideTrigger >= _expectedDiceCount)
-            {
-                EnableColliders(true);
-            }
+            if (_diceInsideTrigger >= _expectedDiceCount)
+                SetCollidersEnabled(true);
         }
 
         private void OnTriggerExit(Collider other)
         {
-            if (!_enabled) return;
+            if (!_active) return;
+            if (!other.CompareTag(_diceTag)) return;
 
-            _itemsInsideTrigger = Mathf.Max(0, _itemsInsideTrigger - 1);
+            _diceInsideTrigger = Mathf.Max(0, _diceInsideTrigger - 1);
         }
     }
 }

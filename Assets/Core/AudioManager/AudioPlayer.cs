@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using Unity.VisualScripting;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -20,7 +19,7 @@ namespace Core.AudioManager
             _audioMixerGroup = audioMixerGroup;
             for (var i = 0; i < audioSourcesCount; i++)
             {
-                var audioSource = this.AddComponent<AudioSource>();
+                var audioSource = gameObject.AddComponent<AudioSource>();
                 audioSource.outputAudioMixerGroup = _audioMixerGroup;
                 _audioSources.Add(audioSource);
                 _audioClipNames.Add(string.Empty);
@@ -36,7 +35,7 @@ namespace Core.AudioManager
             }
         }
 
-        public void PlaySound(AudioClip audioClip, AudioClipData settings)
+        public void PlaySfx(AudioClip clip, SfxClipData settings)
         {
             if (_audioSources.Count == 0)
             {
@@ -44,25 +43,41 @@ namespace Core.AudioManager
                 return;
             }
 
-            var activeAudioSource = _audioSources[_currentAudioSourceIndex];
-            activeAudioSource.loop = settings.Loop;
-            activeAudioSource.pitch = settings.RandomPitch ? settings.GetRandomPitch() : 1f;
-            activeAudioSource.clip = audioClip;
-            activeAudioSource.Play();
+            var source = _audioSources[_currentAudioSourceIndex];
+            source.loop = settings.Loop;
+            source.pitch = settings.RandomPitch ? settings.GetRandomPitch() : 1f;
+            source.clip = clip;
+            source.Play();
 
-            _audioClipNames[_currentAudioSourceIndex] = settings.AudioClipName;
-            _currentAudioSourceIndex++;
-            if (_currentAudioSourceIndex >= _audioClipNames.Count)
-                _currentAudioSourceIndex = 0;
+            _audioClipNames[_currentAudioSourceIndex] = settings.Name;
+            _currentAudioSourceIndex = (_currentAudioSourceIndex + 1) % _audioSources.Count;
+        }
+
+        public void PlayGroupSfx(AudioClip clip, SfxGroupData settings)
+        {
+            if (_audioSources.Count == 0)
+            {
+                Debug.LogError("Trying to play an audio clip but there are no audio sources.");
+                return;
+            }
+
+            var source = _audioSources[_currentAudioSourceIndex];
+            source.loop = settings.Loop;
+            source.pitch = settings.RandomPitch ? settings.GetRandomPitch() : 1f;
+            source.clip = clip;
+            source.Play();
+
+            _audioClipNames[_currentAudioSourceIndex] = settings.Name;
+            _currentAudioSourceIndex = (_currentAudioSourceIndex + 1) % _audioSources.Count;
         }
 
         public void StopSound(string audioName)
         {
             for (int i = 0; i < _audioClipNames.Count; i++)
             {
-                if (_audioClipNames[i] != audioName) 
+                if (_audioClipNames[i] != audioName)
                     continue;
-                
+
                 _audioSources[i].Stop();
                 _audioClipNames[i] = string.Empty;
             }

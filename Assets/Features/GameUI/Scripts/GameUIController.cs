@@ -2,20 +2,26 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Features.Dices;
 using Features.GameLogic;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace Features.GameUI
 {
     public class GameUIController
     {
         private GameUIView _view;
+        private DiceFaceArtHolder _playerDiceFaceArt;
+        private DiceFaceArtHolder _enemyDiceFaceArt;
         private UniTaskCompletionSource<PlayerDiceAction> _rollActionSource;
         private UniTaskCompletionSource<PlayerSkillChoice> _skillChoiceSource;
         private DiceModifier _selectedModifier;
         private CancellationTokenSource _liveTrackCts;
 
-        public void Bind(GameUIView view)
+        public void Bind(GameUIView view, DiceFaceArtHolder playerDiceArt, DiceFaceArtHolder enemyDiceArt)
         {
             _view = view;
+            _playerDiceFaceArt = playerDiceArt;
+            _enemyDiceFaceArt = enemyDiceArt;
             _view.BlessButton.onClick.AddListener(OnBlessClicked);
             _view.CurseButton.onClick.AddListener(OnCurseClicked);
             _view.RollButton.onClick.AddListener(OnRollClicked);
@@ -51,6 +57,8 @@ namespace Features.GameUI
             _rollActionSource?.TrySetCanceled();
             _skillChoiceSource?.TrySetCanceled();
             _view = null;
+            _enemyDiceFaceArt = null;
+            _playerDiceFaceArt = null;
         }
 
         public async UniTask<DiceModifier> WaitForPlayerRollAction()
@@ -103,10 +111,6 @@ namespace Features.GameUI
             _view.EnemyLuckText.text = enemyLuck.ToString();
         }
 
-        /// <summary>
-        /// Starts polling dice top faces every frame and updating UI.
-        /// Call when dice are thrown; stop when settled.
-        /// </summary>
         public void StartLiveTracking(Dice[] playerDice, Dice[] enemyDice)
         {
             StopLiveTracking();
@@ -125,17 +129,14 @@ namespace Features.GameUI
             _liveTrackCts = null;
         }
 
-        /// <summary>
-        /// Shows final settled dice results and sum.
-        /// </summary>
         public void ShowDiceResults(DiceFaceType[] playerResults, int playerSum,
             DiceFaceType[] enemyResults, int enemySum)
         {
             if (_view == null) return;
             _view.DiceResultPanel.SetActive(true);
 
-            SetDiceTexts(playerResults, playerSum, true);
-            SetDiceTexts(enemyResults, enemySum, false);
+            SetDiceImages(playerResults, playerSum, true);
+            SetDiceImages(enemyResults, enemySum, false);
         }
 
         public void HideDiceResults()
@@ -164,52 +165,47 @@ namespace Features.GameUI
 
             if (isPlayer)
             {
-                _view.PlayerDice1Text.text = FormatFace(face1);
-                _view.PlayerDice2Text.text = FormatFace(face2);
+                SetFaceImage(_view.PlayerDice1Image, face1, true);
+                SetFaceImage(_view.PlayerDice2Image, face2, true);
                 _view.PlayerSumText.text = sum.ToString();
             }
             else
             {
-                _view.EnemyDice1Text.text = FormatFace(face1);
-                _view.EnemyDice2Text.text = FormatFace(face2);
+                SetFaceImage(_view.EnemyDice1Image, face1, false);
+                SetFaceImage(_view.EnemyDice2Image, face2, false);
                 _view.EnemySumText.text = sum.ToString();
             }
         }
 
-        private void SetDiceTexts(DiceFaceType[] results, int sum, bool isPlayer)
+        private void SetDiceImages(DiceFaceType[] results, int sum, bool isPlayer)
         {
             var face1 = results != null && results.Length > 0 ? results[0] : DiceFaceType.Unset;
             var face2 = results != null && results.Length > 1 ? results[1] : DiceFaceType.Unset;
 
             if (isPlayer)
             {
-                _view.PlayerDice1Text.text = FormatFace(face1);
-                _view.PlayerDice2Text.text = FormatFace(face2);
+                SetFaceImage(_view.PlayerDice1Image, face1, true);
+                SetFaceImage(_view.PlayerDice2Image, face2, true);
                 _view.PlayerSumText.text = sum.ToString();
             }
             else
             {
-                _view.EnemyDice1Text.text = FormatFace(face1);
-                _view.EnemyDice2Text.text = FormatFace(face2);
+                SetFaceImage(_view.EnemyDice1Image, face1, false);
+                SetFaceImage(_view.EnemyDice2Image, face2, false);
                 _view.EnemySumText.text = sum.ToString();
             }
         }
 
-        private static string FormatFace(DiceFaceType face)
+        private void SetFaceImage(Image image, DiceFaceType face, bool isPlayer)
         {
-            return face switch
+            if (face == DiceFaceType.Unset)
             {
-                DiceFaceType.One => "1",
-                DiceFaceType.Two => "2",
-                DiceFaceType.Three => "3",
-                DiceFaceType.Four => "4",
-                DiceFaceType.Five => "5",
-                DiceFaceType.Six => "6",
-                DiceFaceType.Skull => "\u2620",
-                DiceFaceType.Luck => "\u2618",
-                DiceFaceType.Heart => "\u2665",
-                _ => "?"
-            };
+                image.enabled = false;
+                return;
+            }
+
+            image.enabled = true;
+            image.sprite = isPlayer ? _playerDiceFaceArt.GetFace(face) : _enemyDiceFaceArt.GetFace(face);
         }
 
         private static int GetFaceDisplayValue(DiceFaceType face)

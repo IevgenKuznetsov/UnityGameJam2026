@@ -56,8 +56,9 @@ namespace Features.RollZone
                 vertices[3 * n + i] = new Vector3(cos * innerR, _height, sin * innerR);
             }
 
-            // 4 faces (outer wall, inner wall, top cap, bottom cap) × n quads × 2 triangles × 3 indices
-            var triangles = new int[n * 4 * 6];
+            // 2 faces (outer wall, inner wall) × n quads × 2 triangles × 3 indices
+            // No top/bottom caps — walls only, so dice can enter from above and rest on the table
+            var triangles = new int[n * 2 * 6];
             int t = 0;
 
             for (int i = 0; i < n; i++)
@@ -71,14 +72,6 @@ namespace Features.RollZone
                 // Inner wall — normals point inward (reversed winding)
                 triangles[t++] = 2*n + i;    triangles[t++] = 3*n + next;   triangles[t++] = 3*n + i;
                 triangles[t++] = 2*n + i;    triangles[t++] = 2*n + next;   triangles[t++] = 3*n + next;
-
-                // Top cap — outer ring to inner ring
-                triangles[t++] = n + i;      triangles[t++] = 3*n + i;      triangles[t++] = 3*n + next;
-                triangles[t++] = n + i;      triangles[t++] = 3*n + next;   triangles[t++] = n + next;
-
-                // Bottom cap — inner ring to outer ring
-                triangles[t++] = i;          triangles[t++] = 2*n + next;   triangles[t++] = 2*n + i;
-                triangles[t++] = i;          triangles[t++] = next;         triangles[t++] = 2*n + next;
             }
 
             var mesh = new Mesh { name = "CylinderWall" };

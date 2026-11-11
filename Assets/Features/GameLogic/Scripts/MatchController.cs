@@ -1,7 +1,9 @@
 using System;
+using Core.AudioManager;
 using Cysharp.Threading.Tasks;
 using Features.Dices;
 using Features.GameUI;
+using Features.Gestures;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -14,6 +16,7 @@ namespace Features.GameLogic
         private MatchModel _matchModel;
         private GameSceneReferences _refs;
         private GameUIController _gameUIController;
+        private AudioManager _audioManager;
 
         public int PlayerHealth => _matchModel.PlayerHealth;
         public int EnemyHealth => _matchModel.EnemyHealth;
@@ -35,10 +38,11 @@ namespace Features.GameLogic
             _matchSettings = matchSettings;
         }
         
-        public void Bind(GameSceneReferences refs, GameUIController gameUIController)
+        public void Bind(GameSceneReferences refs, GameUIController gameUIController, AudioManager audioManager)
         {
             _refs = refs;
             _gameUIController = gameUIController;
+            _audioManager = audioManager;
         }
 
         public void Unbind()
@@ -61,9 +65,16 @@ namespace Features.GameLogic
         {
             var config = _matchSettings.DiceConfig;
             foreach (var dice in _refs.PlayerDice)
+            {
                 dice.InitializeDice(config);
+                dice.SetAudioManager(_audioManager);
+            }
+
             foreach (var dice in _refs.EnemyDice)
+            {
                 dice.InitializeDice(config);
+                dice.SetAudioManager(_audioManager);
+            }
         }
 
         public void SetLuckyNumber(int value)
@@ -176,6 +187,7 @@ namespace Features.GameLogic
             float force = Random.Range(_matchSettings.ThrowForceMin, _matchSettings.ThrowForceMax);
             await dice[diceIndex].ThrowDiceToward(target, force, _matchSettings.ThrowTorque);
 
+            _refs.RollZoneManager.DisableZone();
             _gameUIController?.StopLiveTracking();
             return dice[diceIndex].CurrentFace;
         }
@@ -201,6 +213,7 @@ namespace Features.GameLogic
             }
             await UniTask.WhenAll(tasks);
 
+            _refs.RollZoneManager.DisableZone();
             _gameUIController?.StopLiveTracking();
 
             var results = new DiceFaceType[allDice.Length];
@@ -223,6 +236,69 @@ namespace Features.GameLogic
         {
             // placeholder — replace with dialogue/speech bubble system later
             await UniTask.Delay(MatchConstants.EnemySkillDelayMs);
+        }
+
+        public void InitializeEnemyGestures(Core.AudioManager.AudioManager audioManager)
+        {
+            _refs.EnemyGestures.Initialize(audioManager);
+        }
+
+        public async UniTask SetEnemyGesture(EnemyGestureType gesture)
+        {
+            await _refs.EnemyGestures.SetGesture(gesture);
+        }
+
+        public async UniTask SetEnemyAura(AuraPreset preset)
+        {
+            await _refs.EnemyGestures.SetAura(preset);
+        }
+
+        public async UniTask ResetEnemyAura()
+        {
+            await _refs.EnemyGestures.ResetAura();
+        }
+
+        public async UniTask PlayEnemySkillGesture(DiceModifier skill)
+        {
+            var gestures = _refs.EnemyGestures;
+
+            switch (skill)
+            {
+                case DiceModifier.Bless:
+                    await gestures.SetAura(AuraPreset.Bless);
+                    break;
+                case DiceModifier.Curse:
+                    await gestures.SetAura(AuraPreset.Curse);
+                    break;
+                case DiceModifier.RerollLeft:
+                case DiceModifier.RerollRight:
+                    await UniTask.WhenAll(
+                        gestures.SetGesture(EnemyGestureType.FingerUp),
+                        gestures.SetAura(AuraPreset.Reroll));
+                    break;
+                case DiceModifier.KickTable:
+                    await gestures.SetAura(AuraPreset.Kick);
+                    break;
+            }
+        }
+
+        public async UniTask EndEnemySkillGesture(DiceModifier skill)
+        {
+            var gestures = _refs.EnemyGestures;
+
+            switch (skill)
+            {
+                case DiceModifier.RerollLeft:
+                case DiceModifier.RerollRight:
+                    await UniTask.WhenAll(
+                        gestures.SetGesture(EnemyGestureType.Idle),
+                        gestures.ResetAura());
+                    break;
+                case DiceModifier.KickTable:
+                    await gestures.ResetAura();
+                    break;
+                // Bless/Curse aura persists until throw completes
+            }
         }
 
         private async UniTask MoveDiceToHand(Dice[] dice, Transform handTransform)
@@ -263,6 +339,9 @@ namespace Features.GameLogic
             // Prepare roll zone — disable colliders until all dice enter
             _refs.RollZoneManager.PrepareForThrow(dice.Length);
 
+            // Wait for physics to process the state change before launching dice
+            await UniTask.WaitForFixedUpdate();
+
             // Start live UI tracking
             _gameUIController?.StartLiveTracking(_refs.PlayerDice, _refs.EnemyDice);
 
@@ -277,6 +356,9 @@ namespace Features.GameLogic
                 tasks[i] = dice[i].ThrowDiceToward(throwTarget, Random.Range(forceMin, forceMax), torque);
             }
             await UniTask.WhenAll(tasks);
+
+            // Dice settled — disable walls so dice can be moved out later
+            _refs.RollZoneManager.DisableZone();
 
             // Stop live tracking
             _gameUIController?.StopLiveTracking();

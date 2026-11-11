@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Core.AudioManager;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -13,13 +14,22 @@ namespace Features.Dices
         [SerializeField] private List<DiceFace> _faces;
         [SerializeField] private Rigidbody _rigidbody;
         [SerializeField] private DiceFaceArtHolder _art;
+        [SerializeField] private string _rollSoundName = "Dice_Roll";
 
         private DiceFaceType _currentFace;
         private DiceConfig _config;
+        private AudioManager _audioManager;
+        private bool _hasPlayedCollisionSound;
 
         public DiceFaceType CurrentFace => _currentFace;
         public Rigidbody Rigidbody => _rigidbody;
         public DiceConfig Config => _config;
+        public DiceFaceArtHolder Art => _art;
+
+        public void SetAudioManager(AudioManager audioManager)
+        {
+            _audioManager = audioManager;
+        }
 
         public void InitializeDice(DiceConfig config)
         {
@@ -55,6 +65,7 @@ namespace Features.Dices
         /// </summary>
         public async UniTask KickDice(Vector3 direction, float force, float torque)
         {
+            _hasPlayedCollisionSound = false;
             _rigidbody.isKinematic = false;
             _rigidbody.AddForce(direction * force, ForceMode.Impulse);
             _rigidbody.AddTorque(Random.insideUnitSphere * torque, ForceMode.Impulse);
@@ -90,6 +101,7 @@ namespace Features.Dices
 
         public async UniTask ThrowDiceToward(Vector3 targetPosition, float force, float torque)
         {
+            _hasPlayedCollisionSound = false;
             var direction = (targetPosition - transform.position).normalized;
             _rigidbody.isKinematic = false;
             _rigidbody.AddForce(direction * force, ForceMode.Impulse);
@@ -134,6 +146,13 @@ namespace Features.Dices
                 }
 
             return topFace;
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (_hasPlayedCollisionSound) return;
+            _hasPlayedCollisionSound = true;
+            _audioManager?.PlaySound(_rollSoundName);
         }
 
         private void OnDrawGizmos()

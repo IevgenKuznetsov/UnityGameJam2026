@@ -25,11 +25,11 @@ namespace Features.GameUI
 
         [Header("Dice Result Display")]
         [SerializeField] private GameObject _diceResultPanel;
-        [SerializeField] private TextMeshProUGUI _playerDice1Text;
-        [SerializeField] private TextMeshProUGUI _playerDice2Text;
+        [SerializeField] private Image _playerDice1Image;
+        [SerializeField] private Image _playerDice2Image;
         [SerializeField] private TextMeshProUGUI _playerSumText;
-        [SerializeField] private TextMeshProUGUI _enemyDice1Text;
-        [SerializeField] private TextMeshProUGUI _enemyDice2Text;
+        [SerializeField] private Image _enemyDice1Image;
+        [SerializeField] private Image _enemyDice2Image;
         [SerializeField] private TextMeshProUGUI _enemySumText;
 
         public GameObject RollPanel => _rollPanel;
@@ -47,11 +47,11 @@ namespace Features.GameUI
         public TextMeshProUGUI EnemyLuckText => _enemyLuckText;
 
         public GameObject DiceResultPanel => _diceResultPanel;
-        public TextMeshProUGUI PlayerDice1Text => _playerDice1Text;
-        public TextMeshProUGUI PlayerDice2Text => _playerDice2Text;
+        public Image PlayerDice1Image => _playerDice1Image;
+        public Image PlayerDice2Image => _playerDice2Image;
         public TextMeshProUGUI PlayerSumText => _playerSumText;
-        public TextMeshProUGUI EnemyDice1Text => _enemyDice1Text;
-        public TextMeshProUGUI EnemyDice2Text => _enemyDice2Text;
+        public Image EnemyDice1Image => _enemyDice1Image;
+        public Image EnemyDice2Image => _enemyDice2Image;
         public TextMeshProUGUI EnemySumText => _enemySumText;
     }
 }

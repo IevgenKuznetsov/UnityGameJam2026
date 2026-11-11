@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Core.Utils;
 using Cysharp.Threading.Tasks;
@@ -13,13 +12,22 @@ namespace Core.AudioManager
         private const string AddressableScope = "AudioManager";
         [SerializeField] private AudioClipsHolder _audioClipsHolder;
         [SerializeField] private AudioMixer _audioMixer;
-        
+
         private const string MasterVolumeParam = "MasterVolume";
 
-        private Dictionary<string, AudioClipData> _audioSettings = new Dictionary<string, AudioClipData>();
-        private Dictionary<AudioType, AudioPlayer> _audioPlayers = new Dictionary<AudioType, AudioPlayer>();
+        // Music
         private MusicPlayer _musicPlayer;
-        private Dictionary<string, AudioClip> _audioClips = new Dictionary<string, AudioClip>();
+        private Dictionary<string, AudioClip> _musicClips = new Dictionary<string, AudioClip>();
+
+        // Sfx
+        private Dictionary<string, SfxClipData> _sfxSettings = new Dictionary<string, SfxClipData>();
+        private Dictionary<string, AudioClip> _sfxClips = new Dictionary<string, AudioClip>();
+
+        // SfxGroup
+        private Dictionary<string, SfxGroupData> _sfxGroupSettings = new Dictionary<string, SfxGroupData>();
+        private Dictionary<string, List<AudioClip>> _sfxGroupClips = new Dictionary<string, List<AudioClip>>();
+
+        private Dictionary<AudioType, AudioPlayer> _audioPlayers = new Dictionary<AudioType, AudioPlayer>();
         private Dictionary<AudioType, float> _volumes = new Dictionary<AudioType, float>();
         private float _masterVolume = 1f;
         private bool _isInitialized;
@@ -38,10 +46,11 @@ namespace Core.AudioManager
 
             await UniTask.WhenAll(
                 CreateAudioPlayers(),
-                PreloadAudioFiles());
-            
+                PreloadAllAudio());
+
             _isInitialized = true;
         }
+
         private void Awake() =>
             DontDestroyOnLoad(this);
 
@@ -67,28 +76,88 @@ namespace Core.AudioManager
             else
                 _audioPlayers[audioType].SetVolume(volume);
         }
-        
-        public void PlaySound(string audioName)
+
+        public void PlayMusic(string name)
         {
-            var audioSettings = _audioSettings[audioName];
-            var audioClip = _audioClips[audioName];
-            _audioPlayers[audioSettings.AudioType].PlaySound(audioClip, audioSettings);
+            if (_musicClips.TryGetValue(name, out var clip))
+                _musicPlayer.Play(clip);
+            else
+                Debug.LogError($"Music clip '{name}' not found.");
         }
 
-        public void PlayMusic(string audioName)
+        public void PlaySound(string name)
         {
-            var audioClip = _audioClips[audioName];
-            _musicPlayer.Play(audioClip, _audioSettings[audioName]);
-        }
-
-        private async UniTask PreloadAudioFiles()
-        {
-            foreach (var clipSettings in _audioClipsHolder.AudioClips)
+            if (_sfxClips.TryGetValue(name, out var clip))
             {
-                var clip =  await _addressableService.LoadAsync<AudioClip>(clipSettings.AudioClipReference, AddressableScope);
-                _audioClips.Add(clipSettings.AudioClipName, clip);
-                _audioSettings.Add(clipSettings.AudioClipName, clipSettings);
+                _audioPlayers[AudioType.Sfx].PlaySfx(clip, _sfxSettings[name]);
+                return;
             }
+
+            if (_sfxGroupClips.TryGetValue(name, out var clips))
+            {
+                var settings = _sfxGroupSettings[name];
+                var randomClip = clips[Random.Range(0, clips.Count)];
+                _audioPlayers[AudioType.Sfx].PlayGroupSfx(randomClip, settings);
+                return;
+            }
+
+            Debug.LogError($"Sound '{name}' not found in Sfx or SfxGroup.");
+        }
+
+        public void StopSound(string name)
+        {
+            if (_audioPlayers.TryGetValue(AudioType.Sfx, out var player))
+                player.StopSound(name);
+        }
+
+        public void PlayClick() =>
+            PlaySound("Click");
+
+        private async UniTask PreloadAllAudio()
+        {
+            var tasks = new List<UniTask>();
+
+            foreach (var music in _audioClipsHolder.MusicClips)
+            {
+                tasks.Add(LoadMusicClip(music));
+            }
+
+            foreach (var sfx in _audioClipsHolder.SfxClips)
+            {
+                tasks.Add(LoadSfxClip(sfx));
+            }
+
+            foreach (var group in _audioClipsHolder.SfxGroups)
+            {
+                tasks.Add(LoadSfxGroup(group));
+            }
+
+            await UniTask.WhenAll(tasks);
+        }
+
+        private async UniTask LoadMusicClip(MusicClipData data)
+        {
+            var clip = await _addressableService.LoadAsync<AudioClip>(data.ClipReference, AddressableScope);
+            _musicClips[data.Name] = clip;
+        }
+
+        private async UniTask LoadSfxClip(SfxClipData data)
+        {
+            var clip = await _addressableService.LoadAsync<AudioClip>(data.ClipReference, AddressableScope);
+            _sfxClips[data.Name] = clip;
+            _sfxSettings[data.Name] = data;
+        }
+
+        private async UniTask LoadSfxGroup(SfxGroupData data)
+        {
+            var clips = new List<AudioClip>(data.ClipReferences.Count);
+            foreach (var reference in data.ClipReferences)
+            {
+                var clip = await _addressableService.LoadAsync<AudioClip>(reference, AddressableScope);
+                clips.Add(clip);
+            }
+            _sfxGroupClips[data.Name] = clips;
+            _sfxGroupSettings[data.Name] = data;
         }
 
         private async UniTask CreateAudioPlayers()
@@ -96,9 +165,9 @@ namespace Core.AudioManager
             _audioPlayers = new Dictionary<AudioType, AudioPlayer>();
             foreach (var playerConfig in _audioClipsHolder.AudioPlayerConfigs)
             {
-                var audioPlayerObject = new GameObject($"AudioPlayer_{playerConfig.AudioType.ToString()}");
+                var audioPlayerObject = new GameObject($"AudioPlayer_{playerConfig.AudioType}");
                 DontDestroyOnLoad(audioPlayerObject);
-                audioPlayerObject.transform.SetParent(audioPlayerObject.transform);
+                audioPlayerObject.transform.SetParent(transform);
 
                 if (playerConfig.AudioType == AudioType.Music)
                 {
@@ -109,14 +178,11 @@ namespace Core.AudioManager
                 {
                     var player = audioPlayerObject.AddComponent<AudioPlayer>();
                     player.Initialize(playerConfig.DefaultSources, playerConfig.AudioMixerGroup);
-                    _audioPlayers.Add(playerConfig.AudioType, player);
+                    _audioPlayers[playerConfig.AudioType] = player;
                 }
             }
 
             await UniTask.Yield();
         }
-
-        public void PlayClick() =>
-            PlaySound("Click");
     }
 }

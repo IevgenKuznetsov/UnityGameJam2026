@@ -1,3 +1,4 @@
+using Core.AudioManager;
 using Core.StateMachine;
 using Features.GameStateMachine.Scripts;
 using Features.GameUI;
@@ -16,6 +17,7 @@ namespace Features.GameLogic
         private MatchController _matchController;
         private GameUIController _gameUIController;
         private IObjectResolver _parentResolver;
+        private AudioManager _audioManager;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -38,10 +40,11 @@ namespace Features.GameLogic
             _stateMachine = Container.Resolve<IStateMachine>();
             _matchController = Container.Resolve<MatchController>();
             _gameUIController = Container.Resolve<GameUIController>();
+            _audioManager = Container.Resolve<AudioManager>();
 
             _stateMachine.SetResolver(Container);
-            _gameUIController.Bind(_gameUIView);
-            _matchController.Bind(_gameSceneReferences, _gameUIController);
+            _gameUIController.Bind(_gameUIView, _gameSceneReferences.PlayerDice[0].Art, _gameSceneReferences.EnemyDice[0].Art);
+            _matchController.Bind(_gameSceneReferences, _gameUIController,_audioManager);
         }
 
         private void OnDestroy()
