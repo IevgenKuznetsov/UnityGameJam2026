@@ -34,19 +34,22 @@ namespace Features.GameStateMachine.Scripts
             await _matchController.SetPlayerGesture(GestureType.Fist);
 
             // Wait for first player action (Bless, Curse, or Roll)
-            var action = await _gameUIController.WaitForPlayerRollAction();
+            var action = await _gameUIController.WaitForPlayerRollAction(_matchController.PlayerLuck);
 
-            DiceModifier modifier = DiceModifier.None;
+            DiceSkill skill = DiceSkill.None;
 
             if (action == PlayerDiceAction.Bless || action == PlayerDiceAction.Curse)
             {
-                modifier = action == PlayerDiceAction.Bless ? DiceModifier.Bless : DiceModifier.Curse;
+                skill = action == PlayerDiceAction.Bless ? DiceSkill.Bless : DiceSkill.Curse;
 
-                // Play skill gesture + aura for 2 seconds
-                await _matchController.PlayPlayerSkillGesture(modifier);
+                // Spend luck cost
+                _matchController.SpendSkillCost(true, skill);
+
+                // Play skill gesture + aura
+                await _matchController.PlayPlayerSkillGesture(skill);
 
                 // Apply the modifier
-                if (modifier == DiceModifier.Bless)
+                if (skill == DiceSkill.Bless)
                     _matchController.ApplyBless(true);
                 else
                     _matchController.ApplyCurse(true);
@@ -56,23 +59,28 @@ namespace Features.GameStateMachine.Scripts
                 // Reset hand aura but keep fist — dice aura persists until round end
                 await _matchController.ResetPlayerAura();
 
-                // Show only Roll button and wait
-                await _gameUIController.WaitForRollConfirm();
+                _gameUIController.UpdateStats(
+                    _matchController.PlayerHealth,
+                    _matchController.PlayerLuck,
+                    _matchController.EnemyHealth,
+                    _matchController.EnemyLuck
+                );
             }
+
+            _gameUIController.HideRollPanel();
 
             // Fist — shake dice
             await _matchController.SetPlayerGesture(GestureType.Fist);
             await UniTask.Delay(MatchConstants.EnemyConsiderDelayMs);
 
             // Throw gesture
+            _gameUIController.ShowPlayerDiceResults();
             await _matchController.SetPlayerGesture(GestureType.Throw);
-            var results = await _matchController.ThrowPlayerDice(modifier);
+            var results = await _matchController.ThrowPlayerDice(skill);
             _matchController.SetPlayerRollResult(results);
 
             // Apply special face effects (Skull/Heart/Luck) for both sides immediately
             _matchController.ApplySpecialFaces();
-
-            _gameUIController.HideRollPanel();
 
             _gameUIController.UpdateStats(
                 _matchController.PlayerHealth,

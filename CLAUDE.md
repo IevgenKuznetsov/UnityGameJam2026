@@ -1,5 +1,11 @@
 # UnityGameJam — Project Guide for Claude
 
+## Code Rules
+
+- **One class/enum per file** — Unity resolves ScriptableObject and MonoBehaviour script references by filename-to-class match. Placing multiple top-level types in one file (e.g. `AuraSettings` inside `AuraPreset.cs`) breaks that lookup and corrupts `.asset` files on domain reload. Nested classes (a class inside another class) are fine.
+
+---
+
 ## Project Overview
 
 Turn-based dice game. Architecture is modular and service-based using VContainer for DI, UniTask for async, and Addressables for asset loading. Pattern is MVCS (Model-View-Controller-Service) with a central async state machine driving game flow.

@@ -8,14 +8,14 @@ namespace Features.GameUI
     {
         [Header("Roll Panel")]
         [SerializeField] private GameObject _rollPanel;
-        [SerializeField] private Button _blessButton;
-        [SerializeField] private Button _curseButton;
-        [SerializeField] private Button _rollButton;
+        [SerializeField] private SkillButton _blessButton;
+        [SerializeField] private SkillButton _curseButton;
+        [SerializeField] private SkillButton _rollButton;
 
         [Header("Skill Panel")]
         [SerializeField] private GameObject _skillPanel;
-        [SerializeField] private Button[] _skillButtons;
-        [SerializeField] private Button _compareButton;
+        [SerializeField] private SkillButton[] _skillButtons;
+        [SerializeField] private SkillButton _compareButton;
 
         [Header("Stats Panel")]
         [SerializeField] private TextMeshProUGUI _playerHealthText;
@@ -33,13 +33,13 @@ namespace Features.GameUI
         [SerializeField] private TextMeshProUGUI _enemySumText;
 
         public GameObject RollPanel => _rollPanel;
-        public Button BlessButton => _blessButton;
-        public Button CurseButton => _curseButton;
-        public Button RollButton => _rollButton;
+        public SkillButton BlessButton => _blessButton;
+        public SkillButton CurseButton => _curseButton;
+        public SkillButton RollButton => _rollButton;
 
         public GameObject SkillPanel => _skillPanel;
-        public Button[] SkillButtons => _skillButtons;
-        public Button CompareButton => _compareButton;
+        public SkillButton[] SkillButtons => _skillButtons;
+        public SkillButton CompareButton => _compareButton;
 
         public TextMeshProUGUI PlayerHealthText => _playerHealthText;
         public TextMeshProUGUI PlayerLuckText => _playerLuckText;

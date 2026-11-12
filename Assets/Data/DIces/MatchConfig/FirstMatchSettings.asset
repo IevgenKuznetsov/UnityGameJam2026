@@ -25,5 +25,5 @@ MonoBehaviour:
   _throwForceMax: 250
   _throwTorque: 12
   _diceSeparation: 1.5
-  _kickVerticalForce: 85
+  _kickVerticalForce: 50
   _kickTorque: 6

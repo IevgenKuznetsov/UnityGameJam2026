@@ -132,31 +132,31 @@ namespace Features.GameLogic
             return await ThrowDice(_refs.EnemyDice);
         }
 
-        public async UniTask<DiceFaceType[]> ThrowPlayerDice(DiceModifier modifier)
+        public async UniTask<DiceFaceType[]> ThrowPlayerDice(DiceSkill skill)
         {
             return await ThrowDice(_refs.PlayerDice);
         }
 
-        public int GetSkillCost(DiceModifier skill)
+        public int GetSkillCost(DiceSkill skill)
         {
             return skill switch
             {
-                DiceModifier.Bless => _matchSettings.BlessCost,
-                DiceModifier.Curse => _matchSettings.CurseCost,
-                DiceModifier.RerollLeft => _matchSettings.RerollCost,
-                DiceModifier.RerollRight => _matchSettings.RerollCost,
-                DiceModifier.KickTable => _matchSettings.KickTableCost,
+                DiceSkill.Bless => _matchSettings.BlessCost,
+                DiceSkill.Curse => _matchSettings.CurseCost,
+                DiceSkill.RerollLeft => _matchSettings.RerollCost,
+                DiceSkill.RerollRight => _matchSettings.RerollCost,
+                DiceSkill.KickTable => _matchSettings.KickTableCost,
                 _ => 0
             };
         }
 
-        public bool CanAffordSkill(bool isPlayer, DiceModifier skill)
+        public bool CanAffordSkill(bool isPlayer, DiceSkill skill)
         {
             int luck = isPlayer ? _matchModel.PlayerLuck : _matchModel.EnemyLuck;
             return luck >= GetSkillCost(skill);
         }
 
-        public void SpendSkillCost(bool isPlayer, DiceModifier skill)
+        public void SpendSkillCost(bool isPlayer, DiceSkill skill)
         {
             int cost = GetSkillCost(skill);
             if (cost > 0)
@@ -224,9 +224,12 @@ namespace Features.GameLogic
             _refs.RollZoneManager.EnableZone();
             _gameUIController?.StartLiveTracking(_refs.PlayerDice, _refs.EnemyDice);
 
-            var target = _refs.ThrowTarget.position;
-            float force = Random.Range(_matchSettings.ThrowForceMin, _matchSettings.ThrowForceMax);
-            await dice[diceIndex].ThrowDiceToward(target, force, _matchSettings.ThrowTorque);
+            // Random horizontal direction + vertical boost
+            var angle = Random.Range(0f, 360f);
+            var horizontal = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), 0f, Mathf.Sin(angle * Mathf.Deg2Rad));
+            var direction = (Vector3.up + horizontal * 0.3f).normalized;
+            
+            await dice[diceIndex].KickDice(direction, _matchSettings.KickVerticalForce, _matchSettings.KickTorque);
 
             _refs.RollZoneManager.DisableZone();
             _gameUIController?.StopLiveTracking();
@@ -301,35 +304,35 @@ namespace Features.GameLogic
             await _refs.EnemyGestures.ResetAura();
         }
 
-        public async UniTask PlayEnemySkillGesture(DiceModifier skill)
+        public async UniTask PlayEnemySkillGesture(DiceSkill skill)
         {
             var gestures = _refs.EnemyGestures;
 
             switch (skill)
             {
-                case DiceModifier.Bless:
+                case DiceSkill.Bless:
                     await UniTask.WhenAll(
                         gestures.SetAura(AuraPreset.Bless),
                         SetEnemyDiceAura(AuraPreset.Bless));
                     break;
-                case DiceModifier.Curse:
+                case DiceSkill.Curse:
                     await UniTask.WhenAll(
                         gestures.SetAura(AuraPreset.Curse),
                         SetPlayerDiceAura(AuraPreset.Curse));
                     break;
-                case DiceModifier.RerollLeft:
+                case DiceSkill.RerollLeft:
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.FingerUp),
                         gestures.SetAura(AuraPreset.Reroll),
                         _refs.EnemyDice[0].SetAura(AuraPreset.Reroll));
                     break;
-                case DiceModifier.RerollRight:
+                case DiceSkill.RerollRight:
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.FingerUp),
                         gestures.SetAura(AuraPreset.Reroll),
                         _refs.EnemyDice[1].SetAura(AuraPreset.Reroll));
                     break;
-                case DiceModifier.KickTable:
+                case DiceSkill.KickTable:
                     await UniTask.WhenAll(
                         gestures.SetAura(AuraPreset.Kick),
                         SetAllDiceAura(AuraPreset.Kick));
@@ -337,19 +340,19 @@ namespace Features.GameLogic
             }
         }
 
-        public async UniTask EndEnemySkillGesture(DiceModifier skill)
+        public async UniTask EndEnemySkillGesture(DiceSkill skill)
         {
             var gestures = _refs.EnemyGestures;
 
             switch (skill)
             {
-                case DiceModifier.RerollLeft:
-                case DiceModifier.RerollRight:
+                case DiceSkill.RerollLeft:
+                case DiceSkill.RerollRight:
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.Idle),
                         gestures.ResetAura());
                     break;
-                case DiceModifier.KickTable:
+                case DiceSkill.KickTable:
                     await gestures.ResetAura();
                     break;
                 // Bless/Curse aura persists until throw completes
@@ -373,37 +376,37 @@ namespace Features.GameLogic
             await _refs.PlayerGestures.ResetAura();
         }
 
-        public async UniTask PlayPlayerSkillGesture(DiceModifier skill)
+        public async UniTask PlayPlayerSkillGesture(DiceSkill skill)
         {
             var gestures = _refs.PlayerGestures;
 
             switch (skill)
             {
-                case DiceModifier.Bless:
+                case DiceSkill.Bless:
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.Fist),
                         gestures.SetAura(AuraPreset.Bless),
                         SetPlayerDiceAura(AuraPreset.Bless));
                     break;
-                case DiceModifier.Curse:
+                case DiceSkill.Curse:
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.Fist),
                         gestures.SetAura(AuraPreset.Curse),
                         SetEnemyDiceAura(AuraPreset.Curse));
                     break;
-                case DiceModifier.RerollLeft:
+                case DiceSkill.RerollLeft:
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.Wave),
                         gestures.SetAura(AuraPreset.Reroll),
                         _refs.PlayerDice[0].SetAura(AuraPreset.Reroll));
                     break;
-                case DiceModifier.RerollRight:
+                case DiceSkill.RerollRight:
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.Wave),
                         gestures.SetAura(AuraPreset.Reroll),
                         _refs.PlayerDice[1].SetAura(AuraPreset.Reroll));
                     break;
-                case DiceModifier.KickTable:
+                case DiceSkill.KickTable:
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.Fist),
                         gestures.SetAura(AuraPreset.Kick),
@@ -412,7 +415,7 @@ namespace Features.GameLogic
             }
         }
 
-        public async UniTask EndPlayerSkillGesture(DiceModifier skill)
+        public async UniTask EndPlayerSkillGesture(DiceSkill skill)
         {
             var gestures = _refs.PlayerGestures;
             await UniTask.WhenAll(

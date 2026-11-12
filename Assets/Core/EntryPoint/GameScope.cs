@@ -19,6 +19,7 @@ namespace Core.Installer
         [SerializeField] private PopupsHolder _popupsHolder;
         [SerializeField] private UIContainer _uiContainer;
         [SerializeField] private MatchSettings _testSettings;
+        [SerializeField] private SkillDescriptions _skillDescriptions;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -27,6 +28,7 @@ namespace Core.Installer
             BindAudio(builder);
             BindPopups(builder);
             builder.RegisterInstance(_testSettings);
+            builder.RegisterInstance(_skillDescriptions);
             BindGameplay(builder);
             BindStateMachine(builder);
         }

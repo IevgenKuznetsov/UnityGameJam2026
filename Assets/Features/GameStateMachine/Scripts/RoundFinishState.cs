@@ -1,4 +1,5 @@
 using System;
+using Core.AudioManager;
 using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
@@ -12,6 +13,7 @@ namespace Features.GameStateMachine.Scripts
         private readonly IStateMachine _stateMachine;
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
+        private readonly AudioManager _audioManager;
 
         public event Action<RoundOutcome> OnRoundFinished;
 
@@ -19,11 +21,13 @@ namespace Features.GameStateMachine.Scripts
         public RoundFinishState(
             IStateMachine stateMachine,
             MatchController matchController,
-            GameUIController gameUIController)
+            GameUIController gameUIController, 
+            AudioManager audioManager)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
+            _audioManager = audioManager;
         }
 
         public async UniTask EnterState()
@@ -37,6 +41,7 @@ namespace Features.GameStateMachine.Scripts
 
             var outcome = BuildOutcome(playerSum, enemySum, luckyNum, playerDist, enemyDist);
 
+            _gameUIController.ShowRoundOutcome(outcome.Type);
             _matchController.ApplyRoundOutcome(outcome);
             OnRoundFinished?.Invoke(outcome);
 
@@ -47,6 +52,9 @@ namespace Features.GameStateMachine.Scripts
                 _matchController.EnemyLuck
             );
 
+            await UniTask.Delay(MatchConstants.RoundOutcomeDelayMs);
+
+            _gameUIController.HideAllDiceResults();
             _matchController.ResetRoundState();
             await UniTask.WhenAll(
                 _matchController.HideLuckyNumber(),

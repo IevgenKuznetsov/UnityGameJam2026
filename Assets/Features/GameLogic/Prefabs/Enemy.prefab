@@ -349,9 +349,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5860888381979099007}
     m_Modifications:
+    - target: {fileID: 5659451732095820952, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6464068103728447260, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
       propertyPath: m_Name
       value: EnemyHand
+      objectReference: {fileID: 0}
+    - target: {fileID: 7881063789303541333, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8147021150497672244, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8933264187010149304, guid: ea688731ccb766948b97b1fa222f32e5, type: 3}
       propertyPath: m_LocalPosition.x

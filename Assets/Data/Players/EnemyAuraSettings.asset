@@ -9,22 +9,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: c165c3ba90a246cca691bfeb6709ef25, type: 3}
   m_Name: EnemyAuraSettings
   m_EditorClassIdentifier: Assembly-CSharp:Features.Gestures:AuraSettings
   _presets:
   - _preset: 0
-    _color: {r: 0.5119225, g: 0.06648271, b: 1.5660378, a: 0.627451}
-    _intensity: 1.5
+    _color: {r: 0.820723, g: 0.036489848, b: 1.5471698, a: 0.627451}
+    _intensity: 1
   - _preset: 1
-    _color: {r: 0, g: 2, b: 1.7389063, a: 0.627451}
+    _color: {r: 0, g: 1.4980392, b: 1.3024749, a: 0.627451}
     _intensity: 2
   - _preset: 2
-    _color: {r: 1.5660378, g: 0, b: 0, a: 0.627451}
+    _color: {r: 1.4980391, g: 0, b: 0, a: 0.627451}
     _intensity: 2
   - _preset: 3
-    _color: {r: 1, g: 0.38365346, b: 0, a: 0.627451}
+    _color: {r: 2, g: 0.78431374, b: 0, a: 0.627451}
     _intensity: 2
   - _preset: 4
-    _color: {r: 1.3111125, g: 0.18074486, b: 3.3230803, a: 0.627451}
+    _color: {r: 3.1514592, g: 0.084794514, b: 5.9921565, a: 0.627451}
     _intensity: 3

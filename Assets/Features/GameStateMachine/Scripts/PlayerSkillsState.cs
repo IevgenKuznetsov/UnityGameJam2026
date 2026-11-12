@@ -26,13 +26,13 @@ namespace Features.GameStateMachine.Scripts
 
         public async UniTask EnterState()
         {
-            var choice = await _gameUIController.WaitForPlayerSkillChoice();
+            var choice = await _gameUIController.WaitForPlayerSkillChoice(_matchController.PlayerLuck);
 
             if (!choice.IsCompare)
             {
                 var skill = IndexToModifier(choice.SkillIndex);
 
-                if (skill != DiceModifier.None && _matchController.CanAffordSkill(true, skill))
+                if (skill != DiceSkill.None && _matchController.CanAffordSkill(true, skill))
                 {
                     _matchController.SpendSkillCost(true, skill);
 
@@ -62,11 +62,11 @@ namespace Features.GameStateMachine.Scripts
             return UniTask.CompletedTask;
         }
 
-        private async UniTask ApplySkill(DiceModifier skill)
+        private async UniTask ApplySkill(DiceSkill skill)
         {
             switch (skill)
             {
-                case DiceModifier.RerollLeft:
+                case DiceSkill.RerollLeft:
                 {
                     var newFace = await _matchController.RerollDice(true, 0);
                     var results = _matchController.GetPlayerRollResults();
@@ -74,7 +74,7 @@ namespace Features.GameStateMachine.Scripts
                     _matchController.SetPlayerRollResult(results);
                     break;
                 }
-                case DiceModifier.RerollRight:
+                case DiceSkill.RerollRight:
                 {
                     var newFace = await _matchController.RerollDice(true, 1);
                     var results = _matchController.GetPlayerRollResults();
@@ -82,7 +82,7 @@ namespace Features.GameStateMachine.Scripts
                     _matchController.SetPlayerRollResult(results);
                     break;
                 }
-                case DiceModifier.KickTable:
+                case DiceSkill.KickTable:
                 {
                     var allResults = await _matchController.KickTable();
                     // First DicePerSide are player, rest are enemy
@@ -99,14 +99,14 @@ namespace Features.GameStateMachine.Scripts
             }
         }
 
-        private static DiceModifier IndexToModifier(int index)
+        private static DiceSkill IndexToModifier(int index)
         {
             return index switch
             {
-                0 => DiceModifier.RerollLeft,
-                1 => DiceModifier.RerollRight,
-                2 => DiceModifier.KickTable,
-                _ => DiceModifier.None
+                0 => DiceSkill.RerollLeft,
+                1 => DiceSkill.RerollRight,
+                2 => DiceSkill.KickTable,
+                _ => DiceSkill.None
             };
         }
     }

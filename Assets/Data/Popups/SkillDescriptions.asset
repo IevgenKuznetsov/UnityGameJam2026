@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd51986072e6b224ab69fa4b8b4b6f03, type: 3}
+  m_Name: SkillDescriptions
+  m_EditorClassIdentifier: Assembly-CSharp::Features.GameUI.SkillDescriptions
+  _entries:
+  - _skill: 1
+    _description: Improve odds of higher numbers
+  - _skill: 2
+    _description: "Improve odds of lower numbers\t"
+  - _skill: 3
+    _description: Reroll left Dice
+  - _skill: 4
+    _description: Reroll right Dice
+  - _skill: 5
+    _description: Kick Table to rerall all Dice
+  - _skill: 6
+    _description: Roll Dice
+  - _skill: 7
+    _description: Calculate points

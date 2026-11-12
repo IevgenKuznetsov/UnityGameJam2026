@@ -12,11 +12,80 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c02ce95e2654556b56323e3544e65fd, type: 3}
   m_Name: AudioClipsHolder
   m_EditorClassIdentifier: Assembly-CSharp::Core.AudioManager.AudioClipsHolder
-  _musicClips: []
+  _musicClips:
+  - _name: MainMenu
+    _clipReference:
+      m_AssetGUID: 944528cbf18bc0c45a3592b15315bb96
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+  - _name: Dialog
+    _clipReference:
+      m_AssetGUID: 88cee88d27aa3474ab6515847a333ab0
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+  - _name: Music_1
+    _clipReference:
+      m_AssetGUID: c7a2da753ad540c4687c08fa4fecdbce
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+  - _name: Music_2
+    _clipReference:
+      m_AssetGUID: afbafd216f908dc41b5b03eaf3631a32
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+  - _name: Music_3
+    _clipReference:
+      m_AssetGUID: 682362d392f83fb4e8c1f31736496605
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+  - _name: Music_4
+    _clipReference:
+      m_AssetGUID: dec77a4f3ebe27742aaadf04c34bf7d9
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+  - _name: Music_5
+    _clipReference:
+      m_AssetGUID: c683cb607544a77449def0866ed0b782
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
   _sfxClips:
   - _name: Click
     _clipReference:
       m_AssetGUID: 32d4b1811dda14a6cb9e059ee8ad17d2
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+  - _name: Failure
+    _clipReference:
+      m_AssetGUID: ef8769701e7e1334a9e2818587bea7e7
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+  - _name: Victory
+    _clipReference:
+      m_AssetGUID: 8f8227851036f534ebb972860b885a46
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 

@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: c165c3ba90a246cca691bfeb6709ef25, type: 3}
   m_Name: PlayerAuraSettings
   m_EditorClassIdentifier: Assembly-CSharp:Features.Gestures:AuraSettings
   _presets:

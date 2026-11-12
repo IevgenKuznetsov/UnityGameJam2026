@@ -4,14 +4,19 @@ using DG.Tweening;
 using Features.Dices;
 using Features.GameLogic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using VContainer;
 
 namespace Features.GameUI
 {
     public class GameUIController
     {
         private static readonly Color HighlightColor = new Color(1f, 0.9f, 0.3f, 1f);
+        private static readonly Color WinColor = new Color(0.2f, 0.9f, 0.2f, 1f);
+        private static readonly Color LoseColor = new Color(0.9f, 0.2f, 0.2f, 1f);
+
+        private readonly MatchSettings _matchSettings;
+        private readonly SkillDescriptions _skillDescriptions;
 
         private GameUIView _view;
         private DiceFaceArtHolder _playerDiceFaceArt;
@@ -20,25 +25,55 @@ namespace Features.GameUI
         private UniTaskCompletionSource<PlayerSkillChoice> _skillChoiceSource;
         private CancellationTokenSource _liveTrackCts;
 
+        private bool _playerDiceVisible;
+        private bool _enemyDiceVisible;
+
         private int _prevPlayerHealth;
         private int _prevPlayerLuck;
         private int _prevEnemyHealth;
         private int _prevEnemyLuck;
+
+        [Inject]
+        public GameUIController(MatchSettings matchSettings, SkillDescriptions skillDescriptions)
+        {
+            _matchSettings = matchSettings;
+            _skillDescriptions = skillDescriptions;
+        }
 
         public void Bind(GameUIView view, DiceFaceArtHolder playerDiceArt, DiceFaceArtHolder enemyDiceArt)
         {
             _view = view;
             _playerDiceFaceArt = playerDiceArt;
             _enemyDiceFaceArt = enemyDiceArt;
-            _view.BlessButton.onClick.AddListener(OnBlessClicked);
-            _view.CurseButton.onClick.AddListener(OnCurseClicked);
-            _view.RollButton.onClick.AddListener(OnRollClicked);
+
+            ConfigureAndSubscribeButton(_view.BlessButton, DiceSkill.Bless, _matchSettings.BlessCost);
+            ConfigureAndSubscribeButton(_view.CurseButton, DiceSkill.Curse, _matchSettings.CurseCost);
+            ConfigureAndSubscribeButton(_view.RollButton, DiceSkill.Roll, 0);
+
+            var skillMapping = new[] { DiceSkill.RerollLeft, DiceSkill.RerollRight, DiceSkill.KickTable };
+            for (int i = 0; i < _view.SkillButtons.Length && i < skillMapping.Length; i++)
+            {
+                var skill = skillMapping[i];
+                int cost = _matchSettings != null ? GetSkillCost(skill) : 0;
+                ConfigureAndSubscribeButton(_view.SkillButtons[i], skill, cost);
+            }
+
+            _view.BlessButton.OnClick += OnBlessClicked;
+            _view.CurseButton.OnClick += OnCurseClicked;
+            _view.RollButton.OnClick += OnRollClicked;
 
             for (int i = 0; i < _view.SkillButtons.Length; i++)
             {
                 var index = i;
-                _view.SkillButtons[i].onClick.AddListener(() => OnSkillClicked(index));
-                AddHoverEvents(_view.SkillButtons[i], index);
+                _view.SkillButtons[i].OnClick += () => OnSkillClicked(index);
+                _view.SkillButtons[i].OnHoverEnter += () => OnSkillHoverEnter(_view.SkillButtons[index]);
+                _view.SkillButtons[i].OnHoverExit += () => OnSkillHoverExit(_view.SkillButtons[index]);
+            }
+
+            if (_view.CompareButton != null)
+            {
+                ConfigureAndSubscribeButton(_view.CompareButton, DiceSkill.Next, 0);
+                _view.CompareButton.OnClick += OnCompareClicked;
             }
 
             HideRollPanel();
@@ -52,15 +87,12 @@ namespace Features.GameUI
 
             StopLiveTracking();
 
-            _view.BlessButton.onClick.RemoveListener(OnBlessClicked);
-            _view.CurseButton.onClick.RemoveListener(OnCurseClicked);
-            _view.RollButton.onClick.RemoveListener(OnRollClicked);
+            _view.BlessButton.OnClick -= OnBlessClicked;
+            _view.CurseButton.OnClick -= OnCurseClicked;
+            _view.RollButton.OnClick -= OnRollClicked;
 
-            for (int i = 0; i < _view.SkillButtons.Length; i++)
-            {
-                _view.SkillButtons[i].onClick.RemoveAllListeners();
-                RemoveHoverEvents(_view.SkillButtons[i]);
-            }
+            if (_view.CompareButton != null)
+                _view.CompareButton.OnClick -= OnCompareClicked;
 
             _rollActionSource?.TrySetCanceled();
             _skillChoiceSource?.TrySetCanceled();
@@ -69,12 +101,16 @@ namespace Features.GameUI
             _playerDiceFaceArt = null;
         }
 
-        public async UniTask<PlayerDiceAction> WaitForPlayerRollAction()
+        public async UniTask<PlayerDiceAction> WaitForPlayerRollAction(int playerLuck)
         {
             _view.RollPanel.SetActive(true);
             _view.BlessButton.gameObject.SetActive(true);
             _view.CurseButton.gameObject.SetActive(true);
             _view.RollButton.gameObject.SetActive(true);
+
+            UpdateRollButtonAvailability(playerLuck);
+
+            await UniTask.Yield();
 
             _rollActionSource = new UniTaskCompletionSource<PlayerDiceAction>();
             return await _rollActionSource.Task;
@@ -87,13 +123,18 @@ namespace Features.GameUI
             _view.CurseButton.gameObject.SetActive(false);
             _view.RollButton.gameObject.SetActive(true);
 
+            await UniTask.Yield();
+
             _rollActionSource = new UniTaskCompletionSource<PlayerDiceAction>();
             await _rollActionSource.Task;
         }
 
-        public async UniTask<PlayerSkillChoice> WaitForPlayerSkillChoice()
+        public async UniTask<PlayerSkillChoice> WaitForPlayerSkillChoice(int playerLuck)
         {
+            UpdateSkillButtonAvailability(playerLuck);
             _view.SkillPanel.SetActive(true);
+
+            await UniTask.Yield();
 
             _skillChoiceSource = new UniTaskCompletionSource<PlayerSkillChoice>();
             return await _skillChoiceSource.Task;
@@ -101,14 +142,36 @@ namespace Features.GameUI
 
         public void HideRollPanel()
         {
-            if (_view != null)
-                _view.RollPanel.SetActive(false);
+            if (_view == null) return;
+            _view.BlessButton.HideTooltip();
+            _view.CurseButton.HideTooltip();
+            _view.RollButton.HideTooltip();
+            _view.RollPanel.SetActive(false);
         }
 
         public void HideSkillPanel()
         {
-            if (_view != null)
-                _view.SkillPanel.SetActive(false);
+            if (_view == null) return;
+            foreach (var btn in _view.SkillButtons)
+                btn.HideTooltip();
+            _view.CompareButton?.HideTooltip();
+            _view.SkillPanel.SetActive(false);
+        }
+
+        public void UpdateRollButtonAvailability(int playerLuck)
+        {
+            if (_view == null) return;
+            _view.BlessButton.SetAvailability(playerLuck >= GetSkillCost(DiceSkill.Bless));
+            _view.CurseButton.SetAvailability(playerLuck >= GetSkillCost(DiceSkill.Curse));
+        }
+
+        public void UpdateSkillButtonAvailability(int playerLuck)
+        {
+            if (_view == null) return;
+
+            var skillMapping = new[] { DiceSkill.RerollLeft, DiceSkill.RerollRight, DiceSkill.KickTable };
+            for (int i = 0; i < _view.SkillButtons.Length && i < skillMapping.Length; i++)
+                _view.SkillButtons[i].SetAvailability(playerLuck >= GetSkillCost(skillMapping[i]));
         }
 
         public void InitializeStats(int playerHealth, int playerLuck, int enemyHealth, int enemyLuck)
@@ -169,10 +232,86 @@ namespace Features.GameUI
             SetDiceImages(enemyResults, enemySum, false);
         }
 
-        public void HideDiceResults()
+        public void ShowPlayerDiceResults()
+        {
+            if (_view == null) return;
+            _playerDiceVisible = true;
+            _view.DiceResultPanel.SetActive(true);
+            SetDiceSideVisible(true, true);
+        }
+
+        public void ShowEnemyDiceResults()
+        {
+            if (_view == null) return;
+            _enemyDiceVisible = true;
+            _view.DiceResultPanel.SetActive(true);
+            SetDiceSideVisible(false, true);
+        }
+
+        public void HideAllDiceResults()
         {
             if (_view == null || _view.DiceResultPanel == null) return;
+            _playerDiceVisible = false;
+            _enemyDiceVisible = false;
+            ResetSumColors();
+            SetDiceSideVisible(true, false);
+            SetDiceSideVisible(false, false);
             _view.DiceResultPanel.SetActive(false);
+        }
+
+        public void HideDiceResults()
+        {
+            HideAllDiceResults();
+        }
+
+        private void SetDiceSideVisible(bool isPlayer, bool visible)
+        {
+            if (_view == null) return;
+
+            if (isPlayer)
+            {
+                _view.PlayerDice1Image.enabled = visible;
+                _view.PlayerDice2Image.enabled = visible;
+                _view.PlayerSumText.enabled = visible;
+            }
+            else
+            {
+                _view.EnemyDice1Image.enabled = visible;
+                _view.EnemyDice2Image.enabled = visible;
+                _view.EnemySumText.enabled = visible;
+            }
+        }
+
+        public void ShowRoundOutcome(OutcomeType outcome)
+        {
+            if (_view == null) return;
+
+            switch (outcome)
+            {
+                case OutcomeType.PlayerWin:
+                    BounceTextColor(_view.PlayerSumText, WinColor);
+                    BounceTextColor(_view.EnemySumText, LoseColor);
+                    break;
+                case OutcomeType.EnemyWin:
+                    BounceTextColor(_view.PlayerSumText, LoseColor);
+                    BounceTextColor(_view.EnemySumText, WinColor);
+                    break;
+                case OutcomeType.LuckyTie:
+                    BounceTextColor(_view.PlayerSumText, WinColor);
+                    BounceTextColor(_view.EnemySumText, WinColor);
+                    break;
+                case OutcomeType.NormalTie:
+                    BounceTextColor(_view.PlayerSumText, LoseColor);
+                    BounceTextColor(_view.EnemySumText, LoseColor);
+                    break;
+            }
+        }
+
+        private void ResetSumColors()
+        {
+            if (_view == null) return;
+            _view.PlayerSumText.color = Color.white;
+            _view.EnemySumText.color = Color.white;
         }
 
         // --- Dice Highlight ---
@@ -202,6 +341,25 @@ namespace Features.GameUI
 
         // --- Private ---
 
+        private void ConfigureAndSubscribeButton(SkillButton button, DiceSkill skill, int cost)
+        {
+            string description = _skillDescriptions != null ? _skillDescriptions.Get(skill) : string.Empty;
+            button.Configure(skill, cost, description);
+        }
+
+        private int GetSkillCost(DiceSkill skill)
+        {
+            return skill switch
+            {
+                DiceSkill.Bless => _matchSettings.BlessCost,
+                DiceSkill.Curse => _matchSettings.CurseCost,
+                DiceSkill.RerollLeft => _matchSettings.RerollCost,
+                DiceSkill.RerollRight => _matchSettings.RerollCost,
+                DiceSkill.KickTable => _matchSettings.KickTableCost,
+                _ => 0
+            };
+        }
+
         private void UpdateStatsText(int playerHealth, int playerLuck, int enemyHealth, int enemyLuck)
         {
             _view.PlayerHealthText.text = playerHealth.ToString();
@@ -217,12 +375,23 @@ namespace Features.GameUI
             t.DOPunchScale(Vector3.one * 0.3f, 0.3f, 6, 0.5f);
         }
 
+        private static void BounceTextColor(TMPro.TextMeshProUGUI text, Color color)
+        {
+            text.color = color;
+            var t = text.transform;
+            t.DOKill();
+            t.localScale = Vector3.one;
+            t.DOPunchScale(Vector3.one * 0.4f, 0.4f, 6, 0.5f);
+        }
+
         private async UniTaskVoid LiveTrackLoop(Dice[] playerDice, Dice[] enemyDice, CancellationToken ct)
         {
             while (!ct.IsCancellationRequested)
             {
-                UpdateLiveFaces(playerDice, true);
-                UpdateLiveFaces(enemyDice, false);
+                if (_playerDiceVisible)
+                    UpdateLiveFaces(playerDice, true);
+                if (_enemyDiceVisible)
+                    UpdateLiveFaces(enemyDice, false);
                 await UniTask.Yield(ct);
             }
         }
@@ -319,6 +488,9 @@ namespace Features.GameUI
 
         private void HideAllRollButtons()
         {
+            _view.BlessButton.HideTooltip();
+            _view.CurseButton.HideTooltip();
+            _view.RollButton.HideTooltip();
             _view.BlessButton.gameObject.SetActive(false);
             _view.CurseButton.gameObject.SetActive(false);
             _view.RollButton.gameObject.SetActive(false);
@@ -331,62 +503,48 @@ namespace Features.GameUI
             _skillChoiceSource?.TrySetResult(PlayerSkillChoice.Skill(index));
         }
 
-        // --- Skill Hover ---
-
-        private void AddHoverEvents(Button button, int skillIndex)
+        private void OnCompareClicked()
         {
-            var trigger = button.gameObject.AddComponent<EventTrigger>();
-
-            var enterEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
-            enterEntry.callback.AddListener(_ => OnSkillHoverEnter(skillIndex));
-            trigger.triggers.Add(enterEntry);
-
-            var exitEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerExit };
-            exitEntry.callback.AddListener(_ => OnSkillHoverExit(skillIndex));
-            trigger.triggers.Add(exitEntry);
+            HideSkillPanel();
+            ClearAllDiceHighlights();
+            _skillChoiceSource?.TrySetResult(PlayerSkillChoice.Compare());
         }
 
-        private void RemoveHoverEvents(Button button)
-        {
-            var trigger = button.gameObject.GetComponent<EventTrigger>();
-            if (trigger != null)
-                Object.Destroy(trigger);
-        }
+        // --- Skill Hover (dice highlight) ---
 
-        private void OnSkillHoverEnter(int skillIndex)
+        private void OnSkillHoverEnter(SkillButton button)
         {
             if (_view == null) return;
 
-            switch (skillIndex)
+            switch (button.SkillType)
             {
-                case 0: // RerollLeft
+                case DiceSkill.RerollLeft:
                     HighlightDice(_view.PlayerDice1Image);
                     break;
-                case 1: // RerollRight
+                case DiceSkill.RerollRight:
                     HighlightDice(_view.PlayerDice2Image);
                     break;
-                case 2: // KickTable
+                case DiceSkill.KickTable:
                     HighlightDice(
                         _view.PlayerDice1Image, _view.PlayerDice2Image,
                         _view.EnemyDice1Image, _view.EnemyDice2Image);
                     break;
-                // 3 = Compare — no highlight
             }
         }
 
-        private void OnSkillHoverExit(int skillIndex)
+        private void OnSkillHoverExit(SkillButton button)
         {
             if (_view == null) return;
 
-            switch (skillIndex)
+            switch (button.SkillType)
             {
-                case 0:
+                case DiceSkill.RerollLeft:
                     ClearDiceHighlight(_view.PlayerDice1Image);
                     break;
-                case 1:
+                case DiceSkill.RerollRight:
                     ClearDiceHighlight(_view.PlayerDice2Image);
                     break;
-                case 2:
+                case DiceSkill.KickTable:
                     ClearAllDiceHighlights();
                     break;
             }

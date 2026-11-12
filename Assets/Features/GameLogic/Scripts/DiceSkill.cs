@@ -1,12 +1,14 @@
 namespace Features.GameLogic
 {
-    public enum DiceModifier
+    public enum DiceSkill
     {
         None,
         Bless,
         Curse,
         RerollLeft,
         RerollRight,
-        KickTable
+        KickTable,
+        Roll,
+        Next
     }
 }

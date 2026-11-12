@@ -30,6 +30,7 @@ namespace Features.GameLogic
         // Placeholder delays (ms)
         public const int EnemyConsiderDelayMs = 1200;
         public const int EnemySkillDelayMs = 1000;
-        public const int PlayerSkillDelayMs = 2000;
+        public const int PlayerSkillDelayMs = 1000;
+        public const int RoundOutcomeDelayMs = 1500;
     }
 }

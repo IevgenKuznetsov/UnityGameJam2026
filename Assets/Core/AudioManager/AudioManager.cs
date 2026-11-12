@@ -32,6 +32,8 @@ namespace Core.AudioManager
         private float _masterVolume = 1f;
         private bool _isInitialized;
         private IAddressableService _addressableService;
+        
+        public bool IsInitialized => _isInitialized;
 
         [Inject]
         public void Construct(IAddressableService addressableService)
