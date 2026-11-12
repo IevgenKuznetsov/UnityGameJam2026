@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -5,7 +6,7 @@ using System.IO.Compression;
 using System.Xml;
 using UnityEngine;
 
-namespace Features.MonologSystem.Editor
+namespace Features.MonologSystem
 {
     public static class OdsParser
     {
@@ -19,7 +20,11 @@ namespace Features.MonologSystem.Editor
 
             var rows = new List<string[]>();
 
-            using var zip = ZipFile.OpenRead(odsPath);
+            using var fileStream = new FileStream(odsPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var memoryStream = new MemoryStream();
+            fileStream.CopyTo(memoryStream);
+            memoryStream.Position = 0;
+            using var zip = new ZipArchive(memoryStream, ZipArchiveMode.Read);
             var contentEntry = zip.GetEntry("content.xml");
             if (contentEntry == null)
             {
@@ -125,3 +130,4 @@ namespace Features.MonologSystem.Editor
         }
     }
 }
+#endif

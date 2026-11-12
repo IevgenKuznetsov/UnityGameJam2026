@@ -52,7 +52,7 @@ namespace Features.MonologSystem
         [PropertyOrder(-1)]
         private void ImportFromOds()
         {
-            var rows = Editor.OdsParser.ParseSheet(OdsPath, SheetName);
+            var rows = OdsParser.ParseSheet(OdsPath, SheetName);
             if (rows == null)
             {
                 Debug.LogError("[MonologConfig] Failed to parse ODS file.");

@@ -17,36 +17,36 @@ MonoBehaviour:
     _emotion: 1
     _resetEmotion: 0
     _textEN: Greetings! I'm welcoming you to the game of Luck. {split}Each round i will select a random number and we will roll the dices. Who get number closer to it - wins.
-    _textUK:
+    _textUK: 
   - _monologId: RoundWin_1
     _emotion: 5
     _resetEmotion: 0
     _textEN: Seems like i won this round.
-    _textUK:
+    _textUK: 
   - _monologId: RoundWin_2
     _emotion: 1
     _resetEmotion: 0
     _textEN: One more for me!
-    _textUK:
+    _textUK: 
   - _monologId: RoundLose_1
     _emotion: 4
     _resetEmotion: 0
     _textEN: So you managed to win this one.
-    _textUK:
+    _textUK: 
   - _monologId: RoundLose_2
     _emotion: 3
     _resetEmotion: 0
     _textEN: Annoying...
-    _textUK:
+    _textUK: 
   - _monologId: PlayerVictory_1
     _emotion: 2
     _resetEmotion: 3
     _textEN: You won this match. Next time you will not be so lucky.
-    _textUK:
+    _textUK: 
   - _monologId: PlayerLose_1
     _emotion: 1
     _resetEmotion: 5
     _textEN: Luck is on my side!
-    _textUK:
+    _textUK: 
   _monologSfxName: Chant
   _secondsPerSyllable: 0.1
