@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using Features.EnemyFace;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Features.MonologSystem
@@ -7,6 +10,9 @@ namespace Features.MonologSystem
     [CreateAssetMenu(menuName = "Data/MonologConfig", fileName = "MonologConfig")]
     public class MonologConfig : ScriptableObject
     {
+        private const string OdsPath = "Assets/Data/Dialogs/Dialogues.ods";
+        private const string SheetName = "Monolog";
+
         [SerializeField] private List<MonologEntry> _entries;
         [SerializeField] private string _monologSfxName;
         [SerializeField] private float _secondsPerSyllable = 0.1f;
@@ -40,5 +46,64 @@ namespace Features.MonologSystem
             Debug.LogWarning($"MonologEntry '{monologId}' not found.");
             return null;
         }
+
+#if UNITY_EDITOR
+        [Button("Import from ODS", ButtonSizes.Large)]
+        [PropertyOrder(-1)]
+        private void ImportFromOds()
+        {
+            var rows = Editor.OdsParser.ParseSheet(OdsPath, SheetName);
+            if (rows == null)
+            {
+                Debug.LogError("[MonologConfig] Failed to parse ODS file.");
+                return;
+            }
+
+            var newEntries = new List<MonologEntry>();
+            int skipped = 0;
+
+            for (int i = 0; i < rows.Count; i++)
+            {
+                var row = rows[i];
+                if (row.Length < 5)
+                {
+                    Debug.LogWarning($"[MonologConfig] Row {i + 2} has only {row.Length} columns, skipping.");
+                    skipped++;
+                    continue;
+                }
+
+                string monologId = row[0].Trim();
+                string emotionStr = row[1].Trim();
+                string resetEmotionStr = row[2].Trim();
+                string textEN = row[3].Trim();
+                string textUK = row[4].Trim();
+
+                if (string.IsNullOrEmpty(monologId))
+                    continue;
+
+                if (!Enum.TryParse<EnemyEmotion>(emotionStr, true, out var emotion))
+                {
+                    Debug.LogWarning(
+                        $"[MonologConfig] Row {i + 2}: Unknown emotion '{emotionStr}', defaulting to Neutral.");
+                    emotion = EnemyEmotion.Neutral;
+                }
+
+                if (!Enum.TryParse<EnemyEmotion>(resetEmotionStr, true, out var resetEmotion))
+                {
+                    Debug.LogWarning(
+                        $"[MonologConfig] Row {i + 2}: Unknown reset emotion '{resetEmotionStr}', defaulting to Neutral.");
+                    resetEmotion = EnemyEmotion.Neutral;
+                }
+
+                var entry = new MonologEntry();
+                entry.SetData(monologId, emotion, resetEmotion, textEN, textUK);
+                newEntries.Add(entry);
+            }
+
+            _entries = newEntries;
+            UnityEditor.EditorUtility.SetDirty(this);
+            Debug.Log($"[MonologConfig] Imported {newEntries.Count} entries from ODS. Skipped: {skipped}.");
+        }
+#endif
     }
 }

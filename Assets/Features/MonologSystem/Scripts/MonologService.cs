@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Threading;
 using Core.AudioManager;
+using Core.GameStatsManager;
 using Cysharp.Threading.Tasks;
 using Features.EnemyFace;
 using Features.GameLogic;
@@ -19,16 +20,19 @@ namespace Features.MonologSystem
 
         private readonly AudioManager _audioManager;
         private readonly MonologConfig _monologConfig;
+        private readonly IGameStatsManager _gameStatsManager;
         private readonly Dictionary<string, Func<string>> _tagProviders = new();
 
         private MonologBubble _bubble;
         private EnemyFaceController _faceController;
 
         [Inject]
-        public MonologService(AudioManager audioManager, MonologConfig monologConfig)
+        public MonologService(AudioManager audioManager, MonologConfig monologConfig,
+            IGameStatsManager gameStatsManager)
         {
             _audioManager = audioManager;
             _monologConfig = monologConfig;
+            _gameStatsManager = gameStatsManager;
         }
 
         public void Bind(MonologBubble bubble, EnemyFaceController faceController)
@@ -77,7 +81,8 @@ namespace Features.MonologSystem
             if (entry == null)
                 return;
 
-            var processedText = ReplaceTags(entry.Text);
+            var locale = _gameStatsManager.Data.Settings.Locale;
+            var processedText = ReplaceTags(entry.GetText(locale));
             var parts = processedText.Split(SplitSeparator, StringSplitOptions.RemoveEmptyEntries);
 
             _faceController.SetEmotion(entry.Emotion);
