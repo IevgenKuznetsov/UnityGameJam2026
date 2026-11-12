@@ -2,6 +2,7 @@ using Features.Dices;
 using Features.EnemyFace;
 using Features.Gestures;
 using Features.LuckyNumber;
+using Features.MonologSystem;
 using Features.RollZone;
 using UnityEngine;
 
@@ -19,6 +20,7 @@ namespace Features.GameLogic
         [SerializeField] private EnemyGestures _enemyGestures;
         [SerializeField] private PlayerGestures _playerGestures;
         [SerializeField] private EnemyFaceController _enemyFaceController;
+        [SerializeField] private MonologBubble _monologBubble;
 
         public Dice[] PlayerDice => _playerDice;
         public Dice[] EnemyDice => _enemyDice;
@@ -30,5 +32,6 @@ namespace Features.GameLogic
         public EnemyGestures EnemyGestures => _enemyGestures;
         public PlayerGestures PlayerGestures => _playerGestures;
         public EnemyFaceController EnemyFaceController => _enemyFaceController;
+        public MonologBubble MonologBubble => _monologBubble;
     }
 }

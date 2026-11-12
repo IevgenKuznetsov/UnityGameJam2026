@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 234e79c32a8e0a847bb3d8abfdc701d1, type: 3}
+  m_Name: MonologConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Features.MonologSystem.MonologConfig
+  _entries:
+  - _monologId: Greeting_1
+    _emotion: 1
+    _resetEmotion: 0
+    _text: Greetings! I'm welcoming you to the game of Luck. Each round i will select a random number and we will roll the dices. Who get number closer to it - wins.
+  - _monologId: RoundWin_1
+    _emotion: 5
+    _resetEmotion: 0
+    _text: Seems like i won this round.
+  - _monologId: RoundWin_2
+    _emotion: 1
+    _resetEmotion: 0
+    _text: One more for me!
+  - _monologId: RoundLose_1
+    _emotion: 4
+    _resetEmotion: 0
+    _text: So you managed to win this one.
+  - _monologId: RoundLose_2
+    _emotion: 3
+    _resetEmotion: 0
+    _text: Annoying...
+  - _monologId: PlayerVictory_1
+    _emotion: 2
+    _resetEmotion: 3
+    _text: You won this match. Next time you will not be so lucky.
+  - _monologId: PlayerLose_1
+    _emotion: 1
+    _resetEmotion: 5
+    _text: Luck is on my side!
+  _monologSfxName: Chant
+  _secondsPerSyllable: 0.1
+  _postMonologDelaySec: 0.5

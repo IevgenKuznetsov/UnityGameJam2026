@@ -91,7 +91,8 @@ namespace Core.AudioManager
         {
             if (_sfxClips.TryGetValue(name, out var clip))
             {
-                _audioPlayers[AudioType.Sfx].PlaySfx(clip, _sfxSettings[name]);
+                var settings = _sfxSettings[name];
+                _audioPlayers[settings.PlayerType].PlaySfx(clip, settings);
                 return;
             }
 
@@ -99,7 +100,7 @@ namespace Core.AudioManager
             {
                 var settings = _sfxGroupSettings[name];
                 var randomClip = clips[Random.Range(0, clips.Count)];
-                _audioPlayers[AudioType.Sfx].PlayGroupSfx(randomClip, settings);
+                _audioPlayers[settings.PlayerType].PlayGroupSfx(randomClip, settings);
                 return;
             }
 
@@ -108,7 +109,20 @@ namespace Core.AudioManager
 
         public void StopSound(string name)
         {
-            if (_audioPlayers.TryGetValue(AudioType.Sfx, out var player))
+            if (_sfxSettings.TryGetValue(name, out var sfxSettings))
+            {
+                _audioPlayers[sfxSettings.PlayerType].StopSound(name);
+                return;
+            }
+
+            if (_sfxGroupSettings.TryGetValue(name, out var groupSettings))
+            {
+                _audioPlayers[groupSettings.PlayerType].StopSound(name);
+                return;
+            }
+
+            // Fallback: try stopping on all players
+            foreach (var player in _audioPlayers.Values)
                 player.StopSound(name);
         }
 

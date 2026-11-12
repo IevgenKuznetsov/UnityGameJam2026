@@ -1,11 +1,14 @@
-﻿using Features.Dices;
+﻿using System.Collections.Generic;
+using Features.Dices;
+using Features.MonologSystem;
 using Sirenix.OdinInspector;
+using Sirenix.Serialization;
 using UnityEngine;
 
 namespace Features.GameLogic
 {
     [CreateAssetMenu(menuName = "Data/MatchSettings", fileName = "MatchSettings")]
-    public class MatchSettings : ScriptableObject
+    public class MatchSettings : SerializedScriptableObject
     {
         [SerializeField] private int _maxHealth;
         [SerializeField] private int _maxLuck;
@@ -47,5 +50,17 @@ namespace Features.GameLogic
 
         public float KickVerticalForce => _kickVerticalForce;
         public float KickTorque => _kickTorque;
+
+        [Title("Monologues")]
+        [OdinSerialize]
+        private Dictionary<MonologuePlace, MonologIdList> _monologueMap = new();
+
+        public List<string> GetMonologIds(MonologuePlace place)
+        {
+            if (_monologueMap.TryGetValue(place, out var list))
+                return list.Ids;
+
+            return null;
+        }
     }
 }

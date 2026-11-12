@@ -233,6 +233,7 @@ MonoBehaviour:
   _uiContainer: {fileID: 642490178}
   _testSettings: {fileID: 11400000, guid: dbac30728e3458c40bc1363736b6ae22, type: 2}
   _skillDescriptions: {fileID: 11400000, guid: 2581b7c6631c31842af668a56db1c99e, type: 2}
+  _monologConfig: {fileID: 11400000, guid: a55c60d083642c54c980e539d2f3ccb5, type: 2}
 --- !u!114 &1037116887
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -5,6 +5,7 @@ using Core.Utils;
 using Features.GameLogic;
 using Features.GameStateMachine.Scripts;
 using Features.GameUI;
+using Features.MonologSystem;
 using Features.Popups.MainMenuPopup;
 using Features.Popups.SettingsMenuPopup;
 using UnityEngine;
@@ -20,6 +21,7 @@ namespace Core.Installer
         [SerializeField] private UIContainer _uiContainer;
         [SerializeField] private MatchSettings _testSettings;
         [SerializeField] private SkillDescriptions _skillDescriptions;
+        [SerializeField] private MonologConfig _monologConfig;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -42,6 +44,8 @@ namespace Core.Installer
         {
             builder.Register<MatchController>(Lifetime.Singleton).AsSelf();
             builder.Register<GameUIController>(Lifetime.Singleton).AsSelf();
+            builder.RegisterInstance(_monologConfig);
+            builder.Register<MonologService>(Lifetime.Singleton).AsSelf();
         }
 
         private static void BindStateMachine(IContainerBuilder builder)

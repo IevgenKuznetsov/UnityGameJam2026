@@ -2,6 +2,7 @@ using Core.AudioManager;
 using Core.StateMachine;
 using Features.GameStateMachine.Scripts;
 using Features.GameUI;
+using Features.MonologSystem;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -18,6 +19,7 @@ namespace Features.GameLogic
         private GameUIController _gameUIController;
         private IObjectResolver _parentResolver;
         private AudioManager _audioManager;
+        private MonologService _monologService;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -45,10 +47,14 @@ namespace Features.GameLogic
             _stateMachine.SetResolver(Container);
             _gameUIController.Bind(_gameUIView, _gameSceneReferences.PlayerDice[0].Art, _gameSceneReferences.EnemyDice[0].Art);
             _matchController.Bind(_gameSceneReferences, _gameUIController,_audioManager);
+
+            _monologService = Container.Resolve<MonologService>();
+            _monologService.Bind(_gameSceneReferences.MonologBubble, _gameSceneReferences.EnemyFaceController);
         }
 
         protected override void OnDestroy()
         {
+            _monologService?.Unbind();
             _gameUIController?.Unbind();
             _matchController?.Unbind();
             _stateMachine?.SetResolver(_parentResolver);

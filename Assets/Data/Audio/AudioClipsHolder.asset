@@ -73,6 +73,7 @@ MonoBehaviour:
     _loop: 0
     _randomPitch: 0
     _pitchVariance: 0
+    _audioType: 0
   - _name: Failure
     _clipReference:
       m_AssetGUID: ef8769701e7e1334a9e2818587bea7e7
@@ -83,6 +84,7 @@ MonoBehaviour:
     _loop: 0
     _randomPitch: 0
     _pitchVariance: 0
+    _audioType: 0
   - _name: Victory
     _clipReference:
       m_AssetGUID: 8f8227851036f534ebb972860b885a46
@@ -93,6 +95,18 @@ MonoBehaviour:
     _loop: 0
     _randomPitch: 0
     _pitchVariance: 0
+    _audioType: 0
+  - _name: Chant
+    _clipReference:
+      m_AssetGUID: a7ac2298aa768eb47b8cb636ebaabcb4
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 1
+    _randomPitch: 1
+    _pitchVariance: 0.1
+    _audioType: 2
   _sfxGroups:
   - _name: Dice_Shuffle
     _clipReferences:
@@ -114,6 +128,7 @@ MonoBehaviour:
     _loop: 0
     _randomPitch: 0
     _pitchVariance: 0
+    _audioType: 0
   - _name: Dice_Roll
     _clipReferences:
     - m_AssetGUID: 6c0824ded8a2ccc47a424e5e05585722
@@ -139,6 +154,7 @@ MonoBehaviour:
     _loop: 0
     _randomPitch: 0
     _pitchVariance: 0
+    _audioType: 0
   _audioPlayerConfigs:
   - _audioType: 0
     defaultSources: 4

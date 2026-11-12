@@ -4,6 +4,8 @@ using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
 using Features.GameUI;
+using Features.MonologSystem;
+using static Features.MonologSystem.MonologuePlace;
 using VContainer;
 
 namespace Features.GameStateMachine.Scripts
@@ -14,6 +16,8 @@ namespace Features.GameStateMachine.Scripts
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
         private readonly AudioManager _audioManager;
+        private readonly MonologService _monologService;
+        private readonly MatchSettings _matchSettings;
 
         public event Action<RoundOutcome> OnRoundFinished;
 
@@ -21,13 +25,17 @@ namespace Features.GameStateMachine.Scripts
         public RoundFinishState(
             IStateMachine stateMachine,
             MatchController matchController,
-            GameUIController gameUIController, 
-            AudioManager audioManager)
+            GameUIController gameUIController,
+            AudioManager audioManager,
+            MonologService monologService,
+            MatchSettings matchSettings)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
             _audioManager = audioManager;
+            _monologService = monologService;
+            _matchSettings = matchSettings;
         }
 
         public async UniTask EnterState()
@@ -53,6 +61,20 @@ namespace Features.GameStateMachine.Scripts
             );
 
             await UniTask.Delay(MatchConstants.RoundOutcomeDelayMs);
+
+            if (outcome.Type == OutcomeType.PlayerWin || outcome.Type == OutcomeType.EnemyWin)
+            {
+                var roundPlace = outcome.Type == OutcomeType.PlayerWin
+                    ? PlayerWinRound
+                    : PlayerLoseRound;
+                await _monologService.ShowMonolog(roundPlace, _matchSettings);
+            }
+
+            if (_matchController.IsMatchOver)
+            {
+                var matchPlace = _matchController.PlayerWon ? PlayerWinMatch : PlayerLoseMatch;
+                await _monologService.ShowMonolog(matchPlace, _matchSettings);
+            }
 
             _gameUIController.HideAllDiceResults();
             _matchController.ResetRoundState();
