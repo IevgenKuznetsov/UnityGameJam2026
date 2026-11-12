@@ -1,5 +1,6 @@
 using System;
 using Core.AudioManager;
+using Core.GameStatsManager;
 using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
@@ -18,6 +19,7 @@ namespace Features.GameStateMachine.Scripts
         private readonly AudioManager _audioManager;
         private readonly MonologService _monologService;
         private readonly MatchSettings _matchSettings;
+        private readonly IGameStatsManager _gameStatsManager;
 
         public event Action<RoundOutcome> OnRoundFinished;
 
@@ -28,7 +30,8 @@ namespace Features.GameStateMachine.Scripts
             GameUIController gameUIController,
             AudioManager audioManager,
             MonologService monologService,
-            MatchSettings matchSettings)
+            MatchSettings matchSettings,
+            IGameStatsManager gameStatsManager)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
@@ -36,6 +39,7 @@ namespace Features.GameStateMachine.Scripts
             _audioManager = audioManager;
             _monologService = monologService;
             _matchSettings = matchSettings;
+            _gameStatsManager = gameStatsManager;
         }
 
         public async UniTask EnterState()
@@ -59,6 +63,14 @@ namespace Features.GameStateMachine.Scripts
                 _matchController.EnemyHealth,
                 _matchController.EnemyLuck
             );
+
+            _gameStatsManager.SnapshotRound(
+                _matchController.PlayerHealth,
+                _matchController.PlayerLuck,
+                _matchController.EnemyHealth,
+                _matchController.EnemyLuck,
+                luckyNum,
+                _gameStatsManager.Data.CurrentMatch.RoundsPlayed);
 
             await UniTask.Delay(MatchConstants.RoundOutcomeDelayMs);
 

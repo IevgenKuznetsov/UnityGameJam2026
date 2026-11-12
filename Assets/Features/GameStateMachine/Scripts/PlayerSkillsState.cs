@@ -1,3 +1,4 @@
+using Core.GameStatsManager;
 using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.Dices;
@@ -12,16 +13,19 @@ namespace Features.GameStateMachine.Scripts
         private readonly IStateMachine _stateMachine;
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
+        private readonly IGameStatsManager _gameStatsManager;
 
         [Inject]
         public PlayerSkillsState(
             IStateMachine stateMachine,
             MatchController matchController,
-            GameUIController gameUIController)
+            GameUIController gameUIController,
+            IGameStatsManager gameStatsManager)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
+            _gameStatsManager = gameStatsManager;
         }
 
         public async UniTask EnterState()
@@ -40,7 +44,8 @@ namespace Features.GameStateMachine.Scripts
                     await _matchController.PlayPlayerSkillGesture(skill);
                     await UniTask.Delay(MatchConstants.PlayerSkillDelayMs);
 
-                    // Execute skill
+                    // Record and execute skill
+                    _gameStatsManager.RecordSkillUsed(skill);
                     await ApplySkill(skill);
 
                     await _matchController.EndPlayerSkillGesture(skill);

@@ -1,4 +1,6 @@
 using System;
+using Core.AudioManager;
+using Core.GameStatsManager;
 using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
@@ -13,6 +15,8 @@ namespace Features.GameStateMachine.Scripts
         private readonly IStateMachine _stateMachine;
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
+        private readonly IGameStatsManager _gameStatsManager;
+        private readonly AudioManager _audioManager;
 
         public event Action<bool> OnMatchEnded;
 
@@ -20,11 +24,15 @@ namespace Features.GameStateMachine.Scripts
         public EndOfMatchState(
             IStateMachine stateMachine,
             MatchController matchController,
-            GameUIController gameUIController)
+            GameUIController gameUIController,
+            IGameStatsManager gameStatsManager,
+            AudioManager audioManager)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
+            _gameStatsManager = gameStatsManager;
+            _audioManager = audioManager;
         }
 
         public async UniTask EnterState()
@@ -32,13 +40,15 @@ namespace Features.GameStateMachine.Scripts
             var playerWon = _matchController.PlayerWon;
             OnMatchEnded?.Invoke(playerWon);
 
+            _gameStatsManager.RecordMatchResult(playerWon);
+            _gameStatsManager.SnapshotVolumes(_audioManager);
+            await _gameStatsManager.Save();
+
             Debug.Log(playerWon ? "Player wins the match!" : "Enemy wins the match!");
 
             // Placeholder — show result, wait for input
             // On "Play Again": matchController.StartNewMatch() → Enter<MatchMakingState>()
             // On "Main Menu":  matchController.Unbind() → Enter<MainMenuState>()
-
-            await UniTask.CompletedTask;
         }
 
         public UniTask ExitState()

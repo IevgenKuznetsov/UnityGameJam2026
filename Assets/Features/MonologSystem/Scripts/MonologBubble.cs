@@ -1,5 +1,8 @@
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Features.MonologSystem
 {
@@ -8,22 +11,31 @@ namespace Features.MonologSystem
         [SerializeField] private TextMeshPro _textMesh;
         [SerializeField] private GameObject _bubbleContainer;
 
+        private UniTaskCompletionSource _clickTcs;
+
         private void Awake()
         {
             Hide();
         }
 
-        public void Show(string text)
+        private void Update()
         {
-            _textMesh.text = text;
-            _textMesh.ForceMeshUpdate();
-            _textMesh.maxVisibleWords = 0;
-            _bubbleContainer.SetActive(true);
+            if (_clickTcs != null && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+                _clickTcs.TrySetResult();
         }
 
-        public void RevealNextWord()
+        public void Show(string text)
         {
-            _textMesh.maxVisibleWords++;
+            _bubbleContainer.SetActive(true);
+            _textMesh.text = text;
+            _textMesh.maxVisibleCharacters = 0;
+            _textMesh.ForceMeshUpdate();
+        }
+
+        public void RevealWord(int wordIndex)
+        {
+            var info = _textMesh.textInfo.wordInfo[wordIndex];
+            _textMesh.maxVisibleCharacters = info.lastCharacterIndex + 1;
         }
 
         public int GetTotalWordCount()
@@ -44,8 +56,19 @@ namespace Features.MonologSystem
             return _textMesh.text.Substring(info.firstCharacterIndex, info.characterCount);
         }
 
+        public async UniTask WaitForClick(CancellationToken ct)
+        {
+            _clickTcs = new UniTaskCompletionSource();
+            await using (ct.Register(() => _clickTcs.TrySetCanceled()))
+            {
+                await _clickTcs.Task;
+            }
+            _clickTcs = null;
+        }
+
         public void Hide()
         {
+            _clickTcs = null;
             _bubbleContainer.SetActive(false);
         }
     }

@@ -10,11 +10,9 @@ namespace Features.MonologSystem
         [SerializeField] private List<MonologEntry> _entries;
         [SerializeField] private string _monologSfxName;
         [SerializeField] private float _secondsPerSyllable = 0.1f;
-        [SerializeField] private float _postMonologDelaySec = 0.5f;
 
         public string MonologSfxName => _monologSfxName;
         public float SecondsPerSyllable => _secondsPerSyllable;
-        public float PostMonologDelaySec => _postMonologDelaySec;
 
         public static IEnumerable<string> GetAllMonologIds()
         {

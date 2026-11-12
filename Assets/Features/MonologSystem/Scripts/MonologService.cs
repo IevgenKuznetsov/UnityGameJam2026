@@ -6,6 +6,7 @@ using Core.AudioManager;
 using Cysharp.Threading.Tasks;
 using Features.EnemyFace;
 using Features.GameLogic;
+using UnityEngine;
 using VContainer;
 using Random = UnityEngine.Random;
 
@@ -13,7 +14,8 @@ namespace Features.MonologSystem
 {
     public class MonologService
     {
-        private static readonly Regex TagPattern = new Regex(@"\{(\w+)\}", RegexOptions.Compiled);
+        private static readonly string[] SplitSeparator = { "{split}" };
+        private static readonly Regex TagPattern = new Regex(@"\{(?!split\})(\w+)\}", RegexOptions.Compiled);
 
         private readonly AudioManager _audioManager;
         private readonly MonologConfig _monologConfig;
@@ -54,7 +56,10 @@ namespace Features.MonologSystem
 
             var ids = matchSettings.GetMonologIds(place);
             if (ids == null || ids.Count == 0)
+            {
+                Debug.LogWarning($"[MonologService] No monolog IDs configured for {place}.");
                 return;
+            }
 
             var monologId = ids[Random.Range(0, ids.Count)];
             await ShowMonolog(monologId, ct);
@@ -62,16 +67,43 @@ namespace Features.MonologSystem
 
         public async UniTask ShowMonolog(string monologId, CancellationToken ct = default)
         {
+            if (_bubble == null)
+            {
+                Debug.LogWarning($"[MonologService] Bubble not bound, skipping '{monologId}'.");
+                return;
+            }
+
             var entry = _monologConfig.GetEntry(monologId);
             if (entry == null)
                 return;
 
             var processedText = ReplaceTags(entry.Text);
+            var parts = processedText.Split(SplitSeparator, StringSplitOptions.RemoveEmptyEntries);
 
             _faceController.SetEmotion(entry.Emotion);
-            _bubble.Show(processedText);
 
-            var sfxName = _monologConfig.MonologSfxName;
+            try
+            {
+                for (int p = 0; p < parts.Length; p++)
+                {
+                    var part = parts[p].Trim();
+                    if (string.IsNullOrEmpty(part))
+                        continue;
+
+                    await ShowBubblePart(part, _monologConfig.MonologSfxName, ct);
+                }
+            }
+            finally
+            {
+                _bubble.Hide();
+                _faceController.SetEmotion(entry.ResetEmotion);
+            }
+        }
+
+        private async UniTask ShowBubblePart(string text, string sfxName, CancellationToken ct)
+        {
+            _bubble.Show(text);
+
             if (!string.IsNullOrEmpty(sfxName))
                 _audioManager.PlaySound(sfxName);
 
@@ -81,7 +113,7 @@ namespace Features.MonologSystem
 
                 for (int i = 0; i < totalWords; i++)
                 {
-                    _bubble.RevealNextWord();
+                    _bubble.RevealWord(i);
 
                     string word = _bubble.GetWord(i);
                     int syllables = SyllableCounter.CountSyllables(word);
@@ -90,15 +122,15 @@ namespace Features.MonologSystem
                     await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: ct);
                 }
 
-                await UniTask.Delay(TimeSpan.FromSeconds(_monologConfig.PostMonologDelaySec), cancellationToken: ct);
+                if (!string.IsNullOrEmpty(sfxName))
+                    _audioManager.StopSound(sfxName);
+
+                await _bubble.WaitForClick(ct);
             }
             finally
             {
                 if (!string.IsNullOrEmpty(sfxName))
                     _audioManager.StopSound(sfxName);
-
-                _bubble.Hide();
-                _faceController.SetEmotion(entry.ResetEmotion);
             }
         }
 

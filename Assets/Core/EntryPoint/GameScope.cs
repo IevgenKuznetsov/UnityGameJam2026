@@ -1,3 +1,4 @@
+using Core.GameStatsManager;
 using Core.PopupManager;
 using Core.SceneManagement;
 using Core.StateMachine.Scripts;
@@ -27,6 +28,7 @@ namespace Core.Installer
         {
             builder.Register<SceneManagementService>(Lifetime.Singleton).AsImplementedInterfaces();
             builder.Register<AddressableService>(Lifetime.Singleton).AsImplementedInterfaces();
+            builder.Register<GameStatsManager.GameStatsManager>(Lifetime.Singleton).AsImplementedInterfaces();
             BindAudio(builder);
             BindPopups(builder);
             builder.RegisterInstance(_testSettings);

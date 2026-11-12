@@ -1,3 +1,4 @@
+using Core.GameStatsManager;
 using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
@@ -13,20 +14,33 @@ namespace Features.GameStateMachine.Scripts
         private readonly IStateMachine _stateMachine;
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
+        private readonly IGameStatsManager _gameStatsManager;
 
         [Inject]
         public EnemyRollState(
             IStateMachine stateMachine,
             MatchController matchController,
-            GameUIController gameUIController)
+            GameUIController gameUIController,
+            IGameStatsManager gameStatsManager)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
+            _gameStatsManager = gameStatsManager;
         }
 
         public async UniTask EnterState()
         {
+            _gameStatsManager.Data.CurrentMatch.RoundsPlayed++;
+            _gameStatsManager.SnapshotRound(
+                _matchController.PlayerHealth,
+                _matchController.PlayerLuck,
+                _matchController.EnemyHealth,
+                _matchController.EnemyLuck,
+                _matchController.LuckyNumber,
+                _gameStatsManager.Data.CurrentMatch.RoundsPlayed);
+            await _gameStatsManager.Save();
+
             _gameUIController.HideAllDiceResults();
 
             // Player hand rests during enemy turn

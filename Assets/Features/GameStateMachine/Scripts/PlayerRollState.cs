@@ -1,3 +1,4 @@
+using Core.GameStatsManager;
 using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
@@ -12,16 +13,19 @@ namespace Features.GameStateMachine.Scripts
         private readonly IStateMachine _stateMachine;
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
+        private readonly IGameStatsManager _gameStatsManager;
 
         [Inject]
         public PlayerRollState(
             IStateMachine stateMachine,
             MatchController matchController,
-            GameUIController gameUIController)
+            GameUIController gameUIController,
+            IGameStatsManager gameStatsManager)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
+            _gameStatsManager = gameStatsManager;
         }
 
         public async UniTask EnterState()
@@ -48,7 +52,8 @@ namespace Features.GameStateMachine.Scripts
                 // Play skill gesture + aura
                 await _matchController.PlayPlayerSkillGesture(skill);
 
-                // Apply the modifier
+                // Record and apply the modifier
+                _gameStatsManager.RecordSkillUsed(skill);
                 if (skill == DiceSkill.Bless)
                     _matchController.ApplyBless(true);
                 else
