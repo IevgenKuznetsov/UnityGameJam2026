@@ -89,14 +89,16 @@ namespace Features.MonologSystem
 
             try
             {
+                var nonEmptyParts = new List<string>();
                 for (int p = 0; p < parts.Length; p++)
                 {
                     var part = parts[p].Trim();
-                    if (string.IsNullOrEmpty(part))
-                        continue;
-
-                    await ShowBubblePart(part, _monologConfig.MonologSfxName, ct);
+                    if (!string.IsNullOrEmpty(part))
+                        nonEmptyParts.Add(part);
                 }
+
+                for (int p = 0; p < nonEmptyParts.Count; p++)
+                    await ShowBubblePart(nonEmptyParts[p], _monologConfig.MonologSfxName, ct);
             }
             finally
             {
@@ -104,6 +106,8 @@ namespace Features.MonologSystem
                 _faceController.SetEmotion(entry.ResetEmotion);
             }
         }
+
+        private const float AutoAdvanceTimeout = 2f;
 
         private async UniTask ShowBubblePart(string text, string sfxName, CancellationToken ct)
         {
@@ -130,7 +134,7 @@ namespace Features.MonologSystem
                 if (!string.IsNullOrEmpty(sfxName))
                     _audioManager.StopSound(sfxName);
 
-                await _bubble.WaitForClick(ct);
+                await _bubble.WaitForClick(ct, AutoAdvanceTimeout);
             }
             finally
             {

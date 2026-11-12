@@ -56,12 +56,22 @@ namespace Features.MonologSystem
             return _textMesh.text.Substring(info.firstCharacterIndex, info.characterCount);
         }
 
-        public async UniTask WaitForClick(CancellationToken ct)
+        public async UniTask WaitForClick(CancellationToken ct, float timeoutSeconds = 0f)
         {
             _clickTcs = new UniTaskCompletionSource();
             await using (ct.Register(() => _clickTcs.TrySetCanceled()))
             {
-                await _clickTcs.Task;
+                if (timeoutSeconds > 0f)
+                {
+                    var clickTask = _clickTcs.Task;
+                    var delayTask = UniTask.Delay(
+                        System.TimeSpan.FromSeconds(timeoutSeconds), cancellationToken: ct);
+                    await UniTask.WhenAny(clickTask, delayTask);
+                }
+                else
+                {
+                    await _clickTcs.Task;
+                }
             }
             _clickTcs = null;
         }
