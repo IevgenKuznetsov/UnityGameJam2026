@@ -253,7 +253,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 512, y: 256}
+  m_SizeDelta: {x: 512, y: 288}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6979952352200169072
 CanvasRenderer:
@@ -275,7 +275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20b54038bd24d5847ba0fe7f11087c2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Features.Popups.ConfirmPopup.ConfirmPopupView
-  _messageText: {fileID: 0}
+  _messageText: {fileID: 3669036943209152614}
   _yesButton: {fileID: 3704559323392986639}
   _noButton: {fileID: 6156637613710972532}
 --- !u!1 &3508327471286320121
@@ -312,8 +312,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 112}
-  m_SizeDelta: {x: 368, y: 128}
+  m_AnchoredPosition: {x: 0, y: 152}
+  m_SizeDelta: {x: 432, y: 112}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1686925688090858718
 CanvasRenderer:
@@ -373,9 +373,9 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 36
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
