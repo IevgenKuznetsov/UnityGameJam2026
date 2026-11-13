@@ -5,6 +5,7 @@ using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
 using Features.GameUI;
+using Features.Modifiers;
 using Features.MonologSystem;
 using static Features.MonologSystem.MonologuePlace;
 using VContainer;
@@ -19,6 +20,7 @@ namespace Features.GameStateMachine.Scripts
         private readonly MonologService _monologService;
         private readonly MatchSettingsHolder _settingsHolder;
         private readonly IGameStatsManager _gameStatsManager;
+        private readonly ModifierService _modifierService;
 
         public event Action<RoundOutcome> OnRoundFinished;
 
@@ -30,7 +32,8 @@ namespace Features.GameStateMachine.Scripts
             AudioManager audioManager,
             MonologService monologService,
             MatchSettingsHolder settingsHolder,
-            IGameStatsManager gameStatsManager)
+            IGameStatsManager gameStatsManager,
+            ModifierService modifierService)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
@@ -38,10 +41,12 @@ namespace Features.GameStateMachine.Scripts
             _monologService = monologService;
             _settingsHolder = settingsHolder;
             _gameStatsManager = gameStatsManager;
+            _modifierService = modifierService;
         }
 
         public async UniTask EnterState()
         {
+            _gameUIController.HideCloseButton();
             var playerSum = _matchController.GetPlayerRollSum();
             var enemySum = _matchController.GetEnemyRollSum();
             var luckyNum = _matchController.LuckyNumber;
@@ -88,7 +93,8 @@ namespace Features.GameStateMachine.Scripts
 
             // Luck boundary checks — reset to 4 and show monolog (round outcome may change luck)
             await LuckBoundaryHelper.CheckBothPlayers(
-                _matchController, _gameUIController, _monologService, _settingsHolder.Current);
+                _matchController, _gameUIController, _monologService, _settingsHolder.Current,
+                _modifierService, _settingsHolder.Current.DynamicModifierPool);
 
             if (_matchController.IsMatchOver)
             {

@@ -60,6 +60,7 @@ namespace Features.GameStateMachine.Scripts
 
             if (_gameUIController.ForfeitRequested)
             {
+                _gameUIController.ForfeitReturnState = typeof(PlayerRollState);
                 await _stateMachine.Enter<ForfeitState>();
                 return;
             }
@@ -104,7 +105,8 @@ namespace Features.GameStateMachine.Scripts
 
                 // Check luck boundaries immediately after spending luck
                 await LuckBoundaryHelper.CheckAndResetLuck(
-                    _matchController, _gameUIController, _monologService, _settingsHolder.Current, true);
+                    _matchController, _gameUIController, _monologService, _settingsHolder.Current, true,
+                    _modifierService, _settingsHolder.Current.DynamicModifierPool);
 
                 // Reset hand aura but keep fist — dice aura persists until round end
                 await _matchController.ResetPlayerAura();

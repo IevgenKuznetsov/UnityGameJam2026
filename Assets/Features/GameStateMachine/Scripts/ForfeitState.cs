@@ -53,7 +53,7 @@ namespace Features.GameStateMachine.Scripts
 
             if (!confirmed)
             {
-                await _stateMachine.Enter<EnemyRollState>();
+                await ReturnToPreviousState();
                 return;
             }
 
@@ -70,6 +70,19 @@ namespace Features.GameStateMachine.Scripts
             // Return to main menu
             await _sceneManagementService.LoadSceneAsync(MainMenuScene);
             await _stateMachine.Enter<MainMenuState>();
+        }
+
+        private async UniTask ReturnToPreviousState()
+        {
+            var returnState = _gameUIController.ForfeitReturnState;
+            _gameUIController.ForfeitReturnState = null;
+
+            if (returnState == typeof(PlayerRollState))
+                await _stateMachine.Enter<PlayerRollState>();
+            else if (returnState == typeof(PlayerSkillsState))
+                await _stateMachine.Enter<PlayerSkillsState>();
+            else
+                await _stateMachine.Enter<EnemyRollState>();
         }
 
         public UniTask ExitState()

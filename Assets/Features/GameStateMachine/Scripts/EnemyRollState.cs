@@ -53,6 +53,7 @@ namespace Features.GameStateMachine.Scripts
 
             if (_gameUIController.ForfeitRequested)
             {
+                _gameUIController.ForfeitReturnState = typeof(EnemyRollState);
                 await _stateMachine.Enter<ForfeitState>();
                 return;
             }
@@ -118,7 +119,8 @@ namespace Features.GameStateMachine.Scripts
 
                 // Check luck boundaries immediately after spending luck
                 await LuckBoundaryHelper.CheckAndResetLuck(
-                    _matchController, _gameUIController, _monologService, _settingsHolder.Current, false);
+                    _matchController, _gameUIController, _monologService, _settingsHolder.Current, false,
+                    _modifierService, _settingsHolder.Current.DynamicModifierPool);
 
                 _gameUIController.UpdateStats(
                     _matchController.PlayerHealth,

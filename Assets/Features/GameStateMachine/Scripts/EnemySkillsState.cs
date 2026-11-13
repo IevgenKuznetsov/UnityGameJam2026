@@ -3,6 +3,7 @@ using Cysharp.Threading.Tasks;
 using Features.Dices;
 using Features.GameLogic;
 using Features.GameUI;
+using Features.Modifiers;
 using Features.MonologSystem;
 using static Features.GameLogic.LuckBoundaryHelper;
 using VContainer;
@@ -21,6 +22,7 @@ namespace Features.GameStateMachine.Scripts
         private readonly GameUIController _gameUIController;
         private readonly MonologService _monologService;
         private readonly MatchSettingsHolder _settingsHolder;
+        private readonly ModifierService _modifierService;
 
         [Inject]
         public EnemySkillsState(
@@ -28,13 +30,15 @@ namespace Features.GameStateMachine.Scripts
             MatchController matchController,
             GameUIController gameUIController,
             MonologService monologService,
-            MatchSettingsHolder settingsHolder)
+            MatchSettingsHolder settingsHolder,
+            ModifierService modifierService)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
             _monologService = monologService;
             _settingsHolder = settingsHolder;
+            _modifierService = modifierService;
         }
 
         public async UniTask EnterState()
@@ -70,7 +74,8 @@ namespace Features.GameStateMachine.Scripts
 
             // Check luck boundaries immediately after enemy skill spend
             await CheckAndResetLuck(
-                _matchController, _gameUIController, _monologService, _settingsHolder.Current, false);
+                _matchController, _gameUIController, _monologService, _settingsHolder.Current, false,
+                _modifierService, _settingsHolder.Current.DynamicModifierPool);
 
             _gameUIController.UpdateStats(
                 _matchController.PlayerHealth,

@@ -77,7 +77,7 @@ namespace Features.LuckyNumber
                 .SetTarget(gameObject)
                 .SetLink(gameObject);
 
-            await _appearSequence.AsyncWaitForCompletion();
+            await UniTask.WaitWhile(() => _appearSequence != null && _appearSequence.IsActive() && !_appearSequence.IsComplete());
 
             _appearSequence = null;
             StartIdle();
@@ -107,7 +107,7 @@ namespace Features.LuckyNumber
                 .SetTarget(gameObject)
                 .SetLink(gameObject);
 
-            await _disappearSequence.AsyncWaitForCompletion();
+            await UniTask.WaitWhile(() => _disappearSequence != null && _disappearSequence.IsActive() && !_disappearSequence.IsComplete());
 
             _disappearSequence = null;
         }

@@ -32,6 +32,7 @@ namespace Features.GameUI
         private readonly List<ModifierIconDisplay> _modifierIcons = new();
 
         public bool ForfeitRequested { get; private set; }
+        public System.Type ForfeitReturnState { get; set; }
 
         private bool _playerDiceVisible;
         private bool _enemyDiceVisible;

@@ -4,6 +4,7 @@ using Cysharp.Threading.Tasks;
 using Features.Dices;
 using Features.GameLogic;
 using Features.GameUI;
+using Features.Modifiers;
 using Features.MonologSystem;
 using VContainer;
 
@@ -20,6 +21,7 @@ namespace Features.GameStateMachine.Scripts
         private readonly IGameStatsManager _gameStatsManager;
         private readonly MonologService _monologService;
         private readonly MatchSettingsHolder _settingsHolder;
+        private readonly ModifierService _modifierService;
 
         [Inject]
         public PlayerSkillsState(
@@ -28,7 +30,8 @@ namespace Features.GameStateMachine.Scripts
             GameUIController gameUIController,
             IGameStatsManager gameStatsManager,
             MonologService monologService,
-            MatchSettingsHolder settingsHolder)
+            MatchSettingsHolder settingsHolder,
+            ModifierService modifierService)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
@@ -36,6 +39,7 @@ namespace Features.GameStateMachine.Scripts
             _gameStatsManager = gameStatsManager;
             _monologService = monologService;
             _settingsHolder = settingsHolder;
+            _modifierService = modifierService;
         }
 
         public async UniTask EnterState()
@@ -44,6 +48,7 @@ namespace Features.GameStateMachine.Scripts
 
             if (_gameUIController.ForfeitRequested)
             {
+                _gameUIController.ForfeitReturnState = typeof(PlayerSkillsState);
                 await _stateMachine.Enter<ForfeitState>();
                 return;
             }
@@ -78,7 +83,8 @@ namespace Features.GameStateMachine.Scripts
 
                     // Check luck boundaries immediately after spending luck
                     await LuckBoundaryHelper.CheckAndResetLuck(
-                        _matchController, _gameUIController, _monologService, _settingsHolder.Current, true);
+                        _matchController, _gameUIController, _monologService, _settingsHolder.Current, true,
+                        _modifierService, _settingsHolder.Current.DynamicModifierPool);
                 }
             }
 
