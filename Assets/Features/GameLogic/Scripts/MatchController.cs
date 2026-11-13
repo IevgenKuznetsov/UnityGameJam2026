@@ -109,16 +109,19 @@ namespace Features.GameLogic
         private void InitializeAllDice()
         {
             var config = GetActiveDiceConfig();
+            var rollZoneCenter = _refs.RollZoneManager.transform.position;
             foreach (var dice in _refs.PlayerDice)
             {
                 dice.InitializeDice(config);
                 dice.SetAudioManager(_audioManager);
+                dice.SetResetPosition(rollZoneCenter);
             }
 
             foreach (var dice in _refs.EnemyDice)
             {
                 dice.InitializeDice(config);
                 dice.SetAudioManager(_audioManager);
+                dice.SetResetPosition(rollZoneCenter);
             }
         }
 

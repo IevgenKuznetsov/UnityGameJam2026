@@ -99,6 +99,11 @@ namespace Features.GameStateMachine.Scripts
             if (preRollSkill != DiceSkill.None && _matchController.CanAffordSkill(false, preRollSkill))
             {
                 _matchController.SpendSkillCost(false, preRollSkill);
+                _gameUIController.UpdateStats(
+                    _matchController.PlayerHealth,
+                    _matchController.PlayerLuck,
+                    _matchController.EnemyHealth,
+                    _matchController.EnemyLuck);
                 await _matchController.PlayEnemySkillGesture(preRollSkill);
 
                 if (preRollSkill == DiceSkill.Bless)

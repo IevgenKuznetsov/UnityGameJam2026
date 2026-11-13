@@ -67,6 +67,11 @@ namespace Features.GameStateMachine.Scripts
 
                 // Spend luck cost
                 _matchController.SpendSkillCost(true, skill);
+                _gameUIController.UpdateStats(
+                    _matchController.PlayerHealth,
+                    _matchController.PlayerLuck,
+                    _matchController.EnemyHealth,
+                    _matchController.EnemyLuck);
 
                 // Play skill gesture + aura
                 await _matchController.PlayPlayerSkillGesture(skill);

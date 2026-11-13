@@ -23,11 +23,15 @@ namespace Features.Dices
         [SerializeField] private string _rollSoundName = "Dice_Roll";
         [SerializeField] private float _auraTransitionDuration = 0.4f;
 
+        [SerializeField] private float _fallMinY = 0f;
+        [SerializeField] private float _resetHeightAboveZone = 1f;
+
         private DiceFaceType _currentFace;
         private DiceConfig _config;
         private AudioManager _audioManager;
         private bool _hasPlayedCollisionSound;
         private MaterialPropertyBlock _propBlock;
+        private Vector3 _resetPosition;
 
         public DiceFaceType CurrentFace => _currentFace;
         public Rigidbody Rigidbody => _rigidbody;
@@ -37,6 +41,11 @@ namespace Features.Dices
         public void SetAudioManager(AudioManager audioManager)
         {
             _audioManager = audioManager;
+        }
+
+        public void SetResetPosition(Vector3 rollZoneCenter)
+        {
+            _resetPosition = new Vector3(rollZoneCenter.x, rollZoneCenter.y + _resetHeightAboveZone, rollZoneCenter.z);
         }
 
         public void InitializeDice(DiceConfig config)
@@ -201,6 +210,17 @@ namespace Features.Dices
             _propBlock.SetColor(AuraColorId, color);
             _propBlock.SetFloat(AuraIntensityId, intensity);
             _diceRenderer.SetPropertyBlock(_propBlock);
+        }
+
+        private void FixedUpdate()
+        {
+            if (transform.position.y < _fallMinY)
+            {
+                _rigidbody.linearVelocity = Vector3.zero;
+                _rigidbody.angularVelocity = Vector3.zero;
+                transform.position = _resetPosition;
+                RandomizeRotation();
+            }
         }
 
         private void OnCollisionEnter(Collision collision)

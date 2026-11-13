@@ -32,7 +32,7 @@ MonoBehaviour:
       Data: 1|Features.Modifiers.ModifierPrerequisite, Assembly-CSharp
     - Name: _field
       Entry: 3
-      Data: 19
+      Data: 20
     - Name: _comparison
       Entry: 3
       Data: 0
@@ -93,4 +93,4 @@ MonoBehaviour:
   _icon: {fileID: 6171481968261811763, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 2
   _duration: 1
-  _monologId: LuckyNumber_3
+  _monologId: LuckyNumber_2

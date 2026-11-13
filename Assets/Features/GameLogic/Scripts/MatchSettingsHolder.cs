@@ -28,9 +28,9 @@ namespace Features.GameLogic
             Current = wins switch
             {
                 0 => _tutorial,
-                <= 2 => _easy,
-                <= 5 => _medium,
-                6 => _hard,
+                < 3 => _easy,
+                < 6 => _medium,
+                < 7 => _hard,
                 _ => _random
             };
 

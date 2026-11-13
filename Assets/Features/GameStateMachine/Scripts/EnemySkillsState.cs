@@ -88,6 +88,11 @@ namespace Features.GameStateMachine.Scripts
         private async UniTask ExecuteEnemySkill(DiceSkill skill)
         {
             _matchController.SpendSkillCost(false, skill);
+            _gameUIController.UpdateStats(
+                _matchController.PlayerHealth,
+                _matchController.PlayerLuck,
+                _matchController.EnemyHealth,
+                _matchController.EnemyLuck);
             await _matchController.PlayEnemySkillGesture(skill);
             await UniTask.Delay(MatchConstants.EnemySkillDelayMs);
 
