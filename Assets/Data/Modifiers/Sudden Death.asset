@@ -62,7 +62,7 @@ MonoBehaviour:
       Data: true
     - Name: _amount
       Entry: 3
-      Data: 1
+      Data: 7
     - Name: 
       Entry: 8
       Data: 
@@ -74,7 +74,7 @@ MonoBehaviour:
       Data: false
     - Name: _amount
       Entry: 3
-      Data: 1
+      Data: 7
     - Name: 
       Entry: 8
       Data: 
@@ -86,7 +86,7 @@ MonoBehaviour:
       Data: 
   _id: Sudden Death
   _displayName: Sudden Death
-  _description: 
+  _description: Last Round
   _icon: {fileID: -3128108189421642463, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 2
   _duration: 1

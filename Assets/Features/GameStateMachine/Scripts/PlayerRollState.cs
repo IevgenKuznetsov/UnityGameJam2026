@@ -49,12 +49,20 @@ namespace Features.GameStateMachine.Scripts
 
         public async UniTask EnterState()
         {
+            _gameUIController.ShowCloseButton();
+
             // Open hand — attract dice
             await _matchController.SetPlayerGesture(GestureType.OpenHand);
             await _matchController.MovePlayerDiceToHand();
 
             // Dice arrived — close hand
             await _matchController.SetPlayerGesture(GestureType.Fist);
+
+            if (_gameUIController.ForfeitRequested)
+            {
+                await _stateMachine.Enter<ForfeitState>();
+                return;
+            }
 
             // Wait for first player action (Bless, Curse, or Roll)
             var action = await _gameUIController.WaitForPlayerRollAction(_matchController.PlayerLuck);

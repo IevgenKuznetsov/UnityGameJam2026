@@ -570,6 +570,16 @@ namespace Features.GameUI
             ForfeitRequested = false;
         }
 
+        public void ShowCloseButton()
+        {
+            if (_view != null) _view.SetCloseButtonVisible(true);
+        }
+
+        public void HideCloseButton()
+        {
+            if (_view != null) _view.SetCloseButtonVisible(false);
+        }
+
         // --- Skill Hover (dice highlight) ---
 
         private void OnSkillHoverEnter(SkillButton button)

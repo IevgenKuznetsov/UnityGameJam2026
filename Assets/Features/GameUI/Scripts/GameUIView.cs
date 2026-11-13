@@ -79,6 +79,12 @@ namespace Features.GameUI
                 _closeButton.onClick.RemoveListener(HandleCloseClicked);
         }
 
+        public void SetCloseButtonVisible(bool visible)
+        {
+            if (_closeButton != null)
+                _closeButton.gameObject.SetActive(visible);
+        }
+
         private void HandleCloseClicked() => OnClose?.Invoke();
     }
 }

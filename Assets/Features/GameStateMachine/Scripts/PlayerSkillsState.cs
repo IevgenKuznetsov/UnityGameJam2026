@@ -40,6 +40,14 @@ namespace Features.GameStateMachine.Scripts
 
         public async UniTask EnterState()
         {
+            _gameUIController.ShowCloseButton();
+
+            if (_gameUIController.ForfeitRequested)
+            {
+                await _stateMachine.Enter<ForfeitState>();
+                return;
+            }
+
             var choice = await _gameUIController.WaitForPlayerSkillChoice(_matchController.PlayerLuck);
 
             if (!choice.IsCompare)

@@ -39,6 +39,7 @@ namespace Features.GameStateMachine.Scripts
 
         public async UniTask EnterState()
         {
+            _gameUIController.HideCloseButton();
             await UniTask.Delay(MatchConstants.EnemySkillDelayMs);
 
             // Enemy post-roll skill decision

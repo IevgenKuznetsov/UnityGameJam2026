@@ -49,6 +49,8 @@ namespace Features.GameStateMachine.Scripts
 
         public async UniTask EnterState()
         {
+            _gameUIController.HideCloseButton();
+
             if (_gameUIController.ForfeitRequested)
             {
                 await _stateMachine.Enter<ForfeitState>();
