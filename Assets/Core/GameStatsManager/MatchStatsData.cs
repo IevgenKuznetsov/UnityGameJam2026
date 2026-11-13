@@ -11,6 +11,7 @@ namespace Core.GameStatsManager
         public int RerollUsed;
         public int KickUsed;
         public int RoundsPlayed;
+        public int PlayerLuckyRolls;
         public string MatchConfigName = "";
         public List<string> ActiveModifiers = new();
     }

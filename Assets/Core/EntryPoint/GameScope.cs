@@ -6,6 +6,7 @@ using Core.Utils;
 using Features.GameLogic;
 using Features.GameStateMachine.Scripts;
 using Features.GameUI;
+using Features.Modifiers;
 using Features.MonologSystem;
 using Features.Popups.MainMenuPopup;
 using Features.Popups.SettingsMenuPopup;
@@ -48,6 +49,7 @@ namespace Core.Installer
             builder.Register<GameUIController>(Lifetime.Singleton).AsSelf();
             builder.RegisterInstance(_monologConfig);
             builder.Register<MonologService>(Lifetime.Singleton).AsSelf();
+            builder.Register<ModifierService>(Lifetime.Singleton).AsSelf();
         }
 
         private static void BindStateMachine(IContainerBuilder builder)

@@ -13,13 +13,15 @@ namespace Features.MonologSystem
     {
         private const string OdsPath = "Assets/Data/Dialogs/Dialogues.ods";
         private const string SheetName = "Monolog";
-
-        [SerializeField] private List<MonologEntry> _entries;
-        [SerializeField] private string _monologSfxName;
-        [SerializeField] private float _secondsPerSyllable = 0.1f;
+        
+        
+        [TabGroup("Monolog")][SerializeField] private string _monologSfxName;
+        [TabGroup("Monolog")][SerializeField] private float _secondsPerSyllable = 0.1f;
+        [TabGroup("Monolog")][SerializeField] private List<MonologEntry> _entries;
+        
 
         [Title("Default Monologue Mapping")]
-        [OdinSerialize]
+        [OdinSerialize][TabGroup("Map")]
         private Dictionary<MonologuePlace, MonologIdList> _defaultMonologueMap = new();
 
         public string MonologSfxName => _monologSfxName;

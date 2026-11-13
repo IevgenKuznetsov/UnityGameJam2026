@@ -5,6 +5,7 @@ using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
 using Features.GameUI;
+using Features.Modifiers;
 using Features.MonologSystem;
 using VContainer;
 
@@ -24,6 +25,7 @@ namespace Features.GameStateMachine.Scripts
         private readonly AudioManager _audioManager;
         private readonly MonologService _monologService;
         private readonly IGameStatsManager _gameStatsManager;
+        private readonly ModifierService _modifierService;
 
         [Inject]
         public MatchMakingState(
@@ -34,7 +36,8 @@ namespace Features.GameStateMachine.Scripts
             MatchSettings testSettings,
             AudioManager audioManager,
             MonologService monologService,
-            IGameStatsManager gameStatsManager)
+            IGameStatsManager gameStatsManager,
+            ModifierService modifierService)
         {
             _stateMachine = stateMachine;
             _sceneManagementService = sceneManagementService;
@@ -44,6 +47,7 @@ namespace Features.GameStateMachine.Scripts
             _audioManager = audioManager;
             _monologService = monologService;
             _gameStatsManager = gameStatsManager;
+            _modifierService = modifierService;
         }
 
         public async UniTask EnterState()
@@ -76,7 +80,41 @@ namespace Features.GameStateMachine.Scripts
             var musicIndex = UnityEngine.Random.Range(1, 6);
             _audioManager.PlayMusic($"{BattleMusicPrefix}{musicIndex}");
             await _monologService.ShowMonolog(MonologuePlace.Greeting, _matchSettings);
+
+            await ApplyMatchStartModifiers();
+
             await _stateMachine.Enter<EnemyRollState>();
+        }
+
+        private async UniTask ApplyMatchStartModifiers()
+        {
+            _modifierService.Reset();
+            var lifetime = _gameStatsManager.Data.LifetimeStats;
+
+            var modifiers = _modifierService.EvaluateMatchStart(
+                _matchSettings.PersistentModifiers,
+                _matchSettings.RandomModifierPool,
+                _matchSettings.RandomModifierCount,
+                lifetime);
+
+            foreach (var mod in modifiers)
+            {
+                if (!string.IsNullOrEmpty(mod.MonologId))
+                    await _monologService.ShowMonolog(mod.MonologId);
+
+                _modifierService.ActivateModifier(mod);
+                _gameUIController.AddModifierIcon(mod);
+                _gameStatsManager.Data.CurrentMatch.ActiveModifiers.Add(mod.Id);
+            }
+
+            _matchController.SetModifierData(_modifierService.RuntimeData);
+            _matchController.ApplyModifierStatDeltas();
+
+            _gameUIController.UpdateStats(
+                _matchController.PlayerHealth,
+                _matchController.PlayerLuck,
+                _matchController.EnemyHealth,
+                _matchController.EnemyLuck);
         }
 
         public UniTask ExitState()

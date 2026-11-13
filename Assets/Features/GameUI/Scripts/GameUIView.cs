@@ -23,6 +23,10 @@ namespace Features.GameUI
         [SerializeField] private TextMeshProUGUI _enemyHealthText;
         [SerializeField] private TextMeshProUGUI _enemyLuckText;
 
+        [Header("Modifier Panel")]
+        [SerializeField] private Transform _modifierPanel;
+        [SerializeField] private ModifierIconDisplay _modifierIconPrefab;
+
         [Header("Dice Result Display")]
         [SerializeField] private GameObject _diceResultPanel;
         [SerializeField] private Image _playerDice1Image;
@@ -45,6 +49,9 @@ namespace Features.GameUI
         public TextMeshProUGUI PlayerLuckText => _playerLuckText;
         public TextMeshProUGUI EnemyHealthText => _enemyHealthText;
         public TextMeshProUGUI EnemyLuckText => _enemyLuckText;
+
+        public Transform ModifierPanel => _modifierPanel;
+        public ModifierIconDisplay ModifierIconPrefab => _modifierIconPrefab;
 
         public GameObject DiceResultPanel => _diceResultPanel;
         public Image PlayerDice1Image => _playerDice1Image;

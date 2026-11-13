@@ -4,6 +4,8 @@ using Cysharp.Threading.Tasks;
 using Features.GameLogic;
 using Features.GameUI;
 using Features.Gestures;
+using Features.Modifiers;
+using Features.MonologSystem;
 using VContainer;
 using Random = UnityEngine.Random;
 
@@ -15,18 +17,27 @@ namespace Features.GameStateMachine.Scripts
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
         private readonly IGameStatsManager _gameStatsManager;
+        private readonly ModifierService _modifierService;
+        private readonly MonologService _monologService;
+        private readonly MatchSettings _matchSettings;
 
         [Inject]
         public EnemyRollState(
             IStateMachine stateMachine,
             MatchController matchController,
             GameUIController gameUIController,
-            IGameStatsManager gameStatsManager)
+            IGameStatsManager gameStatsManager,
+            ModifierService modifierService,
+            MonologService monologService,
+            MatchSettings matchSettings)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
             _gameStatsManager = gameStatsManager;
+            _modifierService = modifierService;
+            _monologService = monologService;
+            _matchSettings = matchSettings;
         }
 
         public async UniTask EnterState()
@@ -40,6 +51,8 @@ namespace Features.GameStateMachine.Scripts
                 _matchController.LuckyNumber,
                 _gameStatsManager.Data.CurrentMatch.RoundsPlayed);
             await _gameStatsManager.Save();
+
+            await TickAndEvaluateModifiers();
 
             _gameUIController.HideAllDiceResults();
 
@@ -77,6 +90,43 @@ namespace Features.GameStateMachine.Scripts
             await _matchController.ResetEnemyAura();
 
             await _stateMachine.Enter<PlayerRollState>();
+        }
+
+        private async UniTask TickAndEvaluateModifiers()
+        {
+            // Tick temporal modifiers — remove expired ones
+            var expired = _modifierService.TickRound();
+            foreach (var mod in expired)
+                _gameUIController.RemoveModifierIcon(mod);
+
+            // Evaluate dynamic modifiers
+            var stats = _gameStatsManager.Data;
+            var newDynamic = _modifierService.EvaluateDynamic(
+                _matchSettings.DynamicModifierPool,
+                stats.LifetimeStats,
+                stats.CurrentMatch,
+                stats.CurrentRound);
+
+            foreach (var mod in newDynamic)
+            {
+                if (!string.IsNullOrEmpty(mod.MonologId))
+                    await _monologService.ShowMonolog(mod.MonologId);
+
+                _modifierService.ActivateModifier(mod);
+                _gameUIController.AddModifierIcon(mod);
+                stats.CurrentMatch.ActiveModifiers.Add(mod.Id);
+            }
+
+            // Re-apply stat deltas if anything changed
+            if (expired.Count > 0 || newDynamic.Count > 0)
+            {
+                _matchController.ApplyModifierStatDeltas();
+                _gameUIController.UpdateStats(
+                    _matchController.PlayerHealth,
+                    _matchController.PlayerLuck,
+                    _matchController.EnemyHealth,
+                    _matchController.EnemyLuck);
+            }
         }
 
         public UniTask ExitState()

@@ -4,6 +4,7 @@ using Cysharp.Threading.Tasks;
 using Features.Dices;
 using Features.GameUI;
 using Features.Gestures;
+using Features.Modifiers;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -12,6 +13,7 @@ namespace Features.GameLogic
     public class MatchController
     {
         private MatchSettings _matchSettings;
+        private ModifierRuntimeData _modifierData;
 
         private MatchModel _matchModel;
         private GameSceneReferences _refs;
@@ -36,6 +38,35 @@ namespace Features.GameLogic
         public void SetMatchSettings(MatchSettings matchSettings)
         {
             _matchSettings = matchSettings;
+        }
+
+        public void SetModifierData(ModifierRuntimeData data)
+        {
+            _modifierData = data;
+        }
+
+        public void ApplyModifierStatDeltas()
+        {
+            if (_modifierData == null || _matchModel == null)
+                return;
+
+            if (_modifierData.PlayerHealthDelta != 0)
+            {
+                int clampedDelta = Mathf.Max(_modifierData.PlayerHealthDelta, -(_matchModel.PlayerHealth - 1));
+                _matchModel.ChangeHealth(true, clampedDelta);
+            }
+            if (_modifierData.EnemyHealthDelta != 0)
+            {
+                int clampedDelta = Mathf.Max(_modifierData.EnemyHealthDelta, -(_matchModel.EnemyHealth - 1));
+                _matchModel.ChangeHealth(false, clampedDelta);
+            }
+            if (_modifierData.PlayerLuckDelta != 0)
+                _matchModel.ChangeLuck(true, _modifierData.PlayerLuckDelta);
+            if (_modifierData.EnemyLuckDelta != 0)
+                _matchModel.ChangeLuck(false, _modifierData.EnemyLuckDelta);
+
+            if (_modifierData.HasDiceSetOverride)
+                ReinitializeDice();
         }
         
         public void Bind(GameSceneReferences refs, GameUIController gameUIController, AudioManager audioManager)
@@ -63,7 +94,7 @@ namespace Features.GameLogic
 
         private void InitializeAllDice()
         {
-            var config = _matchSettings.DiceConfig;
+            var config = GetActiveDiceConfig();
             foreach (var dice in _refs.PlayerDice)
             {
                 dice.InitializeDice(config);
@@ -75,6 +106,20 @@ namespace Features.GameLogic
                 dice.InitializeDice(config);
                 dice.SetAudioManager(_audioManager);
             }
+        }
+
+        public DiceConfig GetActiveDiceConfig()
+        {
+            if (_modifierData != null && _modifierData.HasDiceSetOverride)
+                return _matchSettings.GetDiceConfig(_modifierData.DiceSetOverride);
+
+            return _matchSettings.DiceConfig;
+        }
+
+        public void ReinitializeDice()
+        {
+            if (_refs == null) return;
+            InitializeAllDice();
         }
 
         public void SetLuckyNumber(int value)
@@ -102,6 +147,38 @@ namespace Features.GameLogic
         {
             _matchModel.ApplySpecialFaceEffects(true, _matchModel.PlayerRollResult);
             _matchModel.ApplySpecialFaceEffects(false, _matchModel.EnemyRollResult);
+        }
+
+        public void ApplyRoundBonuses(RoundOutcome outcome)
+        {
+            if (_modifierData == null) return;
+
+            bool playerWon = outcome.Type == OutcomeType.PlayerWin;
+            bool playerLost = outcome.Type == OutcomeType.EnemyWin;
+
+            foreach (var bonus in _modifierData.RoundBonuses)
+            {
+                if (bonus.Trigger == Modifiers.RoundBonusTrigger.OnWin && !playerWon)
+                    continue;
+                if (bonus.Trigger == Modifiers.RoundBonusTrigger.OnLose && !playerLost)
+                    continue;
+
+                switch (bonus.Stat)
+                {
+                    case Modifiers.RoundBonusStat.DamageToEnemy:
+                        outcome.EnemyHpDelta -= bonus.Delta;
+                        break;
+                    case Modifiers.RoundBonusStat.LuckToEnemy:
+                        outcome.EnemyLuckDelta -= bonus.Delta;
+                        break;
+                    case Modifiers.RoundBonusStat.HealthToSelf:
+                        outcome.PlayerHpDelta += bonus.Delta;
+                        break;
+                    case Modifiers.RoundBonusStat.LuckToSelf:
+                        outcome.PlayerLuckDelta += bonus.Delta;
+                        break;
+                }
+            }
         }
 
         public void ApplyRoundOutcome(RoundOutcome outcome)
@@ -139,7 +216,7 @@ namespace Features.GameLogic
 
         public int GetSkillCost(DiceSkill skill)
         {
-            return skill switch
+            int baseCost = skill switch
             {
                 DiceSkill.Bless => _matchSettings.BlessCost,
                 DiceSkill.Curse => _matchSettings.CurseCost,
@@ -148,6 +225,21 @@ namespace Features.GameLogic
                 DiceSkill.KickTable => _matchSettings.KickTableCost,
                 _ => 0
             };
+
+            if (_modifierData != null)
+            {
+                baseCost += skill switch
+                {
+                    DiceSkill.Bless => _modifierData.BlessCostDelta,
+                    DiceSkill.Curse => _modifierData.CurseCostDelta,
+                    DiceSkill.RerollLeft => _modifierData.RerollCostDelta,
+                    DiceSkill.RerollRight => _modifierData.RerollCostDelta,
+                    DiceSkill.KickTable => _modifierData.KickCostDelta,
+                    _ => 0
+                };
+            }
+
+            return Mathf.Max(0, baseCost);
         }
 
         public bool CanAffordSkill(bool isPlayer, DiceSkill skill)

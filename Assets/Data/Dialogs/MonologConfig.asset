@@ -12,41 +12,1083 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 234e79c32a8e0a847bb3d8abfdc701d1, type: 3}
   m_Name: MonologConfig
   m_EditorClassIdentifier: Assembly-CSharp::Features.MonologSystem.MonologConfig
-  _entries:
-  - _monologId: Greeting_1
-    _emotion: 1
-    _resetEmotion: 0
-    _textEN: Greetings! I'm welcoming you to the game of Luck. {split}Each round i will select a random number and we will roll the dices. Who get number closer to it - wins.
-    _textUK: 
-  - _monologId: RoundWin_1
-    _emotion: 5
-    _resetEmotion: 0
-    _textEN: Seems like i won this round.
-    _textUK: 
-  - _monologId: RoundWin_2
-    _emotion: 1
-    _resetEmotion: 0
-    _textEN: One more for me!
-    _textUK: 
-  - _monologId: RoundLose_1
-    _emotion: 4
-    _resetEmotion: 0
-    _textEN: So you managed to win this one.
-    _textUK: 
-  - _monologId: RoundLose_2
-    _emotion: 3
-    _resetEmotion: 0
-    _textEN: Annoying...
-    _textUK: 
-  - _monologId: PlayerVictory_1
-    _emotion: 2
-    _resetEmotion: 3
-    _textEN: You won this match. Next time you will not be so lucky.
-    _textUK: 
-  - _monologId: PlayerLose_1
-    _emotion: 1
-    _resetEmotion: 5
-    _textEN: Luck is on my side!
-    _textUK: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: _defaultMonologueMap
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[Features.MonologSystem.MonologuePlace, Assembly-CSharp],[Features.MonologSystem.MonologIdList, Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 25
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 2
+    - Name: $v
+      Entry: 7
+      Data: 1|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 2|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: PlayerRollGood_1
+    - Name: 
+      Entry: 1
+      Data: PlayerRollGood_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 3
+    - Name: $v
+      Entry: 7
+      Data: 3|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 4|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: PlayerRollBad_1
+    - Name: 
+      Entry: 1
+      Data: PlayerRollBad_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 5
+    - Name: $v
+      Entry: 7
+      Data: 5|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 6|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: LuckyNumber_1
+    - Name: 
+      Entry: 1
+      Data: LuckyNumber_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 6
+    - Name: $v
+      Entry: 7
+      Data: 7|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 8|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: RoundPlayerWin_1
+    - Name: 
+      Entry: 1
+      Data: RoundPlayerWin_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 7
+    - Name: $v
+      Entry: 7
+      Data: 9|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 10|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: RoundPlayerLose_1
+    - Name: 
+      Entry: 1
+      Data: RoundPlayerLose_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 8
+    - Name: $v
+      Entry: 7
+      Data: 11|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 12|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: RoundDraw_1
+    - Name: 
+      Entry: 1
+      Data: RoundDraw_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 9
+    - Name: $v
+      Entry: 7
+      Data: 13|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 14|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: MatchPlayerWin_1
+    - Name: 
+      Entry: 1
+      Data: MatchPlayerWin_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 10
+    - Name: $v
+      Entry: 7
+      Data: 15|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 16|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: MatchPlayerLose_1
+    - Name: 
+      Entry: 1
+      Data: MatchPlayerLose_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 11
+    - Name: $v
+      Entry: 7
+      Data: 17|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 18|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: MatchDraw_1
+    - Name: 
+      Entry: 1
+      Data: MatchDraw_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 12
+    - Name: $v
+      Entry: 7
+      Data: 19|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 20|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 1
+      Data: KickUse_1
+    - Name: 
+      Entry: 1
+      Data: KickUse_2
+    - Name: 
+      Entry: 1
+      Data: KickAbuse
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 22
+    - Name: $v
+      Entry: 7
+      Data: 21|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 22|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: FreeKick
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 13
+    - Name: $v
+      Entry: 7
+      Data: 23|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 24|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 1
+      Data: RerollUse_1
+    - Name: 
+      Entry: 1
+      Data: RerollUse_2
+    - Name: 
+      Entry: 1
+      Data: RerollAbuse
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 20
+    - Name: $v
+      Entry: 7
+      Data: 25|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 26|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: NoMoreRerolls
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 14
+    - Name: $v
+      Entry: 7
+      Data: 27|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 28|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: BlessAbuse
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 15
+    - Name: $v
+      Entry: 7
+      Data: 29|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 30|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: CurseAbuse
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 16
+    - Name: $v
+      Entry: 7
+      Data: 31|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 32|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: SuddenDeath
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 17
+    - Name: $v
+      Entry: 7
+      Data: 33|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 34|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: DangerousDice
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 18
+    - Name: $v
+      Entry: 7
+      Data: 35|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 36|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: HealDice
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 19
+    - Name: $v
+      Entry: 7
+      Data: 37|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 38|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: LuckyDice
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 21
+    - Name: $v
+      Entry: 7
+      Data: 39|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 40|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: CheapSkills
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 23
+    - Name: $v
+      Entry: 7
+      Data: 41|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 42|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: DoubleDamage
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 24
+    - Name: $v
+      Entry: 7
+      Data: 43|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 44|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 1
+      Data: Exit_1
+    - Name: 
+      Entry: 1
+      Data: Exit_2
+    - Name: 
+      Entry: 1
+      Data: Exit_3
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 25
+    - Name: $v
+      Entry: 7
+      Data: 45|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 46|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: LuckyNumber_3
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 26
+    - Name: $v
+      Entry: 7
+      Data: 47|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 48|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: Luck7_1
+    - Name: 
+      Entry: 1
+      Data: Luck7_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 27
+    - Name: $v
+      Entry: 7
+      Data: 49|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 50|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 1
+      Data: Luck0_1
+    - Name: 
+      Entry: 1
+      Data: Luck0_2
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   _monologSfxName: Chant
   _secondsPerSyllable: 0.1
+  _entries:
+  - _monologId: Greeting_tutorial
+    _emotion: 1
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: Greeting_easy
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: Greeting_medium
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: Greeting_hard
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: LuckyNumber_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: LuckyNumber_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: LuckyNumber_3
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: Luck7_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: Luck7_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: Luck0_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: Luck0_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: BlessAbuse
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: CurseAbuse
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: RerollAbuse
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: KickAbuse
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: KickUse_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: KickUse_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: RerollUse_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: RerollUse_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: PlayerRollBad_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: PlayerRollBad_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: EnemyRollBad_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: EnemyRollBad_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: PlayerRollGood_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: PlayerRollGood_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: EnemyRollGood_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: EnemyRollBad_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: RoundPlayerWin_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: RoundPlayerWin_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: RoundPlayerLose_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: RoundPlayerLose_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: RoundDraw_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: RoundDraw_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: MatchPlayerWin_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: MatchPlayerWin_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: MatchPlayerLose_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: MatchPlayerLose_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: MatchDraw_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: MatchDraw_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: SuddenDeath
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: DangerousDice
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: HealDice
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: LuckyDice
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: NoMoreRerolls
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: CheapSkills
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: FreeKick
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: DoubleDamage
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: WinGame
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: Exit_1
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: Exit_2
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 
+  - _monologId: Exit_3
+    _emotion: 0
+    _resetEmotion: 0
+    _textEN: 
+    _textUK: 

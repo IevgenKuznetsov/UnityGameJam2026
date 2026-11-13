@@ -11,5 +11,6 @@ namespace Core.GameStatsManager
         public int EnemyLuck;
         public int LuckyNumber;
         public int RoundNumber;
+        public bool PlayerRolledLucky;
     }
 }

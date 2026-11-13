@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Features.Dices;
 using Features.GameLogic;
+using Features.Modifiers;
 using UnityEngine;
 using UnityEngine.UI;
 using VContainer;
@@ -24,6 +26,8 @@ namespace Features.GameUI
         private UniTaskCompletionSource<PlayerDiceAction> _rollActionSource;
         private UniTaskCompletionSource<PlayerSkillChoice> _skillChoiceSource;
         private CancellationTokenSource _liveTrackCts;
+
+        private readonly List<ModifierIconDisplay> _modifierIcons = new();
 
         private bool _playerDiceVisible;
         private bool _enemyDiceVisible;
@@ -96,9 +100,45 @@ namespace Features.GameUI
 
             _rollActionSource?.TrySetCanceled();
             _skillChoiceSource?.TrySetCanceled();
+            ClearModifierIcons();
             _view = null;
             _enemyDiceFaceArt = null;
             _playerDiceFaceArt = null;
+        }
+
+        public void AddModifierIcon(ModifierConfig config)
+        {
+            if (_view == null || _view.ModifierPanel == null || _view.ModifierIconPrefab == null)
+                return;
+
+            var icon = Object.Instantiate(_view.ModifierIconPrefab, _view.ModifierPanel);
+            icon.Configure(config);
+            icon.PlayAppearAnimation();
+            _modifierIcons.Add(icon);
+        }
+
+        public void RemoveModifierIcon(ModifierConfig config)
+        {
+            for (int i = _modifierIcons.Count - 1; i >= 0; i--)
+            {
+                if (_modifierIcons[i].ModifierId == config.Id)
+                {
+                    var icon = _modifierIcons[i];
+                    _modifierIcons.RemoveAt(i);
+                    icon.PlayRemoveAnimation(() => Object.Destroy(icon.gameObject));
+                    return;
+                }
+            }
+        }
+
+        public void ClearModifierIcons()
+        {
+            foreach (var icon in _modifierIcons)
+            {
+                if (icon != null)
+                    Object.Destroy(icon.gameObject);
+            }
+            _modifierIcons.Clear();
         }
 
         public async UniTask<PlayerDiceAction> WaitForPlayerRollAction(int playerLuck)

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6831355f808e41b682302e5d4d4a4aa9, type: 3}
-  m_Name: SpecialDices
+  m_Name: DangerousDices
   m_EditorClassIdentifier: Assembly-CSharp::Features.Dices.DiceConfig
   _diceName: Default
   _faceConfigs:
@@ -23,13 +23,13 @@ MonoBehaviour:
   - _diceFaceType: 3
     _faceWeight: 1
     _luckChangeOfWeight: -0.10000002
-  - _diceFaceType: 8
+  - _diceFaceType: 4
     _faceWeight: 3
     _luckChangeOfWeight: -0.000000014901161
   - _diceFaceType: 5
     _faceWeight: 5
     _luckChangeOfWeight: 0.09999999
-  - _diceFaceType: 9
+  - _diceFaceType: 6
     _faceWeight: 3
     _luckChangeOfWeight: 0.19999999
   _weightRange: {x: 0.5, y: 2}

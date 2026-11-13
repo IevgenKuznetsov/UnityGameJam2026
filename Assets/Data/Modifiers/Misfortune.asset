@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d12cc58ac6435f44db5d3419dda35baf, type: 3}
+  m_Name: Misfortune
+  m_EditorClassIdentifier: Assembly-CSharp::Features.Modifiers.ModifierConfig
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: _prerequisites
+      Entry: 7
+      Data: 0|System.Collections.Generic.List`1[[Features.Modifiers.ModifierPrerequisite, Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 1|Features.Modifiers.ModifierPrerequisite, Assembly-CSharp
+    - Name: _field
+      Entry: 3
+      Data: 16
+    - Name: _comparison
+      Entry: 3
+      Data: 0
+    - Name: _threshold
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: _effects
+      Entry: 7
+      Data: 2|System.Collections.Generic.List`1[[Features.Modifiers.ModifierEffect, Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 3|Features.Modifiers.RoundBonusEffect, Assembly-CSharp
+    - Name: _trigger
+      Entry: 3
+      Data: 0
+    - Name: _stat
+      Entry: 3
+      Data: 3
+    - Name: _delta
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 4|Features.Modifiers.RoundBonusEffect, Assembly-CSharp
+    - Name: _trigger
+      Entry: 3
+      Data: 0
+    - Name: _stat
+      Entry: 3
+      Data: 2
+    - Name: _delta
+      Entry: 3
+      Data: -1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  _id: Misfortune
+  _displayName: Misfortune
+  _description: Win 1 Luck or lose 1 Damage.
+  _icon: {fileID: -8274885066222169413, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
+  _category: 2
+  _duration: 1
+  _monologId: Luck0_1

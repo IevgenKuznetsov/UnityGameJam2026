@@ -25,3 +25,7 @@ MonoBehaviour:
     _sprite: {fileID: 6728078740956168734, guid: 357848c62415e514aa121d97012378eb, type: 3}
   - _emotion: 6
     _sprite: {fileID: 3007444510408479581, guid: 357848c62415e514aa121d97012378eb, type: 3}
+  - _emotion: 7
+    _sprite: {fileID: 8882280879277773011, guid: 357848c62415e514aa121d97012378eb, type: 3}
+  - _emotion: 8
+    _sprite: {fileID: -651618223169677125, guid: 357848c62415e514aa121d97012378eb, type: 3}

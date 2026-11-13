@@ -9,5 +9,7 @@ namespace Features.EnemyFace
         Surprised,
         Smug,
         Scared,
+        Concentrated,
+        Grin
     }
 }

@@ -53,6 +53,10 @@ namespace Features.GameStateMachine.Scripts
 
             var outcome = BuildOutcome(playerSum, enemySum, luckyNum, playerDist, enemyDist);
 
+            if (playerSum == luckyNum)
+                _gameStatsManager.Data.CurrentMatch.PlayerLuckyRolls++;
+
+            _matchController.ApplyRoundBonuses(outcome);
             _gameUIController.ShowRoundOutcome(outcome.Type);
             _matchController.ApplyRoundOutcome(outcome);
             OnRoundFinished?.Invoke(outcome);
@@ -71,6 +75,7 @@ namespace Features.GameStateMachine.Scripts
                 _matchController.EnemyLuck,
                 luckyNum,
                 _gameStatsManager.Data.CurrentMatch.RoundsPlayed);
+            _gameStatsManager.Data.CurrentRound.PlayerRolledLucky = playerSum == luckyNum;
 
             await UniTask.Delay(MatchConstants.RoundOutcomeDelayMs);
 
