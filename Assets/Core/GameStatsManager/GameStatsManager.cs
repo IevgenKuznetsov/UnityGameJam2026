@@ -67,7 +67,8 @@ namespace Core.GameStatsManager
         public void ResetForNewGame()
         {
             var preservedSettings = _data.Settings;
-            _data = new GameStatsData { Settings = preservedSettings };
+            var preservedLifetime = _data.LifetimeStats;
+            _data = new GameStatsData { Settings = preservedSettings, LifetimeStats = preservedLifetime };
         }
 
         public void RecordMatchResult(bool playerWon)
