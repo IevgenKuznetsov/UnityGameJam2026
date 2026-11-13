@@ -26,7 +26,7 @@ MonoBehaviour:
       Data: 0|System.Collections.Generic.List`1[[Features.Modifiers.ModifierPrerequisite, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
-      Data: 2
+      Data: 1
     - Name: 
       Entry: 7
       Data: 1|Features.Modifiers.ModifierPrerequisite, Assembly-CSharp
@@ -38,22 +38,7 @@ MonoBehaviour:
       Data: 0
     - Name: _threshold
       Entry: 3
-      Data: 5
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 2|Features.Modifiers.ModifierPrerequisite, Assembly-CSharp
-    - Name: _field
-      Entry: 3
-      Data: 7
-    - Name: _comparison
-      Entry: 3
-      Data: 0
-    - Name: _threshold
-      Entry: 3
-      Data: 1
+      Data: 3
     - Name: 
       Entry: 8
       Data: 
@@ -65,13 +50,13 @@ MonoBehaviour:
       Data: 
     - Name: _effects
       Entry: 7
-      Data: 3|System.Collections.Generic.List`1[[Features.Modifiers.ModifierEffect, Assembly-CSharp]], mscorlib
+      Data: 2|System.Collections.Generic.List`1[[Features.Modifiers.ModifierEffect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 2
     - Name: 
       Entry: 7
-      Data: 4|Features.Modifiers.StatModifierEffect, Assembly-CSharp
+      Data: 3|Features.Modifiers.StatModifierEffect, Assembly-CSharp
     - Name: _target
       Entry: 3
       Data: 6
@@ -83,7 +68,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 5|Features.Modifiers.StatModifierEffect, Assembly-CSharp
+      Data: 4|Features.Modifiers.StatModifierEffect, Assembly-CSharp
     - Name: _target
       Entry: 3
       Data: 7

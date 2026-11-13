@@ -139,7 +139,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 0
   prewarm: 0
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
@@ -2515,7 +2515,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 12
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 998e67e35eedce14e985d91ef1bd2f2d, type: 2}
   m_sharedMaterial: {fileID: 1670756165020543184, guid: 998e67e35eedce14e985d91ef1bd2f2d, type: 2}

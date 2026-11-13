@@ -93,9 +93,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  _maxHealth: 6
+  _maxHealth: 5
   _maxLuck: 7
-  _defaultHealth: 6
+  _defaultHealth: 5
   _defaultLuck: 4
   _diceConfig: {fileID: 11400000, guid: 4c566f375a6bea941b7e87c28303187a, type: 2}
   _dangerousDiceConfig: {fileID: 11400000, guid: f86f168568ffac844baf9a2a51c108b1, type: 2}
@@ -125,4 +125,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cbf2bb2b5b935364eb2291a2c7a413b8, type: 2}
   - {fileID: 11400000, guid: 2b195dc7ba2b2094f9cf5666b945581e, type: 2}
   - {fileID: 11400000, guid: 8efb02ef7ed977046beaa8b47b59e0f9, type: 2}
-  - {fileID: 11400000, guid: 9e73d51958a69854baca7195ed181982, type: 2}
+  - {fileID: 11400000, guid: 5e61fa719e8fc8847a5ae65632bc8ecd, type: 2}
+  - {fileID: 11400000, guid: 1373aa0dddd9cae4da7328648b20e8d4, type: 2}
+  - {fileID: 11400000, guid: cb979ec35372ec2488766a54b1fa55b1, type: 2}

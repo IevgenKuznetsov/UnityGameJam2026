@@ -15,23 +15,23 @@ MonoBehaviour:
   _diceName: Default
   _faceConfigs:
   - _diceFaceType: 1
-    _faceWeight: 1
-    _luckChangeOfWeight: -0.3
+    _faceWeight: 3
+    _luckChangeOfWeight: 1.5
   - _diceFaceType: 2
-    _faceWeight: 1
-    _luckChangeOfWeight: -0.20000002
+    _faceWeight: 3
+    _luckChangeOfWeight: 1
   - _diceFaceType: 3
-    _faceWeight: 1
-    _luckChangeOfWeight: -0.10000002
+    _faceWeight: 3
+    _luckChangeOfWeight: 0.5
   - _diceFaceType: 8
     _faceWeight: 3
-    _luckChangeOfWeight: -0.000000014901161
+    _luckChangeOfWeight: -0.5
   - _diceFaceType: 5
-    _faceWeight: 5
-    _luckChangeOfWeight: 0.09999999
+    _faceWeight: 3
+    _luckChangeOfWeight: -1
   - _diceFaceType: 6
     _faceWeight: 3
-    _luckChangeOfWeight: 0.19999999
+    _luckChangeOfWeight: -1.5
   _weightRange: {x: 0.5, y: 2}
   _startWeight: -0.3
   _stepWeightChange: 0.1

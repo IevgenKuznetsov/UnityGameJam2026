@@ -138,12 +138,13 @@ namespace Features.GameStateMachine.Scripts
             // Reset hand and aura after throw
             await _matchController.SetEnemyGesture(GestureType.Idle);
             await _matchController.ResetEnemyAura();
-            
-            await EvaluateModifiers();
 
-            // Comment on enemy roll result — don't reveal lucky number match before player rolls
+            // Set lucky flags before modifier evaluation — clear player flag so it doesn't carry over
             var enemySum = _matchController.GetEnemyRollSum();
             _gameStatsManager.Data.CurrentRound.EnemyRolledLucky = enemySum == luckyNumber;
+            _gameStatsManager.Data.CurrentRound.PlayerRolledLucky = false;
+
+            await EvaluateModifiers();
             var enemyDist = System.Math.Abs(enemySum - luckyNumber);
             if (enemyDist < 3)
                 await _monologService.ShowMonolog(MonologuePlace.EnemyRollGood, _settingsHolder.Current, chance: 40);

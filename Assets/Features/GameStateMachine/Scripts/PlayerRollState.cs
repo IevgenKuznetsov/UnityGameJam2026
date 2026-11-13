@@ -139,6 +139,7 @@ namespace Features.GameStateMachine.Scripts
             var playerSum = _matchController.GetPlayerRollSum();
             var luckyNum = _matchController.LuckyNumber;
             _gameStatsManager.Data.CurrentRound.PlayerRolledLucky = playerSum == luckyNum;
+            _gameStatsManager.Data.CurrentRound.EnemyRolledLucky = false;
 
             await EvaluateModifiers();
 
