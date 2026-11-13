@@ -14,20 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Features.Dices.DiceFaceArtHolder
   _faces:
   - _faceType: 1
-    _sprite: {fileID: -6936600649672069449, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    _sprite: {fileID: -1159407692994506868, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - _faceType: 2
-    _sprite: {fileID: 1381619649, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    _sprite: {fileID: 1297700936, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - _faceType: 3
-    _sprite: {fileID: 981377885, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    _sprite: {fileID: -67845590, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - _faceType: 4
-    _sprite: {fileID: 1887648874, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    _sprite: {fileID: 2123097533, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - _faceType: 5
-    _sprite: {fileID: -494471604, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    _sprite: {fileID: -121367010, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - _faceType: 6
-    _sprite: {fileID: 1188245251, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    _sprite: {fileID: -238414657, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - _faceType: 7
-    _sprite: {fileID: 567498132, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    _sprite: {fileID: -348537416, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - _faceType: 8
-    _sprite: {fileID: -198259594, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    _sprite: {fileID: 417511751, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
   - _faceType: 9
-    _sprite: {fileID: 425868303, guid: 36fb3e5fc88d14c4a91abcb23f258554, type: 3}
+    _sprite: {fileID: 1723259932, guid: e209be029b24a7643ad8c2e7cacfe796, type: 3}
