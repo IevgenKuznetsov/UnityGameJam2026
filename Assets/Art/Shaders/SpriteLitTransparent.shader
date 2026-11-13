@@ -66,15 +66,16 @@ Shader "Custom/SpriteLitTransparent"
             Tags { "LightMode" = "UniversalForward" }
 
             HLSLPROGRAM
+            #pragma target 3.0
             #pragma vertex   vert
             #pragma fragment frag
+            #pragma multi_compile_instancing
 
-            // URP lighting variants
-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            // URP lighting variants — kept minimal for WebGL compatibility
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
-            #pragma multi_compile _ _ADDITIONAL_LIGHT_SHADOWS
-            #pragma multi_compile _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
-            #pragma multi_compile _ _FORWARD_PLUS
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile_fog
 
             // Material feature keywords
@@ -296,8 +297,10 @@ Shader "Custom/SpriteLitTransparent"
             Cull      Off
 
             HLSLPROGRAM
+            #pragma target 3.0
             #pragma vertex   shadowVert
             #pragma fragment shadowFrag
+            #pragma multi_compile_instancing
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -398,8 +401,10 @@ Shader "Custom/SpriteLitTransparent"
             Cull      Off
 
             HLSLPROGRAM
+            #pragma target 3.0
             #pragma vertex   depthVert
             #pragma fragment depthFrag
+            #pragma multi_compile_instancing
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
@@ -460,5 +465,5 @@ Shader "Custom/SpriteLitTransparent"
     }
 
     CustomEditor "SpriteLitTransparentGUI"
-    FallBack "Universal Render Pipeline/Lit"
+    FallBack "Sprites/Default"
 }

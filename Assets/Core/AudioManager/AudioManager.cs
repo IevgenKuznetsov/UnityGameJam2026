@@ -13,7 +13,7 @@ namespace Core.AudioManager
         [SerializeField] private AudioClipsHolder _audioClipsHolder;
         [SerializeField] private AudioMixer _audioMixer;
 
-        private const string MasterVolumeParam = "MasterVolume";
+        private const string MasterVolumeParam = "Master";
 
         // Music
         private MusicPlayer _musicPlayer;

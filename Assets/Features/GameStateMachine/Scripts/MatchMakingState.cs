@@ -59,7 +59,7 @@ namespace Features.GameStateMachine.Scripts
             _matchController.SetMatchSettings(_matchSettings);
             _matchController.StartNewMatch();
 
-            _gameStatsManager.ResetMatchStats();
+            _gameStatsManager.ResetForNewGame();
             _gameStatsManager.Data.CurrentMatch.MatchConfigName = _matchSettings.name;
             _gameStatsManager.SnapshotVolumes(_audioManager);
             await _gameStatsManager.Save();

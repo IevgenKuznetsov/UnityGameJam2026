@@ -60,6 +60,9 @@ namespace Features.MonologSystem
 
             var ids = matchSettings.GetMonologIds(place);
             if (ids == null || ids.Count == 0)
+                ids = _monologConfig.GetMonologIds(place);
+
+            if (ids == null || ids.Count == 0)
             {
                 Debug.LogWarning($"[MonologService] No monolog IDs configured for {place}.");
                 return;

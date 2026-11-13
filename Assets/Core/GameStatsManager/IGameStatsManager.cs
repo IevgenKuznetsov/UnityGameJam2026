@@ -11,6 +11,7 @@ namespace Core.GameStatsManager
         void SnapshotVolumes(AudioManager.AudioManager audioManager);
         void ApplyVolumes(AudioManager.AudioManager audioManager);
         void ResetMatchStats();
+        void ResetForNewGame();
         void RecordMatchResult(bool playerWon);
     }
 }

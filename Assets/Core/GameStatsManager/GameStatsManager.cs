@@ -19,25 +19,27 @@ namespace Core.GameStatsManager
         public GameStatsData Data => _data;
         public string FilePath => Path.Combine(Application.persistentDataPath, FileName);
 
-        public async UniTask Load()
+        public UniTask Load()
         {
             var path = FilePath;
             if (!File.Exists(path))
             {
                 _data = new GameStatsData();
                 Debug.Log($"[GameStatsManager] No save file found, using defaults. Path: {path}");
-                return;
+                return UniTask.CompletedTask;
             }
 
-            var json = await File.ReadAllTextAsync(path);
+            var json = File.ReadAllText(path);
             _data = JsonConvert.DeserializeObject<GameStatsData>(json, JsonSettings) ?? new GameStatsData();
             Debug.Log($"[GameStatsManager] Loaded stats from {path}");
+            return UniTask.CompletedTask;
         }
 
-        public async UniTask Save()
+        public UniTask Save()
         {
             var json = JsonConvert.SerializeObject(_data, JsonSettings);
-            await File.WriteAllTextAsync(FilePath, json);
+            File.WriteAllText(FilePath, json);
+            return UniTask.CompletedTask;
         }
 
         public void SnapshotVolumes(AudioManager.AudioManager audioManager)
@@ -60,6 +62,12 @@ namespace Core.GameStatsManager
         {
             _data.CurrentMatch = new MatchStatsData();
             _data.CurrentRound = new RoundSnapshotData();
+        }
+
+        public void ResetForNewGame()
+        {
+            var preservedSettings = _data.Settings;
+            _data = new GameStatsData { Settings = preservedSettings };
         }
 
         public void RecordMatchResult(bool playerWon)

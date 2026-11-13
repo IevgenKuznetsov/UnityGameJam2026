@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using Features.EnemyFace;
 using Sirenix.OdinInspector;
+using Sirenix.Serialization;
 using UnityEngine;
 
 namespace Features.MonologSystem
 {
     [CreateAssetMenu(menuName = "Data/MonologConfig", fileName = "MonologConfig")]
-    public class MonologConfig : ScriptableObject
+    public class MonologConfig : SerializedScriptableObject
     {
         private const string OdsPath = "Assets/Data/Dialogs/Dialogues.ods";
         private const string SheetName = "Monolog";
@@ -16,6 +17,10 @@ namespace Features.MonologSystem
         [SerializeField] private List<MonologEntry> _entries;
         [SerializeField] private string _monologSfxName;
         [SerializeField] private float _secondsPerSyllable = 0.1f;
+
+        [Title("Default Monologue Mapping")]
+        [OdinSerialize]
+        private Dictionary<MonologuePlace, MonologIdList> _defaultMonologueMap = new();
 
         public string MonologSfxName => _monologSfxName;
         public float SecondsPerSyllable => _secondsPerSyllable;
@@ -33,6 +38,14 @@ namespace Features.MonologSystem
             }
 #endif
             return Enumerable.Empty<string>();
+        }
+
+        public List<string> GetMonologIds(MonologuePlace place)
+        {
+            if (_defaultMonologueMap.TryGetValue(place, out var list))
+                return list.Ids;
+
+            return null;
         }
 
         public MonologEntry GetEntry(string monologId)
