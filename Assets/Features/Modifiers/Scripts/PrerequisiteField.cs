@@ -24,6 +24,7 @@ namespace Features.Modifiers
         PlayerLuck,
         EnemyLuck,
         RoundNumber,
-        PlayerRolledLucky
+        PlayerRolledLucky,
+        EnemyRolledLucky
     }
 }

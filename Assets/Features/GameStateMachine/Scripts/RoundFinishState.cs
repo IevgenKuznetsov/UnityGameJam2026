@@ -16,7 +16,6 @@ namespace Features.GameStateMachine.Scripts
         private readonly IStateMachine _stateMachine;
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
-        private readonly AudioManager _audioManager;
         private readonly MonologService _monologService;
         private readonly MatchSettingsHolder _settingsHolder;
         private readonly IGameStatsManager _gameStatsManager;
@@ -36,7 +35,6 @@ namespace Features.GameStateMachine.Scripts
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
-            _audioManager = audioManager;
             _monologService = monologService;
             _settingsHolder = settingsHolder;
             _gameStatsManager = gameStatsManager;
@@ -76,6 +74,7 @@ namespace Features.GameStateMachine.Scripts
                 luckyNum,
                 _gameStatsManager.Data.CurrentMatch.RoundsPlayed);
             _gameStatsManager.Data.CurrentRound.PlayerRolledLucky = playerSum == luckyNum;
+            _gameStatsManager.Data.CurrentRound.EnemyRolledLucky = enemySum == luckyNum;
 
             await UniTask.Delay(MatchConstants.RoundOutcomeDelayMs);
 
@@ -84,8 +83,12 @@ namespace Features.GameStateMachine.Scripts
                 var roundPlace = outcome.Type == OutcomeType.PlayerWin
                     ? PlayerWinRound
                     : PlayerLoseRound;
-                await _monologService.ShowMonolog(roundPlace, _settingsHolder.Current);
+                await _monologService.ShowMonolog(roundPlace, _settingsHolder.Current, chance: 40);
             }
+
+            // Luck boundary checks — reset to 4 and show monolog (round outcome may change luck)
+            await LuckBoundaryHelper.CheckBothPlayers(
+                _matchController, _gameUIController, _monologService, _settingsHolder.Current);
 
             if (_matchController.IsMatchOver)
             {

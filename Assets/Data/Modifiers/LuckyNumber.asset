@@ -88,7 +88,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   _id: LuckyNumber
-  _displayName: LuckyNumber
+  _displayName: Lucky Number
   _description: You feel protected and more lucky
   _icon: {fileID: 2828449112556969877, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 2

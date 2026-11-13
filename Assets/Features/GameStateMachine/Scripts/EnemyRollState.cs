@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Core.GameStatsManager;
 using Core.StateMachine;
 using Cysharp.Threading.Tasks;
@@ -13,6 +14,10 @@ namespace Features.GameStateMachine.Scripts
 {
     public class EnemyRollState : IState
     {
+        private const int EnemySkillLuckThreshold = 3;
+        private const int CurseLuckyNumber = 5;
+        private const int BlessLuckyNumberThreshold = 8;
+
         private readonly IStateMachine _stateMachine;
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
@@ -20,6 +25,8 @@ namespace Features.GameStateMachine.Scripts
         private readonly ModifierService _modifierService;
         private readonly MonologService _monologService;
         private readonly MatchSettingsHolder _settingsHolder;
+        
+        private List<ModifierConfig> _expired;
 
         [Inject]
         public EnemyRollState(
@@ -58,7 +65,7 @@ namespace Features.GameStateMachine.Scripts
                 _gameStatsManager.Data.CurrentMatch.RoundsPlayed);
             await _gameStatsManager.Save();
 
-            await TickAndEvaluateModifiers();
+            TickModifiers();
 
             _gameUIController.HideAllDiceResults();
 
@@ -87,6 +94,32 @@ namespace Features.GameStateMachine.Scripts
             await _matchController.SetEnemyGesture(GestureType.OpenHand);
             await _matchController.MoveEnemyDiceToHand();
 
+            // Enemy pre-roll skill decision
+            var preRollSkill = DecideEnemyPreRollSkill(luckyNumber);
+            if (preRollSkill != DiceSkill.None && _matchController.CanAffordSkill(false, preRollSkill))
+            {
+                _matchController.SpendSkillCost(false, preRollSkill);
+                await _matchController.PlayEnemySkillGesture(preRollSkill);
+
+                if (preRollSkill == DiceSkill.Bless)
+                    _matchController.ApplyBless(false);
+                else
+                    _matchController.ApplyCurse(false);
+
+                await UniTask.Delay(MatchConstants.EnemySkillDelayMs);
+                await _matchController.ResetEnemyAura();
+
+                // Check luck boundaries immediately after spending luck
+                await LuckBoundaryHelper.CheckAndResetLuck(
+                    _matchController, _gameUIController, _monologService, _settingsHolder.Current, false);
+
+                _gameUIController.UpdateStats(
+                    _matchController.PlayerHealth,
+                    _matchController.PlayerLuck,
+                    _matchController.EnemyHealth,
+                    _matchController.EnemyLuck);
+            }
+
             // Fist — shake dice (plays shuffle sound)
             await _matchController.SetEnemyGesture(GestureType.Fist);
             await UniTask.Delay(MatchConstants.EnemyConsiderDelayMs);
@@ -100,17 +133,46 @@ namespace Features.GameStateMachine.Scripts
             // Reset hand and aura after throw
             await _matchController.SetEnemyGesture(GestureType.Idle);
             await _matchController.ResetEnemyAura();
+            
+            await EvaluateModifiers();
+
+            // Comment on enemy roll result — don't reveal lucky number match before player rolls
+            var enemySum = _matchController.GetEnemyRollSum();
+            _gameStatsManager.Data.CurrentRound.EnemyRolledLucky = enemySum == luckyNumber;
+            var enemyDist = System.Math.Abs(enemySum - luckyNumber);
+            if (enemyDist < 3)
+                await _monologService.ShowMonolog(MonologuePlace.EnemyRollGood, _settingsHolder.Current, chance: 40);
+            else if (enemyDist > 6)
+                await _monologService.ShowMonolog(MonologuePlace.EnemyRollBad, _settingsHolder.Current, chance: 40);
 
             await _stateMachine.Enter<PlayerRollState>();
         }
 
-        private async UniTask TickAndEvaluateModifiers()
+        private DiceSkill DecideEnemyPreRollSkill(int luckyNumber)
+        {
+            int enemyLuck = _matchController.EnemyLuck;
+            if (enemyLuck <= EnemySkillLuckThreshold)
+                return DiceSkill.None;
+
+            if (luckyNumber == CurseLuckyNumber)
+                return DiceSkill.Curse;
+
+            if (luckyNumber > BlessLuckyNumberThreshold)
+                return DiceSkill.Bless;
+
+            return DiceSkill.None;
+        }
+
+        private void TickModifiers()
         {
             // Tick temporal modifiers — remove expired ones
-            var expired = _modifierService.TickRound();
-            foreach (var mod in expired)
+            _expired = _modifierService.TickRound();
+            foreach (var mod in _expired)
                 _gameUIController.RemoveModifierIcon(mod);
+        }
 
+        private async UniTask EvaluateModifiers()
+        {
             // Evaluate dynamic modifiers
             var stats = _gameStatsManager.Data;
             var newDynamic = _modifierService.EvaluateDynamic(
@@ -130,7 +192,7 @@ namespace Features.GameStateMachine.Scripts
             }
 
             // Re-apply stat deltas if anything changed
-            if (expired.Count > 0 || newDynamic.Count > 0)
+            if (_expired.Count > 0 || newDynamic.Count > 0)
             {
                 _matchController.ApplyModifierStatDeltas();
                 _gameUIController.UpdateStats(

@@ -47,6 +47,7 @@ namespace Features.Modifiers
                 PrerequisiteField.EnemyLuck => round?.EnemyLuck ?? 0,
                 PrerequisiteField.RoundNumber => round?.RoundNumber ?? 0,
                 PrerequisiteField.PlayerRolledLucky => (round?.PlayerRolledLucky ?? false) ? 1 : 0,
+                PrerequisiteField.EnemyRolledLucky => (round?.EnemyRolledLucky ?? false) ? 1 : 0,
 
                 _ => 0
             };

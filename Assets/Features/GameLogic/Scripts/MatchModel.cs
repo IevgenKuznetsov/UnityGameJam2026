@@ -129,6 +129,22 @@ namespace Features.GameLogic
             }
         }
 
+        public void SetLuck(bool player, int value)
+        {
+            value = Math.Clamp(value, 0, _matchSettings.MaxLuck);
+
+            if (player)
+            {
+                _playerLuck = value;
+                OnPlayerLuckChanged?.Invoke(_playerLuck);
+            }
+            else
+            {
+                _enemyLuck = value;
+                OnEnemyLuckChanged?.Invoke(_enemyLuck);
+            }
+        }
+
         public void RestoreState(int playerHealth, int playerLuck, int enemyHealth, int enemyLuck, int luckyNumber)
         {
             _playerHealth = Math.Clamp(playerHealth, 0, _matchSettings.MaxHealth);
@@ -157,7 +173,7 @@ namespace Features.GameLogic
             return sum;
         }
 
-        private static int GetFaceValue(DiceFaceType face)
+        public static int GetFaceValue(DiceFaceType face)
         {
             return face switch
             {

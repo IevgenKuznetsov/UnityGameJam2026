@@ -30,5 +30,8 @@ namespace Features.MonologSystem
         LuckyNumber,
         Luck,
         Unluck,
+        BlessAbuse,
+        CurseAbuse,
+        KickAbuse,
     }
 }

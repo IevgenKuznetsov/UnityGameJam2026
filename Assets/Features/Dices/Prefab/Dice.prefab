@@ -63,7 +63,10 @@ MonoBehaviour:
   - {fileID: 6479282627599128118}
   _rigidbody: {fileID: 1710910413035891450}
   _art: {fileID: 0}
-  _defaultConfig: {fileID: 0}
+  _diceRenderer: {fileID: 0}
+  _auraSettings: {fileID: 0}
+  _rollSoundName: Dice_Roll
+  _auraTransitionDuration: 0.4
 --- !u!33 &2660563898320105665
 MeshFilter:
   m_ObjectHideFlags: 0

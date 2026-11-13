@@ -30,6 +30,7 @@ namespace Features.GameLogic
         public bool SkillsFreeThisTurn => _matchModel.SkillsFreeThisTurn;
         public bool IsMatchOver => _matchModel.IsMatchOver;
         public bool PlayerWon => _matchModel.PlayerWon;
+        public int MaxLuck => _matchSettings.MaxLuck;
 
         public event Action<int> OnPlayerHealthChanged;
         public event Action<int> OnEnemyHealthChanged;
@@ -268,6 +269,11 @@ namespace Features.GameLogic
                 _matchModel.ChangeLuck(isPlayer, -cost);
         }
 
+        public void SetLuck(bool isPlayer, int value)
+        {
+            _matchModel.SetLuck(isPlayer, value);
+        }
+
         public void ApplyBless(bool isPlayer)
         {
             var dice = isPlayer ? _refs.PlayerDice : _refs.EnemyDice;
@@ -416,28 +422,33 @@ namespace Features.GameLogic
             switch (skill)
             {
                 case DiceSkill.Bless:
+                    _audioManager.PlaySound("Bless");
                     await UniTask.WhenAll(
                         gestures.SetAura(AuraPreset.Bless),
                         SetEnemyDiceAura(AuraPreset.Bless));
                     break;
                 case DiceSkill.Curse:
+                    _audioManager.PlaySound("Curse");
                     await UniTask.WhenAll(
                         gestures.SetAura(AuraPreset.Curse),
                         SetPlayerDiceAura(AuraPreset.Curse));
                     break;
                 case DiceSkill.RerollLeft:
+                    _audioManager.PlaySound("Reroll");
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.FingerUp),
                         gestures.SetAura(AuraPreset.Reroll),
                         _refs.EnemyDice[0].SetAura(AuraPreset.Reroll));
                     break;
                 case DiceSkill.RerollRight:
+                    _audioManager.PlaySound("Reroll");
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.FingerUp),
                         gestures.SetAura(AuraPreset.Reroll),
                         _refs.EnemyDice[1].SetAura(AuraPreset.Reroll));
                     break;
                 case DiceSkill.KickTable:
+                    _audioManager.PlaySound("Kick");
                     await UniTask.WhenAll(
                         gestures.SetAura(AuraPreset.Kick),
                         SetAllDiceAura(AuraPreset.Kick));
@@ -488,30 +499,35 @@ namespace Features.GameLogic
             switch (skill)
             {
                 case DiceSkill.Bless:
+                    _audioManager.PlaySound("Bless");
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.Fist),
                         gestures.SetAura(AuraPreset.Bless),
                         SetPlayerDiceAura(AuraPreset.Bless));
                     break;
                 case DiceSkill.Curse:
+                    _audioManager.PlaySound("Curse");
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.Fist),
                         gestures.SetAura(AuraPreset.Curse),
                         SetEnemyDiceAura(AuraPreset.Curse));
                     break;
                 case DiceSkill.RerollLeft:
+                    _audioManager.PlaySound("Reroll");
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.Wave),
                         gestures.SetAura(AuraPreset.Reroll),
                         _refs.PlayerDice[0].SetAura(AuraPreset.Reroll));
                     break;
                 case DiceSkill.RerollRight:
+                    _audioManager.PlaySound("Reroll");
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.Wave),
                         gestures.SetAura(AuraPreset.Reroll),
                         _refs.PlayerDice[1].SetAura(AuraPreset.Reroll));
                     break;
                 case DiceSkill.KickTable:
+                    _audioManager.PlaySound("Kick");
                     await UniTask.WhenAll(
                         gestures.SetGesture(GestureType.Fist),
                         gestures.SetAura(AuraPreset.Kick),

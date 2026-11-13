@@ -35,6 +35,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 39f79d5a21c32f44393ab7b448713566
+    m_Address: Healing Spell Impact 14
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 682362d392f83fb4e8c1f31736496605
     m_Address: Action 3
     m_ReadOnly: 0
@@ -70,8 +75,23 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 95bd1f8d78166504982784c8462242f2
+    m_Address: Healing Spell Impact 3
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a648cb4e772725349ae65f8a10699f29
+    m_Address: Healing Spell Impact 6
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a7ac2298aa768eb47b8cb636ebaabcb4
     m_Address: Seraphim_HolyChant
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a9cc055bf60684f4a8e97e84d59b8a8e
+    m_Address: Healing Spell Impact 5
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

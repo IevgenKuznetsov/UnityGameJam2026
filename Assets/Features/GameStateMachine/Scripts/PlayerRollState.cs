@@ -1,31 +1,50 @@
+using Core.AudioManager;
 using Core.GameStatsManager;
 using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
 using Features.GameUI;
 using Features.Gestures;
+using Features.Modifiers;
+using Features.MonologSystem;
 using VContainer;
 
 namespace Features.GameStateMachine.Scripts
 {
     public class PlayerRollState : IState
     {
+        private const int SkillAbuseThreshold = 5;
+        private const int SkillAbuseChance = 50;
+        private const int RollMonologChance = 40;
+
         private readonly IStateMachine _stateMachine;
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
         private readonly IGameStatsManager _gameStatsManager;
+        private readonly MonologService _monologService;
+        private readonly MatchSettingsHolder _settingsHolder;
+        private readonly ModifierService _modifierService;
+        private readonly AudioManager _audioManager;
 
         [Inject]
         public PlayerRollState(
             IStateMachine stateMachine,
             MatchController matchController,
             GameUIController gameUIController,
-            IGameStatsManager gameStatsManager)
+            IGameStatsManager gameStatsManager,
+            MonologService monologService,
+            MatchSettingsHolder settingsHolder,
+            ModifierService modifierService,
+            AudioManager audioManager)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
             _gameStatsManager = gameStatsManager;
+            _monologService = monologService;
+            _settingsHolder = settingsHolder;
+            _modifierService = modifierService;
+            _audioManager = audioManager;
         }
 
         public async UniTask EnterState()
@@ -55,11 +74,24 @@ namespace Features.GameStateMachine.Scripts
                 // Record and apply the modifier
                 _gameStatsManager.RecordSkillUsed(skill);
                 if (skill == DiceSkill.Bless)
+                {
+                    _audioManager.PlaySound("Bless");
                     _matchController.ApplyBless(true);
+                }
                 else
+                {
+                    _audioManager.PlaySound("Curse");
                     _matchController.ApplyCurse(true);
+                }
 
                 await UniTask.Delay(MatchConstants.PlayerSkillDelayMs);
+
+                // Skill abuse monolog
+                await TryShowSkillAbuseMonolog(skill);
+
+                // Check luck boundaries immediately after spending luck
+                await LuckBoundaryHelper.CheckAndResetLuck(
+                    _matchController, _gameUIController, _monologService, _settingsHolder.Current, true);
 
                 // Reset hand aura but keep fist — dice aura persists until round end
                 await _matchController.ResetPlayerAura();
@@ -98,12 +130,69 @@ namespace Features.GameStateMachine.Scripts
             await _matchController.SetPlayerGesture(GestureType.Idle);
             await _matchController.ResetPlayerAura();
 
+            // Check if player rolled the lucky number — set flag before evaluating modifiers
+            var playerSum = _matchController.GetPlayerRollSum();
+            var luckyNum = _matchController.LuckyNumber;
+            _gameStatsManager.Data.CurrentRound.PlayerRolledLucky = playerSum == luckyNum;
+
+            await EvaluateModifiers();
+
+            // Comment on player roll result
+            if (playerSum == luckyNum)
+            {
+                await _monologService.ShowMonolog(MonologuePlace.LuckyNumber, _settingsHolder.Current, chance: 30);
+            }
+            else
+            {
+                var dist = System.Math.Abs(playerSum - luckyNum);
+                if (dist < 3)
+                    await _monologService.ShowMonolog(MonologuePlace.PlayerRollGood, _settingsHolder.Current, chance: RollMonologChance);
+                else if (dist > 6)
+                    await _monologService.ShowMonolog(MonologuePlace.PlayerRollBad, _settingsHolder.Current, chance: RollMonologChance);
+            }
+
             await _stateMachine.Enter<EnemySkillsState>();
         }
+
+        private async UniTask EvaluateModifiers()
+        {
+            // Evaluate dynamic modifiers
+            var stats = _gameStatsManager.Data;
+            var newDynamic = _modifierService.EvaluateDynamic(
+                _settingsHolder.Current.DynamicModifierPool,
+                stats.LifetimeStats,
+                stats.CurrentMatch,
+                stats.CurrentRound);
+
+            foreach (var mod in newDynamic)
+            {
+                if (!string.IsNullOrEmpty(mod.MonologId))
+                    await _monologService.ShowMonolog(mod.MonologId);
+
+                _modifierService.ActivateModifier(mod);
+                _gameUIController.AddModifierIcon(mod);
+                stats.CurrentMatch.ActiveModifiers.Add(mod.Id);
+            }
+        }
+
 
         public UniTask ExitState()
         {
             return UniTask.CompletedTask;
+        }
+
+        private async UniTask TryShowSkillAbuseMonolog(DiceSkill skill)
+        {
+            var match = _gameStatsManager.Data.CurrentMatch;
+            var (count, place) = skill switch
+            {
+                DiceSkill.Bless => (match.BlessUsed, MonologuePlace.BlessAbuse),
+                DiceSkill.Curse => (match.CurseUsed, MonologuePlace.CurseAbuse),
+                _ => (0, MonologuePlace.Greeting) // won't trigger
+            };
+
+            if (count > SkillAbuseThreshold)
+                await _monologService.ShowMonolog(place, _settingsHolder.Current, chance: SkillAbuseChance);
         }
     }
 }

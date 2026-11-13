@@ -89,6 +89,7 @@ namespace Features.MonologSystem
             var parts = processedText.Split(SplitSeparator, StringSplitOptions.RemoveEmptyEntries);
 
             _faceController.SetEmotion(entry.Emotion);
+            _faceController.SetTalking(true);
 
             try
             {
@@ -105,6 +106,7 @@ namespace Features.MonologSystem
             }
             finally
             {
+                _faceController.SetTalking(false);
                 _bubble.Hide();
                 _faceController.SetEmotion(entry.ResetEmotion);
             }

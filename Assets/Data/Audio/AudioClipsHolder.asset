@@ -107,6 +107,50 @@ MonoBehaviour:
     _randomPitch: 1
     _pitchVariance: 0.1
     _audioType: 2
+  - _name: Bless
+    _clipReference:
+      m_AssetGUID: a9cc055bf60684f4a8e97e84d59b8a8e
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+  - _name: Curse
+    _clipReference:
+      m_AssetGUID: a648cb4e772725349ae65f8a10699f29
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+  - _name: Reroll
+    _clipReference:
+      m_AssetGUID: 95bd1f8d78166504982784c8462242f2
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+  - _name: Kick
+    _clipReference:
+      m_AssetGUID: 39f79d5a21c32f44393ab7b448713566
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
   _sfxGroups:
   - _name: Dice_Shuffle
     _clipReferences:

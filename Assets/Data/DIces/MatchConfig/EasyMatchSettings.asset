@@ -100,8 +100,8 @@ MonoBehaviour:
   _healDiceConfig: {fileID: 11400000, guid: 38b3601c872c325448b7b172969a0c83, type: 2}
   _blessCost: 1
   _curseCost: 1
-  _rerollCost: 1
-  _kickTableCost: 1
+  _rerollCost: 2
+  _kickTableCost: 2
   _throwForceMin: 150
   _throwForceMax: 250
   _throwTorque: 12

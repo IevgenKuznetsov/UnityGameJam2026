@@ -4,28 +4,38 @@ using Cysharp.Threading.Tasks;
 using Features.Dices;
 using Features.GameLogic;
 using Features.GameUI;
+using Features.MonologSystem;
 using VContainer;
 
 namespace Features.GameStateMachine.Scripts
 {
     public class PlayerSkillsState : IState
     {
+        private const int SkillAbuseThreshold = 5;
+        private const int SkillAbuseChance = 40;
+
         private readonly IStateMachine _stateMachine;
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
         private readonly IGameStatsManager _gameStatsManager;
+        private readonly MonologService _monologService;
+        private readonly MatchSettingsHolder _settingsHolder;
 
         [Inject]
         public PlayerSkillsState(
             IStateMachine stateMachine,
             MatchController matchController,
             GameUIController gameUIController,
-            IGameStatsManager gameStatsManager)
+            IGameStatsManager gameStatsManager,
+            MonologService monologService,
+            MatchSettingsHolder settingsHolder)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
             _gameStatsManager = gameStatsManager;
+            _monologService = monologService;
+            _settingsHolder = settingsHolder;
         }
 
         public async UniTask EnterState()
@@ -49,6 +59,13 @@ namespace Features.GameStateMachine.Scripts
                     await ApplySkill(skill);
 
                     await _matchController.EndPlayerSkillGesture(skill);
+
+                    // Skill abuse monolog
+                    await TryShowSkillAbuseMonolog(skill);
+
+                    // Check luck boundaries immediately after spending luck
+                    await LuckBoundaryHelper.CheckAndResetLuck(
+                        _matchController, _gameUIController, _monologService, _settingsHolder.Current, true);
                 }
             }
 
@@ -113,6 +130,16 @@ namespace Features.GameStateMachine.Scripts
                 2 => DiceSkill.KickTable,
                 _ => DiceSkill.None
             };
+        }
+
+        private async UniTask TryShowSkillAbuseMonolog(DiceSkill skill)
+        {
+            if (skill != DiceSkill.KickTable)
+                return;
+
+            var match = _gameStatsManager.Data.CurrentMatch;
+            if (match.KickUsed > SkillAbuseThreshold)
+                await _monologService.ShowMonolog(MonologuePlace.KickAbuse, _settingsHolder.Current, chance: SkillAbuseChance);
         }
     }
 }

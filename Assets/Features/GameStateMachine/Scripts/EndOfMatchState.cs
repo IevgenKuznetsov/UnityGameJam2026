@@ -1,10 +1,12 @@
 using System;
 using Core.AudioManager;
 using Core.GameStatsManager;
+using Core.SceneManagement;
 using Core.StateMachine;
 using Cysharp.Threading.Tasks;
 using Features.GameLogic;
 using Features.GameUI;
+using Features.Popups.ConfirmPopup;
 using UnityEngine;
 using VContainer;
 
@@ -12,11 +14,16 @@ namespace Features.GameStateMachine.Scripts
 {
     public class EndOfMatchState : IState
     {
+        private const string MainMenuScene = "MainMenu";
+
         private readonly IStateMachine _stateMachine;
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
         private readonly IGameStatsManager _gameStatsManager;
         private readonly AudioManager _audioManager;
+        private readonly ConfirmPopupController _confirmPopupController;
+        private readonly ISceneManagementService _sceneManagementService;
+        private readonly MatchSettingsHolder _settingsHolder;
 
         public event Action<bool> OnMatchEnded;
 
@@ -26,13 +33,19 @@ namespace Features.GameStateMachine.Scripts
             MatchController matchController,
             GameUIController gameUIController,
             IGameStatsManager gameStatsManager,
-            AudioManager audioManager)
+            AudioManager audioManager,
+            ConfirmPopupController confirmPopupController,
+            ISceneManagementService sceneManagementService,
+            MatchSettingsHolder settingsHolder)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
             _gameUIController = gameUIController;
             _gameStatsManager = gameStatsManager;
             _audioManager = audioManager;
+            _confirmPopupController = confirmPopupController;
+            _sceneManagementService = sceneManagementService;
+            _settingsHolder = settingsHolder;
         }
 
         public async UniTask EnterState()
@@ -47,14 +60,24 @@ namespace Features.GameStateMachine.Scripts
 
             Debug.Log(playerWon ? "Player wins the match!" : "Enemy wins the match!");
 
-            // Placeholder — show result, wait for input
-            // On "Play Again": matchController.StartNewMatch() → Enter<MatchMakingState>()
-            // On "Main Menu":  matchController.Unbind() → Enter<MainMenuState>()
+            var message = playerWon && _settingsHolder.Current == _settingsHolder.Hard
+                ? "Congratulations! You've beat mysterious stranger! Another round?"
+                : "Another round?";
+            var confirmed = await _confirmPopupController.Show(message);
+
+            if (confirmed)
+            {
+                await _stateMachine.Enter<MatchMakingState>();
+            }
+            else
+            {
+                await _sceneManagementService.LoadSceneAsync(MainMenuScene);
+                await _stateMachine.Enter<MainMenuState>();
+            }
         }
 
         public UniTask ExitState()
         {
-            // Unbind is handled by GameplayScope.OnDestroy when the scene unloads
             return UniTask.CompletedTask;
         }
     }

@@ -30,16 +30,23 @@ namespace Features.Gestures
         [SerializeField] private float _throwUpDuration = 0.2f;
         [SerializeField] private float _auraTransitionDuration = 0.4f;
 
+        [Header("Idle Sway")]
+        [SerializeField] private float _swayAmplitude = 0.03f;
+        [SerializeField] private float _swaySpeed = 1.2f;
+
         [Header("Audio")]
         [SerializeField] private string _diceShuffleSoundName = "DiceShuffle";
 
         private GestureType _activeGesture = GestureType.Idle;
         private CancellationTokenSource _gestureCts;
         private CancellationTokenSource _auraCts;
+        private CancellationTokenSource _swayCts;
         private AudioManager _audioManager;
+        private Vector3 _swayBasePos;
 
         private void Awake()
         {
+            _swayBasePos = transform.localPosition;
             HideAllGestures();
             ApplyAuraImmediate(AuraPreset.Default);
         }
@@ -59,6 +66,11 @@ namespace Features.Gestures
             _activeGesture = gesture;
             _gestureCts = new CancellationTokenSource();
             var ct = _gestureCts.Token;
+
+            if (gesture != GestureType.Idle)
+                StartSway();
+            else
+                StopSway();
 
             switch (gesture)
             {
@@ -185,6 +197,37 @@ namespace Features.Gestures
             t.localPosition = basePos;
         }
 
+        // --- Idle Sway ---
+
+        private void StartSway()
+        {
+            StopSway();
+            _swayCts = new CancellationTokenSource();
+            RunSwayLoop(_swayCts.Token).Forget();
+        }
+
+        private void StopSway()
+        {
+            _swayCts?.Cancel();
+            _swayCts?.Dispose();
+            _swayCts = null;
+            transform.localPosition = _swayBasePos;
+        }
+
+        private async UniTaskVoid RunSwayLoop(CancellationToken ct)
+        {
+            while (!ct.IsCancellationRequested)
+            {
+                var t = Time.time * _swaySpeed;
+                var offsetX = Mathf.Sin(t) * _swayAmplitude;
+                var offsetY = Mathf.Sin(t * 0.7f) * _swayAmplitude * 0.5f;
+                transform.localPosition = _swayBasePos + new Vector3(offsetX, offsetY, 0f);
+                await UniTask.Yield(ct);
+            }
+
+            transform.localPosition = _swayBasePos;
+        }
+
         // --- Aura ---
 
         private async UniTask TransitionAura(AuraPreset preset, CancellationToken ct)
@@ -248,6 +291,8 @@ namespace Features.Gestures
             _gestureCts?.Dispose();
             _auraCts?.Cancel();
             _auraCts?.Dispose();
+            _swayCts?.Cancel();
+            _swayCts?.Dispose();
         }
     }
 }
