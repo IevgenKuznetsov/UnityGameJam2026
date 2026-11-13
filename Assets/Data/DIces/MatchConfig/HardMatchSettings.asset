@@ -119,4 +119,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 088adf48771ba46478d8f6b00cbe32e6, type: 2}
   - {fileID: 11400000, guid: 952f80fde74bfd54da67a8ccea30d365, type: 2}
   _randomModifierCount: 3
-  _dynamicModifierPool: []
+  _dynamicModifierPool:
+  - {fileID: 11400000, guid: cbf2bb2b5b935364eb2291a2c7a413b8, type: 2}
+  - {fileID: 11400000, guid: 2b195dc7ba2b2094f9cf5666b945581e, type: 2}
+  - {fileID: 11400000, guid: 8efb02ef7ed977046beaa8b47b59e0f9, type: 2}
+  - {fileID: 11400000, guid: 9e73d51958a69854baca7195ed181982, type: 2}

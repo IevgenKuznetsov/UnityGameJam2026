@@ -32,6 +32,7 @@ namespace Features.GameLogic
             builder.Register<PlayerSkillsState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<RoundFinishState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<EndOfMatchState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
+            builder.Register<ForfeitState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
         }
 
         protected override void Awake()

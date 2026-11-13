@@ -21,11 +21,13 @@ namespace Features.GameStateMachine.Scripts
         private readonly MatchController _matchController;
         private readonly GameUIController _gameUIController;
         private readonly ISceneManagementService _sceneManagementService;
-        private readonly MatchSettings _matchSettings;
+        private readonly MatchSettingsHolder _settingsHolder;
         private readonly AudioManager _audioManager;
         private readonly MonologService _monologService;
         private readonly IGameStatsManager _gameStatsManager;
         private readonly ModifierService _modifierService;
+
+        private MatchSettings _matchSettings;
 
         [Inject]
         public MatchMakingState(
@@ -33,7 +35,7 @@ namespace Features.GameStateMachine.Scripts
             ISceneManagementService sceneManagementService,
             MatchController matchController,
             GameUIController gameUIController,
-            MatchSettings testSettings,
+            MatchSettingsHolder settingsHolder,
             AudioManager audioManager,
             MonologService monologService,
             IGameStatsManager gameStatsManager,
@@ -43,7 +45,7 @@ namespace Features.GameStateMachine.Scripts
             _sceneManagementService = sceneManagementService;
             _matchController = matchController;
             _gameUIController = gameUIController;
-            _matchSettings = testSettings;
+            _settingsHolder = settingsHolder;
             _audioManager = audioManager;
             _monologService = monologService;
             _gameStatsManager = gameStatsManager;
@@ -52,6 +54,8 @@ namespace Features.GameStateMachine.Scripts
 
         public async UniTask EnterState()
         {
+            _matchSettings = _settingsHolder.SelectForMatch(_gameStatsManager.Data.LifetimeStats);
+
             await _sceneManagementService.LoadSceneAsync(GameScene);
             _audioManager.PlayMusic(DialogMusic);
 
@@ -64,6 +68,7 @@ namespace Features.GameStateMachine.Scripts
             _matchController.StartNewMatch();
 
             _gameStatsManager.ResetForNewGame();
+            _gameStatsManager.Data.CurrentMatch.IsMatchInProgress = true;
             _gameStatsManager.Data.CurrentMatch.MatchConfigName = _matchSettings.name;
             _gameStatsManager.SnapshotVolumes(_audioManager);
             await _gameStatsManager.Save();

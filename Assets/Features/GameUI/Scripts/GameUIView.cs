@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,6 +7,11 @@ namespace Features.GameUI
 {
     public class GameUIView : MonoBehaviour
     {
+        [Header("Close Button")]
+        [SerializeField] private Button _closeButton;
+
+        public Action OnClose;
+
         [Header("Roll Panel")]
         [SerializeField] private GameObject _rollPanel;
         [SerializeField] private SkillButton _blessButton;
@@ -60,5 +66,19 @@ namespace Features.GameUI
         public Image EnemyDice1Image => _enemyDice1Image;
         public Image EnemyDice2Image => _enemyDice2Image;
         public TextMeshProUGUI EnemySumText => _enemySumText;
+
+        private void OnEnable()
+        {
+            if (_closeButton != null)
+                _closeButton.onClick.AddListener(HandleCloseClicked);
+        }
+
+        private void OnDisable()
+        {
+            if (_closeButton != null)
+                _closeButton.onClick.RemoveListener(HandleCloseClicked);
+        }
+
+        private void HandleCloseClicked() => OnClose?.Invoke();
     }
 }

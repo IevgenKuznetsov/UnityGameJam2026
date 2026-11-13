@@ -20,6 +20,8 @@ namespace Features.GameLogic
         private GameUIController _gameUIController;
         private AudioManager _audioManager;
 
+        public bool HasRestoredLuckyNumber { get; private set; }
+
         public int PlayerHealth => _matchModel.PlayerHealth;
         public int EnemyHealth => _matchModel.EnemyHealth;
         public int PlayerLuck => _matchModel.PlayerLuck;
@@ -90,6 +92,17 @@ namespace Features.GameLogic
             _matchModel.StartMatch(_matchSettings);
             SubscribeModelEvents();
             InitializeAllDice();
+        }
+
+        public void RestoreMatchState(int playerHealth, int playerLuck, int enemyHealth, int enemyLuck, int luckyNumber)
+        {
+            _matchModel.RestoreState(playerHealth, playerLuck, enemyHealth, enemyLuck, luckyNumber);
+            HasRestoredLuckyNumber = luckyNumber > 0;
+        }
+
+        public void ClearRestoredLuckyNumber()
+        {
+            HasRestoredLuckyNumber = false;
         }
 
         private void InitializeAllDice()

@@ -41,6 +41,7 @@ namespace Features.GameStateMachine.Scripts
             OnMatchEnded?.Invoke(playerWon);
 
             _gameStatsManager.RecordMatchResult(playerWon);
+            _gameStatsManager.Data.CurrentMatch.IsMatchInProgress = false;
             _gameStatsManager.SnapshotVolumes(_audioManager);
             await _gameStatsManager.Save();
 

@@ -6,6 +6,7 @@ namespace Core.GameStatsManager
     [Serializable]
     public class MatchStatsData
     {
+        public bool IsMatchInProgress;
         public int BlessUsed;
         public int CurseUsed;
         public int RerollUsed;

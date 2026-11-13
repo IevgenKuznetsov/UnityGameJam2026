@@ -19,7 +19,7 @@ namespace Features.GameStateMachine.Scripts
         private readonly IGameStatsManager _gameStatsManager;
         private readonly ModifierService _modifierService;
         private readonly MonologService _monologService;
-        private readonly MatchSettings _matchSettings;
+        private readonly MatchSettingsHolder _settingsHolder;
 
         [Inject]
         public EnemyRollState(
@@ -29,7 +29,7 @@ namespace Features.GameStateMachine.Scripts
             IGameStatsManager gameStatsManager,
             ModifierService modifierService,
             MonologService monologService,
-            MatchSettings matchSettings)
+            MatchSettingsHolder settingsHolder)
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
@@ -37,11 +37,17 @@ namespace Features.GameStateMachine.Scripts
             _gameStatsManager = gameStatsManager;
             _modifierService = modifierService;
             _monologService = monologService;
-            _matchSettings = matchSettings;
+            _settingsHolder = settingsHolder;
         }
 
         public async UniTask EnterState()
         {
+            if (_gameUIController.ForfeitRequested)
+            {
+                await _stateMachine.Enter<ForfeitState>();
+                return;
+            }
+
             _gameStatsManager.Data.CurrentMatch.RoundsPlayed++;
             _gameStatsManager.SnapshotRound(
                 _matchController.PlayerHealth,
@@ -63,11 +69,17 @@ namespace Features.GameStateMachine.Scripts
             await _matchController.SetEnemyGesture(GestureType.Wave);
             await UniTask.Delay(MatchConstants.EnemyConsiderDelayMs);
 
-            // Lucky number
-            var luckyNumber = Random.Range(
-                MatchConstants.LuckyNumberMin,
-                MatchConstants.LuckyNumberMax + 1
-            );
+            // Lucky number — reuse restored value on first round of a continued match
+            int luckyNumber;
+            if (_matchController.HasRestoredLuckyNumber)
+            {
+                luckyNumber = _matchController.LuckyNumber;
+                _matchController.ClearRestoredLuckyNumber();
+            }
+            else
+            {
+                luckyNumber = Random.Range(MatchConstants.LuckyNumberMin, MatchConstants.LuckyNumberMax + 1);
+            }
             _matchController.SetLuckyNumber(luckyNumber);
             await _matchController.RevealLuckyNumber(luckyNumber);
 
@@ -102,7 +114,7 @@ namespace Features.GameStateMachine.Scripts
             // Evaluate dynamic modifiers
             var stats = _gameStatsManager.Data;
             var newDynamic = _modifierService.EvaluateDynamic(
-                _matchSettings.DynamicModifierPool,
+                _settingsHolder.Current.DynamicModifierPool,
                 stats.LifetimeStats,
                 stats.CurrentMatch,
                 stats.CurrentRound);

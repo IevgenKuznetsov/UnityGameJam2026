@@ -129,6 +129,15 @@ namespace Features.GameLogic
             }
         }
 
+        public void RestoreState(int playerHealth, int playerLuck, int enemyHealth, int enemyLuck, int luckyNumber)
+        {
+            _playerHealth = Math.Clamp(playerHealth, 0, _matchSettings.MaxHealth);
+            _playerLuck = Math.Clamp(playerLuck, 0, _matchSettings.MaxLuck);
+            _enemyHealth = Math.Clamp(enemyHealth, 0, _matchSettings.MaxHealth);
+            _enemyLuck = Math.Clamp(enemyLuck, 0, _matchSettings.MaxLuck);
+            _luckyNumber = luckyNumber;
+        }
+
         public void ResetRoundState()
         {
             _playerRollResult = null;

@@ -17,8 +17,10 @@ namespace Features.GameUI
         private static readonly Color WinColor = new Color(0.2f, 0.9f, 0.2f, 1f);
         private static readonly Color LoseColor = new Color(0.9f, 0.2f, 0.2f, 1f);
 
-        private readonly MatchSettings _matchSettings;
+        private readonly MatchSettingsHolder _settingsHolder;
         private readonly SkillDescriptions _skillDescriptions;
+
+        private MatchSettings _matchSettings;
 
         private GameUIView _view;
         private DiceFaceArtHolder _playerDiceFaceArt;
@@ -29,6 +31,8 @@ namespace Features.GameUI
 
         private readonly List<ModifierIconDisplay> _modifierIcons = new();
 
+        public bool ForfeitRequested { get; private set; }
+
         private bool _playerDiceVisible;
         private bool _enemyDiceVisible;
 
@@ -38,9 +42,9 @@ namespace Features.GameUI
         private int _prevEnemyLuck;
 
         [Inject]
-        public GameUIController(MatchSettings matchSettings, SkillDescriptions skillDescriptions)
+        public GameUIController(MatchSettingsHolder settingsHolder, SkillDescriptions skillDescriptions)
         {
-            _matchSettings = matchSettings;
+            _settingsHolder = settingsHolder;
             _skillDescriptions = skillDescriptions;
         }
 
@@ -49,6 +53,7 @@ namespace Features.GameUI
             _view = view;
             _playerDiceFaceArt = playerDiceArt;
             _enemyDiceFaceArt = enemyDiceArt;
+            _matchSettings = _settingsHolder.Current;
 
             ConfigureAndSubscribeButton(_view.BlessButton, DiceSkill.Bless, _matchSettings.BlessCost);
             ConfigureAndSubscribeButton(_view.CurseButton, DiceSkill.Curse, _matchSettings.CurseCost);
@@ -80,6 +85,9 @@ namespace Features.GameUI
                 _view.CompareButton.OnClick += OnCompareClicked;
             }
 
+            _view.OnClose += OnCloseClicked;
+
+            ForfeitRequested = false;
             HideRollPanel();
             HideSkillPanel();
             HideDiceResults();
@@ -91,6 +99,7 @@ namespace Features.GameUI
 
             StopLiveTracking();
 
+            _view.OnClose -= OnCloseClicked;
             _view.BlessButton.OnClick -= OnBlessClicked;
             _view.CurseButton.OnClick -= OnCurseClicked;
             _view.RollButton.OnClick -= OnRollClicked;
@@ -101,6 +110,7 @@ namespace Features.GameUI
             _rollActionSource?.TrySetCanceled();
             _skillChoiceSource?.TrySetCanceled();
             ClearModifierIcons();
+            ForfeitRequested = false;
             _view = null;
             _enemyDiceFaceArt = null;
             _playerDiceFaceArt = null;
@@ -548,6 +558,16 @@ namespace Features.GameUI
             HideSkillPanel();
             ClearAllDiceHighlights();
             _skillChoiceSource?.TrySetResult(PlayerSkillChoice.Compare());
+        }
+
+        private void OnCloseClicked()
+        {
+            ForfeitRequested = true;
+        }
+
+        public void ClearForfeitRequest()
+        {
+            ForfeitRequested = false;
         }
 
         // --- Skill Hover (dice highlight) ---

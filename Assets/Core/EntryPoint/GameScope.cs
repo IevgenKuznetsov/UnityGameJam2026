@@ -8,6 +8,7 @@ using Features.GameStateMachine.Scripts;
 using Features.GameUI;
 using Features.Modifiers;
 using Features.MonologSystem;
+using Features.Popups.ConfirmPopup;
 using Features.Popups.MainMenuPopup;
 using Features.Popups.SettingsMenuPopup;
 using UnityEngine;
@@ -21,7 +22,7 @@ namespace Core.Installer
         [SerializeField] private Core.AudioManager.AudioManager _audioManager;
         [SerializeField] private PopupsHolder _popupsHolder;
         [SerializeField] private UIContainer _uiContainer;
-        [SerializeField] private MatchSettings _testSettings;
+        [SerializeField] private MatchSettingsHolder _matchSettingsHolder;
         [SerializeField] private SkillDescriptions _skillDescriptions;
         [SerializeField] private MonologConfig _monologConfig;
 
@@ -32,7 +33,7 @@ namespace Core.Installer
             builder.Register<GameStatsManager.GameStatsManager>(Lifetime.Singleton).AsImplementedInterfaces();
             BindAudio(builder);
             BindPopups(builder);
-            builder.RegisterInstance(_testSettings);
+            builder.RegisterInstance(_matchSettingsHolder);
             builder.RegisterInstance(_skillDescriptions);
             BindGameplay(builder);
             BindStateMachine(builder);
@@ -58,6 +59,7 @@ namespace Core.Installer
             builder.Register<InitState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<MainMenuState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             builder.Register<MatchMakingState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
+            builder.Register<ContinueMatchState>(Lifetime.Singleton).AsSelf().AsImplementedInterfaces();
             // Gameplay states (EnemyRollState, PlayerRollState, etc.) are registered
             // in GameplayScope — the child scope living in GameScene.
         }
@@ -69,6 +71,7 @@ namespace Core.Installer
             builder.Register<PopupManager.PopupManager>(Lifetime.Singleton).AsImplementedInterfaces();
             builder.Register<MainMenuController>(Lifetime.Singleton).AsSelf();
             builder.Register<SettingsMenuController>(Lifetime.Singleton).AsSelf();
+            builder.Register<ConfirmPopupController>(Lifetime.Singleton).AsSelf();
         }
     }
 }

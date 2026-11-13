@@ -18,7 +18,7 @@ namespace Features.GameStateMachine.Scripts
         private readonly GameUIController _gameUIController;
         private readonly AudioManager _audioManager;
         private readonly MonologService _monologService;
-        private readonly MatchSettings _matchSettings;
+        private readonly MatchSettingsHolder _settingsHolder;
         private readonly IGameStatsManager _gameStatsManager;
 
         public event Action<RoundOutcome> OnRoundFinished;
@@ -30,7 +30,7 @@ namespace Features.GameStateMachine.Scripts
             GameUIController gameUIController,
             AudioManager audioManager,
             MonologService monologService,
-            MatchSettings matchSettings,
+            MatchSettingsHolder settingsHolder,
             IGameStatsManager gameStatsManager)
         {
             _stateMachine = stateMachine;
@@ -38,7 +38,7 @@ namespace Features.GameStateMachine.Scripts
             _gameUIController = gameUIController;
             _audioManager = audioManager;
             _monologService = monologService;
-            _matchSettings = matchSettings;
+            _settingsHolder = settingsHolder;
             _gameStatsManager = gameStatsManager;
         }
 
@@ -84,13 +84,13 @@ namespace Features.GameStateMachine.Scripts
                 var roundPlace = outcome.Type == OutcomeType.PlayerWin
                     ? PlayerWinRound
                     : PlayerLoseRound;
-                await _monologService.ShowMonolog(roundPlace, _matchSettings);
+                await _monologService.ShowMonolog(roundPlace, _settingsHolder.Current);
             }
 
             if (_matchController.IsMatchOver)
             {
                 var matchPlace = _matchController.PlayerWon ? PlayerWinMatch : PlayerLoseMatch;
-                await _monologService.ShowMonolog(matchPlace, _matchSettings);
+                await _monologService.ShowMonolog(matchPlace, _settingsHolder.Current);
             }
 
             _gameUIController.HideAllDiceResults();

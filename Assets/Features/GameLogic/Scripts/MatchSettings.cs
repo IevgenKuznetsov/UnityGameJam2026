@@ -90,5 +90,16 @@ namespace Features.GameLogic
 
             return null;
         }
+
+        public ModifierConfig FindModifierById(string id)
+        {
+            foreach (var mod in _persistentModifiers)
+                if (mod != null && mod.Id == id) return mod;
+            foreach (var mod in _randomModifierPool)
+                if (mod != null && mod.Id == id) return mod;
+            foreach (var mod in _dynamicModifierPool)
+                if (mod != null && mod.Id == id) return mod;
+            return null;
+        }
     }
 }
