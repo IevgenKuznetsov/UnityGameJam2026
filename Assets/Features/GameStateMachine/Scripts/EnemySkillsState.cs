@@ -49,10 +49,14 @@ namespace Features.GameStateMachine.Scripts
             // Enemy post-roll skill decision
             var enemyLuck = _matchController.EnemyLuck;
             var enemySum = _matchController.GetEnemyRollSum();
+            var playerSum = _matchController.GetPlayerRollSum();
             var luckyNumber = _matchController.LuckyNumber;
-            var dist = System.Math.Abs(enemySum - luckyNumber);
+            var enemyDist = System.Math.Abs(enemySum - luckyNumber);
+            var playerDist = System.Math.Abs(playerSum - luckyNumber);
 
-            if (enemyLuck > EnemySkillLuckThreshold && dist >= RerollDistanceThreshold)
+            // Only use skills if enemy is farther from lucky number than player
+            if (enemyLuck > EnemySkillLuckThreshold && enemyDist >= RerollDistanceThreshold
+                && enemyDist > playerDist)
             {
                 // 10% chance to kick table instead of reroll
                 if (Random.Range(0, 100) < KickChancePercent

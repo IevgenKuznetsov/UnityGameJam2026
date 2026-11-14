@@ -25,12 +25,14 @@ namespace Core.AudioManager
         [SerializeField] private bool _randomPitch;
         [SerializeField] private float _pitchVariance;
         [SerializeField] private AudioType _audioType = AudioType.Sfx;
+        [SerializeField] [Range(0.1f, 2f)] private float _baseVolume = 1f;
 
         public string Name => _name;
         public AssetReference ClipReference => _clipReference;
         public bool Loop => _loop;
         public bool RandomPitch => _randomPitch;
         public AudioType PlayerType => _audioType;
+        public float BaseVolume => _baseVolume;
 
         public float GetRandomPitch()
         {

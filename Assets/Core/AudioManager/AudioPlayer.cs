@@ -46,6 +46,7 @@ namespace Core.AudioManager
             var source = _audioSources[_currentAudioSourceIndex];
             source.loop = settings.Loop;
             source.pitch = settings.RandomPitch ? settings.GetRandomPitch() : 1f;
+            source.volume = _volume * settings.BaseVolume;
             source.clip = clip;
             source.Play();
 

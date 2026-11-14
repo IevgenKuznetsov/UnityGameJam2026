@@ -14,9 +14,6 @@ namespace Features.GameLogic
         [SerializeField] private MatchSettings _hard;
         [SerializeField] private MatchSettings _random;
 
-        public MatchSettings Tutorial => _tutorial;
-        public MatchSettings Easy => _easy;
-        public MatchSettings Medium => _medium;
         public MatchSettings Hard => _hard;
 
         public MatchSettings Current { get; private set; }
@@ -25,14 +22,16 @@ namespace Features.GameLogic
         {
             int wins = lifetime.TotalMatchWins;
 
-            Current = wins switch
-            {
-                0 => _tutorial,
-                < 2 => _easy,
-                < 4 => _medium,
-                < 6 => _hard,
-                _ => _random
-            };
+            if (wins == 0)
+                Current = _tutorial;
+            else if (wins < 3)
+                Current = _easy;
+            else if (wins < 5)
+                Current = _medium;
+            else if (wins < 6)
+                Current = _hard;
+            else
+                Current = _random;
 
             return Current;
         }
@@ -50,7 +49,7 @@ namespace Features.GameLogic
             }
 
             // Fallback: use easy if name not found
-            Current = _easy;
+            Current = _random;
             return Current;
         }
     }

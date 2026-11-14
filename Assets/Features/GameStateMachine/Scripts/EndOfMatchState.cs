@@ -18,7 +18,6 @@ namespace Features.GameStateMachine.Scripts
 
         private readonly IStateMachine _stateMachine;
         private readonly MatchController _matchController;
-        private readonly GameUIController _gameUIController;
         private readonly IGameStatsManager _gameStatsManager;
         private readonly AudioManager _audioManager;
         private readonly ConfirmPopupController _confirmPopupController;
@@ -31,7 +30,6 @@ namespace Features.GameStateMachine.Scripts
         public EndOfMatchState(
             IStateMachine stateMachine,
             MatchController matchController,
-            GameUIController gameUIController,
             IGameStatsManager gameStatsManager,
             AudioManager audioManager,
             ConfirmPopupController confirmPopupController,
@@ -40,7 +38,6 @@ namespace Features.GameStateMachine.Scripts
         {
             _stateMachine = stateMachine;
             _matchController = matchController;
-            _gameUIController = gameUIController;
             _gameStatsManager = gameStatsManager;
             _audioManager = audioManager;
             _confirmPopupController = confirmPopupController;
@@ -51,13 +48,16 @@ namespace Features.GameStateMachine.Scripts
         public async UniTask EnterState()
         {
             var playerWon = _matchController.PlayerWon;
+            var isDraw = _matchController.PlayerHealth <= 0 && _matchController.EnemyHealth <= 0;
+            _audioManager.StopMusic();
+            _audioManager.PlaySound(isDraw ? "Failure" : playerWon ? "Victory" : "Failure");
             OnMatchEnded?.Invoke(playerWon);
 
             _gameStatsManager.RecordMatchResult(playerWon);
             _gameStatsManager.Data.CurrentMatch.IsMatchInProgress = false;
             _gameStatsManager.SnapshotVolumes(_audioManager);
             await _gameStatsManager.Save();
-
+            
             Debug.Log(playerWon ? "Player wins the match!" : "Enemy wins the match!");
 
             var message = playerWon && _settingsHolder.Current == _settingsHolder.Hard

@@ -51,9 +51,8 @@ namespace Features.GameStateMachine.Scripts
         {
             _gameUIController.HideCloseButton();
 
-            if (_gameUIController.ForfeitRequested)
+            if (_gameUIController.ForfeitConfirmed)
             {
-                _gameUIController.ForfeitReturnState = typeof(EnemyRollState);
                 await _stateMachine.Enter<ForfeitState>();
                 return;
             }

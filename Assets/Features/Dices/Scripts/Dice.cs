@@ -24,7 +24,7 @@ namespace Features.Dices
         [SerializeField] private float _auraTransitionDuration = 0.4f;
 
         [SerializeField] private float _fallMinY = 0f;
-        [SerializeField] private float _resetHeightAboveZone = 1f;
+        [SerializeField] private float _resetHeightAboveZone = 5f;
 
         private DiceFaceType _currentFace;
         private DiceConfig _config;

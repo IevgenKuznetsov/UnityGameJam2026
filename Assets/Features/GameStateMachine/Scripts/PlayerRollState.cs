@@ -58,15 +58,27 @@ namespace Features.GameStateMachine.Scripts
             // Dice arrived — close hand
             await _matchController.SetPlayerGesture(GestureType.Fist);
 
-            if (_gameUIController.ForfeitRequested)
+            if (_gameUIController.ForfeitConfirmed)
             {
-                _gameUIController.ForfeitReturnState = typeof(PlayerRollState);
                 await _stateMachine.Enter<ForfeitState>();
                 return;
             }
 
             // Wait for first player action (Bless, Curse, or Roll)
-            var action = await _gameUIController.WaitForPlayerRollAction(_matchController.PlayerLuck);
+            PlayerDiceAction action;
+            try
+            {
+                action = await _gameUIController.WaitForPlayerRollAction(_matchController.PlayerLuck);
+            }
+            catch (System.OperationCanceledException)
+            {
+                if (_gameUIController.ForfeitConfirmed)
+                {
+                    await _stateMachine.Enter<ForfeitState>();
+                    return;
+                }
+                throw;
+            }
 
             DiceSkill skill = DiceSkill.None;
 

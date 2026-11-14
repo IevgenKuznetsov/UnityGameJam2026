@@ -46,14 +46,26 @@ namespace Features.GameStateMachine.Scripts
         {
             _gameUIController.ShowCloseButton();
 
-            if (_gameUIController.ForfeitRequested)
+            if (_gameUIController.ForfeitConfirmed)
             {
-                _gameUIController.ForfeitReturnState = typeof(PlayerSkillsState);
                 await _stateMachine.Enter<ForfeitState>();
                 return;
             }
 
-            var choice = await _gameUIController.WaitForPlayerSkillChoice(_matchController.PlayerLuck);
+            PlayerSkillChoice choice;
+            try
+            {
+                choice = await _gameUIController.WaitForPlayerSkillChoice(_matchController.PlayerLuck);
+            }
+            catch (System.OperationCanceledException)
+            {
+                if (_gameUIController.ForfeitConfirmed)
+                {
+                    await _stateMachine.Enter<ForfeitState>();
+                    return;
+                }
+                throw;
+            }
 
             if (!choice.IsCompare)
             {

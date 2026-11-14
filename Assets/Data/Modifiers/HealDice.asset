@@ -32,7 +32,7 @@ MonoBehaviour:
       Data: 1|Features.Modifiers.ModifierPrerequisite, Assembly-CSharp
     - Name: _field
       Entry: 3
-      Data: 3
+      Data: 1
     - Name: _comparison
       Entry: 3
       Data: 4

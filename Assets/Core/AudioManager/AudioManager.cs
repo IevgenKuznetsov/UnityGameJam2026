@@ -126,6 +126,10 @@ namespace Core.AudioManager
                 player.StopSound(name);
         }
 
+
+        public void StopMusic() =>
+            _musicPlayer.StopAll();
+
         public void PlayClick() =>
             PlaySound("Click");
 

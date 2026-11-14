@@ -21,6 +21,7 @@ namespace Features.GameStateMachine.Scripts
         private readonly MatchSettingsHolder _settingsHolder;
         private readonly IGameStatsManager _gameStatsManager;
         private readonly ModifierService _modifierService;
+        private readonly AudioManager _audioManager;
 
         public event Action<RoundOutcome> OnRoundFinished;
 
@@ -42,6 +43,7 @@ namespace Features.GameStateMachine.Scripts
             _settingsHolder = settingsHolder;
             _gameStatsManager = gameStatsManager;
             _modifierService = modifierService;
+            _audioManager = audioManager;
         }
 
         public async UniTask EnterState()
@@ -60,6 +62,7 @@ namespace Features.GameStateMachine.Scripts
                 _gameStatsManager.Data.CurrentMatch.PlayerLuckyRolls++;
 
             _matchController.ApplyRoundBonuses(outcome);
+            PlayRoundOutcomeSound(outcome.Type);
             _gameUIController.ShowRoundOutcome(outcome.Type);
             _matchController.ApplyRoundOutcome(outcome);
             OnRoundFinished?.Invoke(outcome);
@@ -117,6 +120,17 @@ namespace Features.GameStateMachine.Scripts
         public UniTask ExitState()
         {
             return UniTask.CompletedTask;
+        }
+
+        private void PlayRoundOutcomeSound(OutcomeType type)
+        {
+            var sfx = type switch
+            {
+                OutcomeType.PlayerWin => "RoundWin",
+                OutcomeType.EnemyWin => "RoundLose",
+                _ => "RoundDraw"
+            };
+            _audioManager.PlaySound(sfx);
         }
 
         private static RoundOutcome BuildOutcome(

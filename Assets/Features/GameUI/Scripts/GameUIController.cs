@@ -5,6 +5,8 @@ using DG.Tweening;
 using Features.Dices;
 using Features.GameLogic;
 using Features.Modifiers;
+using Features.MonologSystem;
+using Features.Popups.ConfirmPopup;
 using UnityEngine;
 using UnityEngine.UI;
 using VContainer;
@@ -19,6 +21,8 @@ namespace Features.GameUI
 
         private readonly MatchSettingsHolder _settingsHolder;
         private readonly SkillDescriptions _skillDescriptions;
+        private readonly MonologService _monologService;
+        private readonly ConfirmPopupController _confirmPopupController;
 
         private MatchSettings _matchSettings;
 
@@ -32,9 +36,9 @@ namespace Features.GameUI
         private readonly List<ModifierIconDisplay> _modifierIcons = new();
 
         private ModifierRuntimeData _modifierData;
+        private bool _forfeitInProgress;
 
-        public bool ForfeitRequested { get; private set; }
-        public System.Type ForfeitReturnState { get; set; }
+        public bool ForfeitConfirmed { get; private set; }
 
         private bool _playerDiceVisible;
         private bool _enemyDiceVisible;
@@ -45,10 +49,16 @@ namespace Features.GameUI
         private int _prevEnemyLuck;
 
         [Inject]
-        public GameUIController(MatchSettingsHolder settingsHolder, SkillDescriptions skillDescriptions)
+        public GameUIController(
+            MatchSettingsHolder settingsHolder,
+            SkillDescriptions skillDescriptions,
+            MonologService monologService,
+            ConfirmPopupController confirmPopupController)
         {
             _settingsHolder = settingsHolder;
             _skillDescriptions = skillDescriptions;
+            _monologService = monologService;
+            _confirmPopupController = confirmPopupController;
         }
 
         public void Bind(GameUIView view, DiceFaceArtHolder playerDiceArt, DiceFaceArtHolder enemyDiceArt)
@@ -90,7 +100,8 @@ namespace Features.GameUI
 
             _view.OnClose += OnCloseClicked;
 
-            ForfeitRequested = false;
+            ForfeitConfirmed = false;
+            _forfeitInProgress = false;
             HideRollPanel();
             HideSkillPanel();
             HideDiceResults();
@@ -113,7 +124,8 @@ namespace Features.GameUI
             _rollActionSource?.TrySetCanceled();
             _skillChoiceSource?.TrySetCanceled();
             ClearModifierIcons();
-            ForfeitRequested = false;
+            ForfeitConfirmed = false;
+            _forfeitInProgress = false;
             _modifierData = null;
             _view = null;
             _enemyDiceFaceArt = null;
@@ -606,12 +618,56 @@ namespace Features.GameUI
 
         private void OnCloseClicked()
         {
-            ForfeitRequested = true;
+            if (_forfeitInProgress) return;
+            HandleForfeitFlow().Forget();
+        }
+
+        private async UniTaskVoid HandleForfeitFlow()
+        {
+            _forfeitInProgress = true;
+
+            // Block all interactive buttons immediately
+            SetAllButtonsInteractable(false);
+            HideCloseButton();
+
+            // Show exit monolog before the confirmation popup
+            await _monologService.ShowMonolog(MonologuePlace.Exit, _settingsHolder.Current);
+
+            var confirmed = await _confirmPopupController.Show("Forfeit game?");
+
+            if (confirmed)
+            {
+                ForfeitConfirmed = true;
+                // Cancel any pending player input awaits so the current state can proceed
+                _rollActionSource?.TrySetCanceled();
+                _skillChoiceSource?.TrySetCanceled();
+            }
+            else
+            {
+                // Declined — restore UI
+                _forfeitInProgress = false;
+                SetAllButtonsInteractable(true);
+                ShowCloseButton();
+            }
+        }
+
+        private void SetAllButtonsInteractable(bool interactable)
+        {
+            if (_view == null) return;
+
+            _view.BlessButton.SetAvailability(interactable);
+            _view.CurseButton.SetAvailability(interactable);
+            _view.RollButton.SetAvailability(interactable);
+            foreach (var btn in _view.SkillButtons)
+                btn.SetAvailability(interactable);
+            if (_view.CompareButton != null)
+                _view.CompareButton.SetAvailability(interactable);
         }
 
         public void ClearForfeitRequest()
         {
-            ForfeitRequested = false;
+            ForfeitConfirmed = false;
+            _forfeitInProgress = false;
         }
 
         public void ShowCloseButton()

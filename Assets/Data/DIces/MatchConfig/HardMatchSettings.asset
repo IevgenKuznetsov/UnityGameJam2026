@@ -113,7 +113,6 @@ MonoBehaviour:
   _kickVerticalForce: 50
   _kickTorque: 6
   _persistentModifiers:
-  - {fileID: 11400000, guid: a40fcc31f04741f4385595c7ec30e390, type: 2}
   - {fileID: 11400000, guid: 7dc00fd9e3eaeb04c93365d4dac46b1d, type: 2}
   _randomModifierPool:
   - {fileID: 11400000, guid: 041c3cd02f7319347a036f6ed5523741, type: 2}
