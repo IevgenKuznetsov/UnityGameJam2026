@@ -73,7 +73,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   _id: TableCheater
-  _displayName: Table Cheater
+  _displayName: Table Kicker
   _description: Kicking table is now cheaper
   _icon: {fileID: 7391831933148058397, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 0

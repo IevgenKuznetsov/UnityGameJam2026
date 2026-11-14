@@ -112,8 +112,7 @@ MonoBehaviour:
   _diceSeparation: 1.5
   _kickVerticalForce: 50
   _kickTorque: 6
-  _persistentModifiers:
-  - {fileID: 11400000, guid: a40fcc31f04741f4385595c7ec30e390, type: 2}
+  _persistentModifiers: []
   _randomModifierPool:
   - {fileID: 11400000, guid: 041c3cd02f7319347a036f6ed5523741, type: 2}
   - {fileID: 11400000, guid: 4f7f3b39c0f16494e82263fccf967971, type: 2}

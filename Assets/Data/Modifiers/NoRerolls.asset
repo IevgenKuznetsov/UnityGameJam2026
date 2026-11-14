@@ -26,22 +26,7 @@ MonoBehaviour:
       Data: 0|System.Collections.Generic.List`1[[Features.Modifiers.ModifierPrerequisite, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: 1|Features.Modifiers.ModifierPrerequisite, Assembly-CSharp
-    - Name: _field
-      Entry: 3
-      Data: 6
-    - Name: _comparison
-      Entry: 3
-      Data: 4
-    - Name: _threshold
-      Entry: 3
-      Data: 5
-    - Name: 
-      Entry: 8
-      Data: 
+      Data: 0
     - Name: 
       Entry: 13
       Data: 
@@ -50,13 +35,13 @@ MonoBehaviour:
       Data: 
     - Name: _effects
       Entry: 7
-      Data: 2|System.Collections.Generic.List`1[[Features.Modifiers.ModifierEffect, Assembly-CSharp]], mscorlib
+      Data: 1|System.Collections.Generic.List`1[[Features.Modifiers.ModifierEffect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 3|Features.Modifiers.StatModifierEffect, Assembly-CSharp
+      Data: 2|Features.Modifiers.StatModifierEffect, Assembly-CSharp
     - Name: _target
       Entry: 3
       Data: 6
@@ -73,7 +58,7 @@ MonoBehaviour:
       Entry: 8
       Data: 
   _id: NoRerolls
-  _displayName: No Rerolls
+  _displayName: Costly Rerolls
   _description: Higher cost of rerolls
   _icon: {fileID: -3746387926224775756, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 2
