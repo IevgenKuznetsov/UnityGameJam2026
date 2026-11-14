@@ -28,11 +28,16 @@ namespace Features.GameLogic
                 if (modifier != null && modifierService != null)
                 {
                     matchController.SetLuck(isPlayer, LuckResetValue);
+                    bool alreadyActive = modifierService.IsAlreadyActive(modifier.Id);
                     modifierService.ActivateModifier(modifier);
-                    gameUIController.AddModifierIcon(modifier);
 
-                    if (!string.IsNullOrEmpty(modifier.MonologId))
-                        await monologService.ShowMonolog(modifier.MonologId);
+                    if (!alreadyActive)
+                    {
+                        gameUIController.AddModifierIcon(modifier);
+
+                        if (!string.IsNullOrEmpty(modifier.MonologId))
+                            await monologService.ShowMonolog(modifier.MonologId);
+                    }
                 }
                 else
                 {

@@ -171,7 +171,7 @@ namespace Features.Modifiers
             return false;
         }
 
-        private bool IsAlreadyActive(string modifierId)
+        public bool IsAlreadyActive(string modifierId)
         {
             for (int i = 0; i < _activeModifiers.Count; i++)
             {
