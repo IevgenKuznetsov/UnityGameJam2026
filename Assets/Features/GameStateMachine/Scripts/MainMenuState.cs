@@ -24,6 +24,7 @@ namespace Features.GameStateMachine.Scripts
             await _mainMenuController.Show();
             await UniTask.WaitUntil(() => _audioManager.IsInitialized);
             _audioManager.PlayMusic(MainMenuMusic);
+            _audioManager.PreloadRemainingMusic().Forget();
         }
 
         public UniTask ExitState()

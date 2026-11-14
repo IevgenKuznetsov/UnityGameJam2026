@@ -139,7 +139,8 @@ namespace Core.AudioManager
 
             foreach (var music in _audioClipsHolder.MusicClips)
             {
-                tasks.Add(LoadMusicClip(music));
+                if (music.Name == "MainMenu")
+                    tasks.Add(LoadMusicClip(music));
             }
 
             foreach (var sfx in _audioClipsHolder.SfxClips)
@@ -150,6 +151,19 @@ namespace Core.AudioManager
             foreach (var group in _audioClipsHolder.SfxGroups)
             {
                 tasks.Add(LoadSfxGroup(group));
+            }
+
+            await UniTask.WhenAll(tasks);
+        }
+
+        public async UniTask PreloadRemainingMusic()
+        {
+            var tasks = new List<UniTask>();
+
+            foreach (var music in _audioClipsHolder.MusicClips)
+            {
+                if (music.Name != "MainMenu" && !_musicClips.ContainsKey(music.Name))
+                    tasks.Add(LoadMusicClip(music));
             }
 
             await UniTask.WhenAll(tasks);
