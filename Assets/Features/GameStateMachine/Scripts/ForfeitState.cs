@@ -38,7 +38,8 @@ namespace Features.GameStateMachine.Scripts
             _gameUIController.ClearForfeitRequest();
 
             // Monolog and confirmation already handled by GameUIController.
-            // Clear in-progress save
+            // Record forfeit as a loss and clear in-progress save
+            _gameStatsManager.RecordMatchResult(false);
             _gameStatsManager.Data.CurrentMatch.IsMatchInProgress = false;
             _gameStatsManager.SnapshotVolumes(_audioManager);
             await _gameStatsManager.Save();

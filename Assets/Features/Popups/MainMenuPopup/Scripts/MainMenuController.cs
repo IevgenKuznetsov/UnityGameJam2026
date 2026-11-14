@@ -77,7 +77,10 @@ namespace Features.Popups.MainMenuPopup
 
         private void HandleContinue()
         {
-            _stateMachine.Enter<ContinueMatchState>().Forget();
+            if (_gameStatsManager.Data.CurrentMatch.IsMatchInProgress)
+                _stateMachine.Enter<ContinueMatchState>().Forget();
+            else
+                _stateMachine.Enter<MatchMakingState>().Forget();
         }
 
         private void HandleSettings() => _settingsMenuController.Show().Forget();
@@ -96,7 +99,11 @@ namespace Features.Popups.MainMenuPopup
 
         private bool HasActiveSave()
         {
-            return _gameStatsManager.Data.CurrentMatch.IsMatchInProgress;
+            if (_gameStatsManager.Data.CurrentMatch.IsMatchInProgress)
+                return true;
+
+            var stats = _gameStatsManager.Data.LifetimeStats;
+            return stats.TotalMatchWins + stats.TotalMatchLosses > 0;
         }
     }
 }

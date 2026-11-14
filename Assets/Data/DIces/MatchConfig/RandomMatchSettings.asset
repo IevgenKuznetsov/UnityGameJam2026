@@ -122,7 +122,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ebe50ecca6483b444b6e229b862a51a8, type: 2}
   - {fileID: 11400000, guid: 6bd21002c04f28842b9e97df657f988c, type: 2}
   - {fileID: 11400000, guid: 7dc00fd9e3eaeb04c93365d4dac46b1d, type: 2}
-  _randomModifierCount: 2
+  _randomModifierCount: 3
   _dynamicModifierPool:
   - {fileID: 11400000, guid: cbf2bb2b5b935364eb2291a2c7a413b8, type: 2}
   - {fileID: 11400000, guid: 2b195dc7ba2b2094f9cf5666b945581e, type: 2}
