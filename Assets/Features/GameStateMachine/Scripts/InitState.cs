@@ -33,6 +33,8 @@ namespace Features.GameStateMachine.Scripts
         {
             await LoadPlayerProgress();
             await _sceneManagementService.LoadSceneAsync(MainMenuScene);
+            await UniTask.WaitUntil(() => _audioManager.IsInitialized);
+            _gameStatsManager.ApplyVolumes(_audioManager);
             _stateMachine.Enter<MainMenuState>().Forget();
         }
 
@@ -44,8 +46,6 @@ namespace Features.GameStateMachine.Scripts
         private async UniTask LoadPlayerProgress()
         {
             await _gameStatsManager.Load();
-            await UniTask.WaitUntil(() => _audioManager.IsInitialized);
-            _gameStatsManager.ApplyVolumes(_audioManager);
         }
     }
 }
