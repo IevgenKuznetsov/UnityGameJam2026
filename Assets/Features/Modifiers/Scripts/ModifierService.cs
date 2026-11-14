@@ -171,6 +171,23 @@ namespace Features.Modifiers
             return false;
         }
 
+        public ModifierConfig RemoveNormalDiceModifier()
+        {
+            for (int i = _activeModifiers.Count - 1; i >= 0; i--)
+            {
+                foreach (var effect in _activeModifiers[i].Config.Effects)
+                {
+                    if (effect is DiceSetEffect diceEffect && diceEffect.DiceSet == DiceSetType.Normal)
+                    {
+                        var config = _activeModifiers[i].Config;
+                        _activeModifiers.RemoveAt(i);
+                        return config;
+                    }
+                }
+            }
+            return null;
+        }
+
         public bool IsAlreadyActive(string modifierId)
         {
             for (int i = 0; i < _activeModifiers.Count; i++)

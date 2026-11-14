@@ -87,7 +87,7 @@ namespace Features.GameLogic
                         ChangeHealth(isPlayer, MatchConstants.HeartHeal);
                         break;
                     case DiceFaceType.Luck:
-                        SkillsFreeThisTurn = true;
+                        ChangeLuck(isPlayer, 1);
                         break;
                 }
             }

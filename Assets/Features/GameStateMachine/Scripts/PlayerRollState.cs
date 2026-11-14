@@ -202,7 +202,14 @@ namespace Features.GameStateMachine.Scripts
                 stats.CurrentMatch.ActiveModifiers.Add(mod.Id);
 
                 if (HasDiceSetEffect(mod))
-                    RemoveNormalDiceIcon();
+                {
+                    var removed = _modifierService.RemoveNormalDiceModifier();
+                    if (removed != null)
+                    {
+                        _gameUIController.RemoveModifierIcon(removed);
+                        stats.CurrentMatch.ActiveModifiers.Remove(removed.Id);
+                    }
+                }
             }
 
             if (newDynamic.Count > 0)
@@ -218,21 +225,6 @@ namespace Features.GameStateMachine.Scripts
                     return true;
             }
             return false;
-        }
-
-        private void RemoveNormalDiceIcon()
-        {
-            foreach (var active in _modifierService.ActiveModifiers)
-            {
-                foreach (var effect in active.Config.Effects)
-                {
-                    if (effect is DiceSetEffect diceEffect && diceEffect.DiceSet == DiceSetType.Normal)
-                    {
-                        _gameUIController.RemoveModifierIcon(active.Config);
-                        return;
-                    }
-                }
-            }
         }
 
         public UniTask ExitState()

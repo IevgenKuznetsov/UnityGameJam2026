@@ -14,7 +14,7 @@ namespace Features.GameStateMachine.Scripts
 {
     public class EnemyRollState : IState
     {
-        private const int EnemySkillLuckThreshold = 3;
+        private const int EnemySkillLuckThreshold = 2;
         private const int CurseLuckyNumber = 5;
         private const int BlessLuckyNumberThreshold = 8;
 
@@ -199,9 +199,16 @@ namespace Features.GameStateMachine.Scripts
                 _gameUIController.AddModifierIcon(mod);
                 stats.CurrentMatch.ActiveModifiers.Add(mod.Id);
 
-                // When a dice-set override is added, remove the NormalDice icon
+                // When a dice-set override is added, fully remove the NormalDice modifier
                 if (HasDiceSetEffect(mod))
-                    RemoveNormalDiceIcon();
+                {
+                    var removed = _modifierService.RemoveNormalDiceModifier();
+                    if (removed != null)
+                    {
+                        _gameUIController.RemoveModifierIcon(removed);
+                        stats.CurrentMatch.ActiveModifiers.Remove(removed.Id);
+                    }
+                }
             }
 
             // Re-apply stat deltas if anything changed
@@ -225,21 +232,6 @@ namespace Features.GameStateMachine.Scripts
                     return true;
             }
             return false;
-        }
-
-        private void RemoveNormalDiceIcon()
-        {
-            foreach (var active in _modifierService.ActiveModifiers)
-            {
-                foreach (var effect in active.Config.Effects)
-                {
-                    if (effect is DiceSetEffect diceEffect && diceEffect.DiceSet == DiceSetType.Normal)
-                    {
-                        _gameUIController.RemoveModifierIcon(active.Config);
-                        return;
-                    }
-                }
-            }
         }
 
         public UniTask ExitState()

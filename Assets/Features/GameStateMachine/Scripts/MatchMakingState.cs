@@ -103,8 +103,6 @@ namespace Features.GameStateMachine.Scripts
                 _matchSettings.RandomModifierCount,
                 lifetime);
 
-            ModifierConfig normalDiceMod = null;
-
             foreach (var mod in modifiers)
             {
                 if (!string.IsNullOrEmpty(mod.MonologId))
@@ -116,18 +114,14 @@ namespace Features.GameStateMachine.Scripts
 
                 if (HasDiceSetEffect(mod))
                 {
-                    if (normalDiceMod != null)
-                        _gameUIController.RemoveModifierIcon(normalDiceMod);
-                }
-                else if (IsNormalDiceModifier(mod))
-                {
-                    normalDiceMod = mod;
+                    var removed = _modifierService.RemoveNormalDiceModifier();
+                    if (removed != null)
+                    {
+                        _gameUIController.RemoveModifierIcon(removed);
+                        _gameStatsManager.Data.CurrentMatch.ActiveModifiers.Remove(removed.Id);
+                    }
                 }
             }
-
-            // If a dice-set override is active, remove the NormalDice icon
-            if (normalDiceMod != null && _modifierService.RuntimeData.HasDiceSetOverride)
-                _gameUIController.RemoveModifierIcon(normalDiceMod);
 
             _matchController.SetModifierData(_modifierService.RuntimeData);
             _matchController.ApplyModifierStatDeltas();
@@ -145,16 +139,6 @@ namespace Features.GameStateMachine.Scripts
             foreach (var effect in config.Effects)
             {
                 if (effect is DiceSetEffect)
-                    return true;
-            }
-            return false;
-        }
-
-        private static bool IsNormalDiceModifier(ModifierConfig config)
-        {
-            foreach (var effect in config.Effects)
-            {
-                if (effect is DiceSetEffect diceEffect && diceEffect.DiceSet == DiceSetType.Normal)
                     return true;
             }
             return false;
