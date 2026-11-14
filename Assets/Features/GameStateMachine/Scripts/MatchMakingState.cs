@@ -65,6 +65,7 @@ namespace Features.GameStateMachine.Scripts
             // - Swapping the state machine resolver to the child scope
 
             _matchController.SetMatchSettings(_matchSettings);
+            _matchController.LerpLightColor(_matchSettings.LightColor, 1f).Forget();
             _matchController.StartNewMatch();
 
             _gameStatsManager.ResetForNewGame();
@@ -102,6 +103,8 @@ namespace Features.GameStateMachine.Scripts
                 _matchSettings.RandomModifierCount,
                 lifetime);
 
+            ModifierConfig normalDiceMod = null;
+
             foreach (var mod in modifiers)
             {
                 if (!string.IsNullOrEmpty(mod.MonologId))
@@ -110,16 +113,51 @@ namespace Features.GameStateMachine.Scripts
                 _modifierService.ActivateModifier(mod);
                 _gameUIController.AddModifierIcon(mod);
                 _gameStatsManager.Data.CurrentMatch.ActiveModifiers.Add(mod.Id);
+
+                if (HasDiceSetEffect(mod))
+                {
+                    if (normalDiceMod != null)
+                        _gameUIController.RemoveModifierIcon(normalDiceMod);
+                }
+                else if (IsNormalDiceModifier(mod))
+                {
+                    normalDiceMod = mod;
+                }
             }
+
+            // If a dice-set override is active, remove the NormalDice icon
+            if (normalDiceMod != null && _modifierService.RuntimeData.HasDiceSetOverride)
+                _gameUIController.RemoveModifierIcon(normalDiceMod);
 
             _matchController.SetModifierData(_modifierService.RuntimeData);
             _matchController.ApplyModifierStatDeltas();
 
+            _gameUIController.SetModifierData(_modifierService.RuntimeData);
             _gameUIController.UpdateStats(
                 _matchController.PlayerHealth,
                 _matchController.PlayerLuck,
                 _matchController.EnemyHealth,
                 _matchController.EnemyLuck);
+        }
+
+        private static bool HasDiceSetEffect(ModifierConfig config)
+        {
+            foreach (var effect in config.Effects)
+            {
+                if (effect is DiceSetEffect)
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool IsNormalDiceModifier(ModifierConfig config)
+        {
+            foreach (var effect in config.Effects)
+            {
+                if (effect is DiceSetEffect diceEffect && diceEffect.DiceSet == DiceSetType.Normal)
+                    return true;
+            }
+            return false;
         }
 
         public UniTask ExitState()

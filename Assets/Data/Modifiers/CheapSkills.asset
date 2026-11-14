@@ -86,8 +86,8 @@ MonoBehaviour:
       Data: 
   _id: CheapSkills
   _displayName: Cheap Skills
-  _description: Skills are cheaper
+  _description: Skills are cheaper now
   _icon: {fileID: -3171612266778625998, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 0
   _duration: 0
-  _monologId: 
+  _monologId: CheapSkills

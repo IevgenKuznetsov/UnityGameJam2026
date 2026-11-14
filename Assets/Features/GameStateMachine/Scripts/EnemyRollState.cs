@@ -199,17 +199,47 @@ namespace Features.GameStateMachine.Scripts
                 _modifierService.ActivateModifier(mod);
                 _gameUIController.AddModifierIcon(mod);
                 stats.CurrentMatch.ActiveModifiers.Add(mod.Id);
+
+                // When a dice-set override is added, remove the NormalDice icon
+                if (HasDiceSetEffect(mod))
+                    RemoveNormalDiceIcon();
             }
 
             // Re-apply stat deltas if anything changed
             if (_expired.Count > 0 || newDynamic.Count > 0)
             {
                 _matchController.ApplyModifierStatDeltas();
+                _gameUIController.SetModifierData(_modifierService.RuntimeData);
                 _gameUIController.UpdateStats(
                     _matchController.PlayerHealth,
                     _matchController.PlayerLuck,
                     _matchController.EnemyHealth,
                     _matchController.EnemyLuck);
+            }
+        }
+
+        private static bool HasDiceSetEffect(ModifierConfig config)
+        {
+            foreach (var effect in config.Effects)
+            {
+                if (effect is DiceSetEffect)
+                    return true;
+            }
+            return false;
+        }
+
+        private void RemoveNormalDiceIcon()
+        {
+            foreach (var active in _modifierService.ActiveModifiers)
+            {
+                foreach (var effect in active.Config.Effects)
+                {
+                    if (effect is DiceSetEffect diceEffect && diceEffect.DiceSet == DiceSetType.Normal)
+                    {
+                        _gameUIController.RemoveModifierIcon(active.Config);
+                        return;
+                    }
+                }
             }
         }
 

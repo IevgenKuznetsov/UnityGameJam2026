@@ -68,13 +68,16 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 7
-      Data: 4|Features.Modifiers.StatModifierEffect, Assembly-CSharp
-    - Name: _target
+      Data: 4|Features.Modifiers.RoundBonusEffect, Assembly-CSharp
+    - Name: _trigger
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: _stat
+      Entry: 3
+      Data: 0
     - Name: _delta
       Entry: 3
-      Data: -1
+      Data: 1
     - Name: 
       Entry: 8
       Data: 
@@ -86,7 +89,7 @@ MonoBehaviour:
       Data: 
   _id: EnemyNoLuck
   _displayName: No Luck
-  _description: Damage is increased by 1 this round
+  _description: Host Recieves more damage this turn
   _icon: {fileID: -8274885066222169413, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 2
   _duration: 1

@@ -31,6 +31,8 @@ namespace Features.GameUI
 
         private readonly List<ModifierIconDisplay> _modifierIcons = new();
 
+        private ModifierRuntimeData _modifierData;
+
         public bool ForfeitRequested { get; private set; }
         public System.Type ForfeitReturnState { get; set; }
 
@@ -112,9 +114,16 @@ namespace Features.GameUI
             _skillChoiceSource?.TrySetCanceled();
             ClearModifierIcons();
             ForfeitRequested = false;
+            _modifierData = null;
             _view = null;
             _enemyDiceFaceArt = null;
             _playerDiceFaceArt = null;
+        }
+
+        public void SetModifierData(ModifierRuntimeData data)
+        {
+            _modifierData = data;
+            RefreshSkillCosts();
         }
 
         public void AddModifierIcon(ModifierConfig config)
@@ -392,6 +401,25 @@ namespace Features.GameUI
 
         // --- Private ---
 
+        private void RefreshSkillCosts()
+        {
+            if (_view == null) return;
+
+            ConfigureButtonCost(_view.BlessButton, DiceSkill.Bless);
+            ConfigureButtonCost(_view.CurseButton, DiceSkill.Curse);
+
+            var skillMapping = new[] { DiceSkill.RerollLeft, DiceSkill.RerollRight, DiceSkill.KickTable };
+            for (int i = 0; i < _view.SkillButtons.Length && i < skillMapping.Length; i++)
+                ConfigureButtonCost(_view.SkillButtons[i], skillMapping[i]);
+        }
+
+        private void ConfigureButtonCost(SkillButton button, DiceSkill skill)
+        {
+            int cost = GetSkillCost(skill);
+            string description = _skillDescriptions != null ? _skillDescriptions.Get(skill) : string.Empty;
+            button.Configure(skill, cost, description);
+        }
+
         private void ConfigureAndSubscribeButton(SkillButton button, DiceSkill skill, int cost)
         {
             string description = _skillDescriptions != null ? _skillDescriptions.Get(skill) : string.Empty;
@@ -400,7 +428,7 @@ namespace Features.GameUI
 
         private int GetSkillCost(DiceSkill skill)
         {
-            return skill switch
+            int baseCost = skill switch
             {
                 DiceSkill.Bless => _matchSettings.BlessCost,
                 DiceSkill.Curse => _matchSettings.CurseCost,
@@ -409,6 +437,21 @@ namespace Features.GameUI
                 DiceSkill.KickTable => _matchSettings.KickTableCost,
                 _ => 0
             };
+
+            if (_modifierData != null)
+            {
+                baseCost += skill switch
+                {
+                    DiceSkill.Bless => _modifierData.BlessCostDelta,
+                    DiceSkill.Curse => _modifierData.CurseCostDelta,
+                    DiceSkill.RerollLeft => _modifierData.RerollCostDelta,
+                    DiceSkill.RerollRight => _modifierData.RerollCostDelta,
+                    DiceSkill.KickTable => _modifierData.KickCostDelta,
+                    _ => 0
+                };
+            }
+
+            return Mathf.Max(0, baseCost);
         }
 
         private void UpdateStatsText(int playerHealth, int playerLuck, int enemyHealth, int enemyLuck)

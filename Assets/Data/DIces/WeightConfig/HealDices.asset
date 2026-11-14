@@ -32,6 +32,6 @@ MonoBehaviour:
   - _diceFaceType: 9
     _faceWeight: 3
     _luckChangeOfWeight: -1.5
-  _weightRange: {x: 0.5, y: 2}
+  _weightRange: {x: 0.5, y: 5}
   _startWeight: -0.3
   _stepWeightChange: 0.1

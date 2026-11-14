@@ -188,9 +188,40 @@ namespace Features.GameStateMachine.Scripts
                 _modifierService.ActivateModifier(mod);
                 _gameUIController.AddModifierIcon(mod);
                 stats.CurrentMatch.ActiveModifiers.Add(mod.Id);
+
+                if (HasDiceSetEffect(mod))
+                    RemoveNormalDiceIcon();
             }
+
+            if (newDynamic.Count > 0)
+                _gameUIController.SetModifierData(_modifierService.RuntimeData);
         }
 
+
+        private static bool HasDiceSetEffect(ModifierConfig config)
+        {
+            foreach (var effect in config.Effects)
+            {
+                if (effect is DiceSetEffect)
+                    return true;
+            }
+            return false;
+        }
+
+        private void RemoveNormalDiceIcon()
+        {
+            foreach (var active in _modifierService.ActiveModifiers)
+            {
+                foreach (var effect in active.Config.Effects)
+                {
+                    if (effect is DiceSetEffect diceEffect && diceEffect.DiceSet == DiceSetType.Normal)
+                    {
+                        _gameUIController.RemoveModifierIcon(active.Config);
+                        return;
+                    }
+                }
+            }
+        }
 
         public UniTask ExitState()
         {

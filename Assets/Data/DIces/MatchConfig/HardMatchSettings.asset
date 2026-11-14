@@ -13,19 +13,92 @@ MonoBehaviour:
   m_Name: HardMatchSettings
   m_EditorClassIdentifier: Assembly-CSharp::Features.GameLogic.MatchSettings
   serializationData:
-    SerializedFormat: 0
-    SerializedBytes: 01010d0000005f006d006f006e006f006c006f006700750065004d00610070002f0000000001a3000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e00440069006300740069006f006e00610072007900600032005b005b00460065006100740075007200650073002e004d006f006e006f006c006f006700530079007300740065006d002e004d006f006e006f006c006f0067007500650050006c006100630065002c00200041007300730065006d0062006c0079002d004300530068006100720070005d002c005b00460065006100740075007200650073002e004d006f006e006f006c006f006700530079007300740065006d002e004d006f006e006f006c006f006700490064004c006900730074002c00200041007300730065006d0062006c0079002d004300530068006100720070005d005d002c0020006d00730063006f0072006c006900620000000000060200000000000000042e1d010200000024006b000000000000000000010102000000240076002f010000000135000000460065006100740075007200650073002e004d006f006e006f006c006f006700530079007300740065006d002e004d006f006e006f006c006f006700490064004c006900730074002c00200041007300730065006d0062006c0079002d00430053006800610072007000010000000101040000005f006900640073002f020000000146000000530079007300740065006d002e0043006f006c006c0065006300740069006f006e0073002e00470065006e0065007200690063002e004c00690073007400600031005b005b00530079007300740065006d002e0053007400720069006e0067002c0020006d00730063006f0072006c00690062005d005d002c0020006d00730063006f0072006c00690062000200000006010000000000000028010d0000004700720065006500740069006e0067005f00680061007200640007050505042e1d010200000024006b000900000000000000010102000000240076003001000000030000000101040000005f00690064007300300200000004000000060100000000000000280107000000570069006e00470061006d006500070505050705y
+    SerializedFormat: 2
+    SerializedBytes: 
     ReferencedUnityObjects: []
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
-    SerializationNodes: []
+    SerializationNodes:
+    - Name: _monologueMap
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[Features.MonologSystem.MonologuePlace, Assembly-CSharp],[Features.MonologSystem.MonologIdList, Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 0
+    - Name: $v
+      Entry: 7
+      Data: 1|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 2|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: Greeting_hard
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 9
+    - Name: $v
+      Entry: 7
+      Data: 3|Features.MonologSystem.MonologIdList, Assembly-CSharp
+    - Name: _ids
+      Entry: 7
+      Data: 4|System.Collections.Generic.List`1[[System.String, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 1
+      Data: WinGame
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   _maxHealth: 6
   _maxLuck: 7
   _defaultHealth: 6
   _defaultLuck: 4
   _diceConfig: {fileID: 11400000, guid: 4c566f375a6bea941b7e87c28303187a, type: 2}
+  _lightColor: {r: 1, g: 0.078431375, b: 0.5764706, a: 1}
   _dangerousDiceConfig: {fileID: 11400000, guid: f86f168568ffac844baf9a2a51c108b1, type: 2}
   _luckyDiceConfig: {fileID: 11400000, guid: a7cffd4678a1fcd4185b168d8e4db9d0, type: 2}
   _healDiceConfig: {fileID: 11400000, guid: 38b3601c872c325448b7b172969a0c83, type: 2}

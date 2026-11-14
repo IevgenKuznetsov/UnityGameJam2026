@@ -91,8 +91,8 @@ MonoBehaviour:
       Entry: 8
       Data: 
   _id: Double Damage
-  _displayName: Double Damage
-  _description: Do or take double damage
+  _displayName: Extra Damage
+  _description: Everyone take extra damage
   _icon: {fileID: 4700178030403644729, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 0
   _duration: 0

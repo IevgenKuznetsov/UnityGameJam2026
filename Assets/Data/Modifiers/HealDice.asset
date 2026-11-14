@@ -71,8 +71,8 @@ MonoBehaviour:
       Data: 
   _id: HealDice
   _displayName: Heal Dice
-  _description: 6 also gives 1 Health
+  _description: Roll Heart side for 6 and healing
   _icon: {fileID: -3203759963653620905, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 0
   _duration: 0
-  _monologId: LuckyDice
+  _monologId: HealDice

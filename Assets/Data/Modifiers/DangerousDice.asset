@@ -56,8 +56,8 @@ MonoBehaviour:
       Data: 
   _id: DangerousDice
   _displayName: Dangerous Dice
-  _description: 1 also does 1 Damage
+  _description: 'Skull side is 1 and damages player '
   _icon: {fileID: 8668450799042681325, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 0
   _duration: 0
-  _monologId: LuckyDice
+  _monologId: DangerousDice

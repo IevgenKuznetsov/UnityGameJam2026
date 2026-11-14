@@ -204,6 +204,7 @@ MonoBehaviour:
   _playerGestures: {fileID: 0}
   _enemyFaceController: {fileID: 0}
   _monologBubble: {fileID: 0}
+  _directionalLight: {fileID: 0}
 --- !u!1 &8939706031880319252
 GameObject:
   m_ObjectHideFlags: 0

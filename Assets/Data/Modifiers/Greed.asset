@@ -104,7 +104,7 @@ MonoBehaviour:
       Data: 
   _id: Greed
   _displayName: Greed
-  _description: Win 1 Damage or lose 1 Luck.
+  _description: Don more damage if you win or lose Luck
   _icon: {fileID: 7182741991025008711, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 2
   _duration: 1

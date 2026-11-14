@@ -53,7 +53,7 @@ MonoBehaviour:
       Data: 2|System.Collections.Generic.List`1[[Features.Modifiers.ModifierEffect, Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
-      Data: 2
+      Data: 3
     - Name: 
       Entry: 7
       Data: 3|Features.Modifiers.StatModifierEffect, Assembly-CSharp
@@ -79,6 +79,21 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: 
+      Entry: 7
+      Data: 5|Features.Modifiers.RoundBonusEffect, Assembly-CSharp
+    - Name: _trigger
+      Entry: 3
+      Data: 0
+    - Name: _stat
+      Entry: 3
+      Data: 0
+    - Name: _delta
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
       Entry: 13
       Data: 
     - Name: 
@@ -86,7 +101,7 @@ MonoBehaviour:
       Data: 
   _id: EnemyAllLuck
   _displayName: Too Much Luck
-  _description: Host got too much luck -1 Health
+  _description: Host is vulnerable this round
   _icon: {fileID: -3128108189421642463, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 2
   _duration: 1

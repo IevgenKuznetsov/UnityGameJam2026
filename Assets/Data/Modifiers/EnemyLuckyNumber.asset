@@ -90,7 +90,7 @@ MonoBehaviour:
   _id: LuckyNumber
   _displayName: Host Luck
   _description: Host receive less damage this turn
-  _icon: {fileID: 6171481968261811763, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
+  _icon: {fileID: -7286738630499882324, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 2
   _duration: 1
   _monologId: LuckyNumber_2

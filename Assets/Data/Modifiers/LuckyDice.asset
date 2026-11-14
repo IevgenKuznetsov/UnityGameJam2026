@@ -86,9 +86,7 @@ MonoBehaviour:
       Data: 
   _id: HealDice
   _displayName: Heal Dice
-  _description: '4 also gives 1 Luck
-
-'
+  _description: 'Rainbow side is 4 with extra luck '
   _icon: {fileID: -7286738630499882324, guid: 28405dea4d284f24bb4aad0e8b72659d, type: 3}
   _category: 0
   _duration: 0

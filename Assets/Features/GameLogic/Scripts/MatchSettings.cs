@@ -16,6 +16,7 @@ namespace Features.GameLogic
         [SerializeField] private int _defaultHealth;
         [SerializeField] private int _defaultLuck;
         [SerializeField] private DiceConfig _diceConfig;
+        [SerializeField] private Color _lightColor;
 
         [Title("Dice Sets")]
         [SerializeField] private DiceConfig _dangerousDiceConfig;
@@ -43,6 +44,7 @@ namespace Features.GameLogic
         public int DefaultHealth => _defaultHealth;
         public int DefaultLuck => _defaultLuck;
         public DiceConfig DiceConfig => _diceConfig;
+        public Color LightColor => _lightColor;
 
         public DiceConfig GetDiceConfig(DiceSetType diceSet)
         {

@@ -79,6 +79,24 @@ namespace Features.GameLogic
             _audioManager = audioManager;
         }
 
+        public async UniTask LerpLightColor(Color targetColor, float duration)
+        {
+            if (_refs == null || _refs.DirectionalLight == null) return;
+
+            var light = _refs.DirectionalLight;
+            var startColor = light.color;
+            var elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                light.color = Color.Lerp(startColor, targetColor, elapsed / duration);
+                await UniTask.Yield();
+            }
+
+            light.color = targetColor;
+        }
+
         public void Unbind()
         {
             UnsubscribeModelEvents();
@@ -89,6 +107,7 @@ namespace Features.GameLogic
         public void StartNewMatch()
         {
             UnsubscribeModelEvents();
+            _modifierData = null;
             _matchModel = new MatchModel();
             _matchModel.StartMatch(_matchSettings);
             SubscribeModelEvents();

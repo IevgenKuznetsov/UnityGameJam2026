@@ -68,6 +68,7 @@ MonoBehaviour:
   _defaultHealth: 3
   _defaultLuck: 4
   _diceConfig: {fileID: 11400000, guid: 4c566f375a6bea941b7e87c28303187a, type: 2}
+  _lightColor: {r: 0.77254903, g: 0.5803922, b: 0.42745098, a: 1}
   _dangerousDiceConfig: {fileID: 11400000, guid: f86f168568ffac844baf9a2a51c108b1, type: 2}
   _luckyDiceConfig: {fileID: 11400000, guid: a7cffd4678a1fcd4185b168d8e4db9d0, type: 2}
   _healDiceConfig: {fileID: 11400000, guid: 38b3601c872c325448b7b172969a0c83, type: 2}

@@ -8,7 +8,7 @@ namespace Features.MonologSystem
 {
     public class MonologBubble : MonoBehaviour
     {
-        [SerializeField] private TextMeshPro _textMesh;
+        [SerializeField] private TextMeshProUGUI _textMesh;
         [SerializeField] private GameObject _bubbleContainer;
 
         private UniTaskCompletionSource _clickTcs;

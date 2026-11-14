@@ -21,6 +21,7 @@ namespace Features.GameLogic
         [SerializeField] private PlayerGestures _playerGestures;
         [SerializeField] private EnemyFaceController _enemyFaceController;
         [SerializeField] private MonologBubble _monologBubble;
+        [SerializeField] private Light _directionalLight;
 
         public Dice[] PlayerDice => _playerDice;
         public Dice[] EnemyDice => _enemyDice;
@@ -33,5 +34,6 @@ namespace Features.GameLogic
         public PlayerGestures PlayerGestures => _playerGestures;
         public EnemyFaceController EnemyFaceController => _enemyFaceController;
         public MonologBubble MonologBubble => _monologBubble;
+        public Light DirectionalLight => _directionalLight;
     }
 }

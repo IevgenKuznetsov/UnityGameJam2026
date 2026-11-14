@@ -35,10 +35,10 @@ MonoBehaviour:
       Data: 18
     - Name: _comparison
       Entry: 3
-      Data: 4
+      Data: 0
     - Name: _threshold
       Entry: 3
-      Data: 12
+      Data: 10
     - Name: 
       Entry: 8
       Data: 
