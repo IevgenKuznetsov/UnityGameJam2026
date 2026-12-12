@@ -12,39 +12,280 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c02ce95e2654556b56323e3544e65fd, type: 3}
   m_Name: AudioClipsHolder
   m_EditorClassIdentifier: Assembly-CSharp::Core.AudioManager.AudioClipsHolder
-  _audioClips:
-  - _audioClipName: Click
-    _audioClipReference:
-      m_AssetGUID: ffb159a21c8a04135a5616979c828fab
+  _musicClips:
+  - _name: MainMenu
+    _clipReference:
+      m_AssetGUID: 944528cbf18bc0c45a3592b15315bb96
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
-    _audioType: 0
-    _loop: 0
-    _randomPitch: 0
-    _pitchVariance: 0
-  - _audioClipName: Test
-    _audioClipReference:
-      m_AssetGUID: 4e1ff8faed12a475eba9be0e46072269
+      m_EditorAssetChanged: 1
+  - _name: Dialog
+    _clipReference:
+      m_AssetGUID: 88cee88d27aa3474ab6515847a333ab0
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
-    _audioType: 0
+      m_EditorAssetChanged: 1
+  - _name: Music_1
+    _clipReference:
+      m_AssetGUID: c7a2da753ad540c4687c08fa4fecdbce
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+  - _name: Music_2
+    _clipReference:
+      m_AssetGUID: afbafd216f908dc41b5b03eaf3631a32
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+  - _name: Music_3
+    _clipReference:
+      m_AssetGUID: 682362d392f83fb4e8c1f31736496605
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+  - _name: Music_4
+    _clipReference:
+      m_AssetGUID: dec77a4f3ebe27742aaadf04c34bf7d9
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+  - _name: Music_5
+    _clipReference:
+      m_AssetGUID: c683cb607544a77449def0866ed0b782
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+  _sfxClips:
+  - _name: Click
+    _clipReference:
+      m_AssetGUID: 32d4b1811dda14a6cb9e059ee8ad17d2
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
     _loop: 0
     _randomPitch: 0
     _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 1
+  - _name: Failure
+    _clipReference:
+      m_AssetGUID: ef8769701e7e1334a9e2818587bea7e7
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 1
+  - _name: Victory
+    _clipReference:
+      m_AssetGUID: 8f8227851036f534ebb972860b885a46
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 1
+  - _name: Chant
+    _clipReference:
+      m_AssetGUID: a7ac2298aa768eb47b8cb636ebaabcb4
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 1
+    _randomPitch: 1
+    _pitchVariance: 0.1
+    _audioType: 2
+    _baseVolume: 1
+  - _name: Bless
+    _clipReference:
+      m_AssetGUID: a9cc055bf60684f4a8e97e84d59b8a8e
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 1
+  - _name: Curse
+    _clipReference:
+      m_AssetGUID: a648cb4e772725349ae65f8a10699f29
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 1
+  - _name: Reroll
+    _clipReference:
+      m_AssetGUID: 95bd1f8d78166504982784c8462242f2
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 1
+  - _name: Kick
+    _clipReference:
+      m_AssetGUID: 39f79d5a21c32f44393ab7b448713566
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 1
+  - _name: RoundWin
+    _clipReference:
+      m_AssetGUID: 9a69ff02e0fb66045bd9e39e8d764aa7
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 0.6
+  - _name: RoundLose
+    _clipReference:
+      m_AssetGUID: 1991897c937c4434c988cc7aa5b28aa5
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 0.6
+  - _name: MatchWin
+    _clipReference:
+      m_AssetGUID: 3a21966dc02c60e4385ac29ed5c41eb3
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 0.6
+  - _name: MatchLose
+    _clipReference:
+      m_AssetGUID: f8cd0365a2469ff4693818054653eb48
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 0.6
+  - _name: RoundDraw
+    _clipReference:
+      m_AssetGUID: 2d64a9567a53ee749aac3316c5648c4e
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 0.6
+  - _name: MatchDraw
+    _clipReference:
+      m_AssetGUID: b1ac9f6d8c5f77e4aad1693242a8bced
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+    _baseVolume: 0.6
+  _sfxGroups:
+  - _name: Dice_Shuffle
+    _clipReferences:
+    - m_AssetGUID: 163897af72645544fb56a36c0fb9c20e
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    - m_AssetGUID: 2cfc6f2e00d777c43919d942e3a9034b
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    - m_AssetGUID: 87f5e9004b6ae284e9f194b8389944c7
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
+  - _name: Dice_Roll
+    _clipReferences:
+    - m_AssetGUID: 6c0824ded8a2ccc47a424e5e05585722
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    - m_AssetGUID: b5e3a5ade5d5c5e4ba0af5010cc7df96
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    - m_AssetGUID: 93a485394088a6444b171f114742ea4d
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    - m_AssetGUID: 0b462d85662352e45a5e9947ec4a190c
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 1
+    _loop: 0
+    _randomPitch: 0
+    _pitchVariance: 0
+    _audioType: 0
   _audioPlayerConfigs:
   - _audioType: 0
     defaultSources: 4
-    preloadAudio: 1
     audioMixerGroup: {fileID: 7597294327999437995, guid: 0d9fb5f311a469945849b8c1ef506a40, type: 2}
   - _audioType: 1
-    defaultSources: 1
-    preloadAudio: 1
+    defaultSources: 2
     audioMixerGroup: {fileID: -8972998828066722562, guid: 0d9fb5f311a469945849b8c1ef506a40, type: 2}
   - _audioType: 2
     defaultSources: 1
-    preloadAudio: 0
     audioMixerGroup: {fileID: -5567706913093775559, guid: 0d9fb5f311a469945849b8c1ef506a40, type: 2}

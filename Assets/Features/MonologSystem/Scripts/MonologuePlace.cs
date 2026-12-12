@@ -1,0 +1,37 @@
+namespace Features.MonologSystem
+{
+    public enum MonologuePlace
+    {
+        Greeting,
+        PlayerRollGood,
+        PlayerRollBad,
+        EnemyRollGood,
+        EnemyRollBad,
+        ChangeLuckyNumber,
+        PlayerWinRound,
+        PlayerLoseRound,
+        RoundDraw,
+        PlayerWinMatch,
+        PlayerLoseMatch,
+        MatchDraw,
+        PlayerUsedKick,
+        PlayerUsedReroll,
+        PlayerUsedBless,
+        PlayerUsedCurse,
+        SuddenDeath,
+        DangerousDice,
+        HealDice,
+        LuckyDice,
+        NoMoreRerolls,
+        CheapSkills,
+        FreeKick,
+        DoubleDamage,
+        Exit,
+        LuckyNumber,
+        Luck,
+        Unluck,
+        BlessAbuse,
+        CurseAbuse,
+        KickAbuse,
+    }
+}

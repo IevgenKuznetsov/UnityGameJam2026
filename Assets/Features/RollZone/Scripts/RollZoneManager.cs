@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Features.RollZone
@@ -6,29 +6,68 @@ namespace Features.RollZone
     public class RollZoneManager : MonoBehaviour
     {
         [SerializeField] private List<Collider> _colliders = new List<Collider>();
-        private bool _enabled;
-        private int _itemsInsideTrigger = 0;
+        [SerializeField] private string _diceTag = "Dice";
 
+        private bool _active;
+        private int _diceInsideTrigger;
+        private int _expectedDiceCount;
 
-        public void EnableRollZone(bool enable)
+        /// <summary>
+        /// Call before a throw: disables wall colliders so dice can fly in freely.
+        /// Once all expected dice enter the trigger zone, walls re-enable to contain them.
+        /// </summary>
+        public void PrepareForThrow(int diceCount)
         {
-            _enabled = enable;
-            EnableColliders(false);
-            _itemsInsideTrigger = 0;
+            _expectedDiceCount = diceCount;
+            _diceInsideTrigger = 0;
+            _active = true;
+            SetCollidersEnabled(false);
         }
 
-        private void EnableColliders(bool enable)
+        /// <summary>
+        /// Enables wall colliders immediately — use when dice are already inside the zone
+        /// (e.g. Reroll, KickTable) and OnTriggerEnter won't fire again.
+        /// </summary>
+        public void EnableZone()
         {
-            foreach (var collider in _colliders)
-            {
-                collider.enabled = enable;
-            }
+            _active = true;
+            SetCollidersEnabled(true);
         }
 
-        public void OnTriggerEnter(Collider other)
+        /// <summary>
+        /// Call after dice have settled: disables wall colliders so dice can be
+        /// moved out freely (e.g. back to hand for next round).
+        /// </summary>
+        public void DisableZone()
         {
-            if (_enabled && _itemsInsideTrigger > 1)
-                EnableColliders(true);
+            _active = false;
+            _diceInsideTrigger = 0;
+            SetCollidersEnabled(false);
+        }
+
+        private void SetCollidersEnabled(bool enable)
+        {
+            foreach (var col in _colliders)
+                col.enabled = enable;
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (!_active) return;
+            if (!other.CompareTag(_diceTag)) return;
+
+            _diceInsideTrigger++;
+
+            if (_diceInsideTrigger >= _expectedDiceCount)
+                SetCollidersEnabled(true);
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            if (!_active) return;
+            if (!other.CompareTag(_diceTag)) return;
+
+            _diceInsideTrigger = Mathf.Max(0, _diceInsideTrigger - 1);
         }
     }
 }
